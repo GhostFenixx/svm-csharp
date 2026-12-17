@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Greed.Popup"
+        Title="Greed"
+        Width="700" Height="300"
+        CanResize="False"
+        WindowDecorations="None"
+        WindowStartupLocation="CenterOwner"
+        Icon="avares://Greed/Resources/SVMLOGO.png">
+    <Window.Background>
+        <ImageBrush Source="avares://Greed/Resources/Forest720.png" Stretch="UniformToFill"/>
+    </Window.Background>
+    <Window.Styles>
+        <Style Selector="TextBlock#Message">
+            <Setter Property="Foreground" Value="LightGray"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="18"/>
+        </Style>
+    </Window.Styles>
+    <Border BorderBrush="{StaticResource GreedBeige}" BorderThickness="1" PointerPressed="Dragger">
+        <Grid Margin="5" RowDefinitions="*,40">
+            <ScrollViewer Grid.Row="0" Background="#19777777">
+                <SelectableTextBlock x:Name="Message" Margin="4,5,4,0" TextWrapping="Wrap" VerticalAlignment="Top"/>
+            </ScrollViewer>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+                <Button Classes="Greed" Width="100" Content="Ok" Click="OnOkay"/>
+                <Button Classes="Greed" Width="100" Content="Cancel" Click="OnCancel"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

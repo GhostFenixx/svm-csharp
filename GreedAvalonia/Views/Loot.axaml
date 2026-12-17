@@ -1,0 +1,315 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Loot">
+    <Grid Classes="Enablers" Margin="5" x:Name="LootSection" IsEnabled="{Binding Loot.EnableLoot}">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="450"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource LocationsLoot}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="0">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Customs}" Width="155" VerticalAlignment="Center" Padding="0,30,0,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Bigmap.Loose, Mode=TwoWay}" Width="115" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LooseLoot}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Bigmap.Container, Mode=TwoWay}" Width="115" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource ContainerLoot}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Interchange}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Interchange.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Interchange.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Woods}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Woods.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Woods.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Shoreline}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Shoreline.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Shoreline.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Reserve}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Reserve.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Reserve.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock  TextWrapping="Wrap" Text="{DynamicResource Lighthouse}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Lighthouse.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Lighthouse.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource Streets}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Streets.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Streets.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock  TextWrapping="Wrap" Text="{DynamicResource GroundZero}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Sandbox.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Sandbox.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock  TextWrapping="Wrap" Text="{DynamicResource GroundZeroHard}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.SandboxHard.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.SandboxHard.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FactoryDay}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.FactoryDay.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.FactoryDay.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FactoryNight}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.FactoryNight.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.FactoryNight.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Lab}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Laboratory.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Laboratory.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Labyrinth}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Labyrinth.Loose, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Loot.Locations.Labyrinth.Container, Mode=TwoWay}" Width="115" Classes="Mults"/>
+                    </DockPanel>
+                    <CheckBox Content="{DynamicResource AllContainers}" ToolTip.Tip="{DynamicResource AllContainers_TT}" IsChecked="{Binding Loot.Locations.AllContainers}"/>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Airdrops}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                    <CheckBox Classes="SectionSwitch" IsChecked="{Binding Loot.EnableAirdrops}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel  Margin="10" IsEnabled="{Binding Loot.EnableAirdrops}">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource AirdropsTimeMinMax}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.AirtimeMin, Mode=TwoWay}" Width="100" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.AirtimeMax, Mode=TwoWay}" Width="100" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Text="{DynamicResource AirdropChance}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,0,5"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Bigmap_air, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Customs}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Interchange_air, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Interchange}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Loot.Airdrops.Woods_air, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Woods}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Loot.Airdrops.Shoreline_air, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Shoreline}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Reserve_air, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Reserve}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Lighthouse_air, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lighthouse}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Streets_air, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Streets}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Sandbox_air, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource GroundZero}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Mixed}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource BarterLoot}" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.BarterMin, Mode=TwoWay}" Maximum="59" Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.BarterMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Mixed.BarterMin}" Maximum="60"  Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Gear}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.ArmorMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Loot.Airdrops.Mixed.ArmorMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Guns}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.PresetMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.PresetMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Mixed.PresetMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource WepCrates}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.CratesMin, Mode=TwoWay}" Maximum="9" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Mixed.CratesMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Mixed.CratesMin}" Maximum="10" Width="100"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource BarterCrate}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource BarterLoot}" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.BarterMin, Mode=TwoWay}" Maximum="59" Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.BarterMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Barter.BarterMin}" Maximum="60"  Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Gear}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.ArmorMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Loot.Airdrops.Barter.ArmorMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Guns}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.PresetMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.PresetMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Barter.PresetMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource WepCrates}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.CratesMin, Mode=TwoWay}" Maximum="9" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Barter.CratesMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Barter.CratesMin}" Maximum="10" Width="100"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Medical}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource BarterLoot}" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.BarterMin, Mode=TwoWay}" Maximum="59" Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.BarterMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Medical.BarterMin}" Maximum="60"  Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Gear}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.ArmorMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Loot.Airdrops.Medical.ArmorMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Guns}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.PresetMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.PresetMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Medical.PresetMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource WepCrates}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.CratesMin, Mode=TwoWay}" Maximum="9" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Medical.CratesMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Medical.CratesMin}" Maximum="10" Width="100"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource WepArmor}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource BarterLoot}" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.BarterMin, Mode=TwoWay}" Maximum="59" Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.BarterMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Weapon.BarterMin}" Maximum="60"  Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Gear}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.ArmorMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Loot.Airdrops.Weapon.ArmorMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Guns}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.PresetMin, Mode=TwoWay}" Maximum="59" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.PresetMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Weapon.PresetMin}" Maximum="60" Width="100"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource WepCrates}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.CratesMin, Mode=TwoWay}" Maximum="9" Width="100"/>
+                        <fa:FANumberBox Value="{Binding Loot.Airdrops.Weapon.CratesMax, Mode=TwoWay}" Minimum="{Binding Loot.Airdrops.Weapon.CratesMin}" Maximum="10" Width="100"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

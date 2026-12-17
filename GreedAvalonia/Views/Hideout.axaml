@@ -1,0 +1,182 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Hideout">
+    <Grid Margin="5" x:Name="HideoutSection" Classes="Enablers" IsEnabled="{Binding Hideout.EnableHideout}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="450"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" ToolTip.Tip="{DynamicResource HideoutMisc_TT}" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="#FFFFA73B" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <CheckBox Content="{DynamicResource RemoveConstructionsFIRRequirements}" IsChecked="{Binding Hideout.RemoveConstructionsFIRRequirements}"/>
+                    <CheckBox Content="{DynamicResource RemoveConstructionsRequirements}" ToolTip.Tip="{DynamicResource RemoveConstructionsRequirements_TT}" IsChecked="{Binding Hideout.RemoveConstructionsRequirements}"/>
+                    <CheckBox Content="{DynamicResource RemoveSkillRequirements}" ToolTip.Tip="{DynamicResource RemoveSkillRequirements_TT}" IsChecked="{Binding Hideout.RemoveSkillRequirements}"/>
+                    <CheckBox Content="{DynamicResource RemoveTraderLevelRequirements}" ToolTip.Tip="{DynamicResource RemoveTraderLevelRequirements_TT}" IsChecked="{Binding Hideout.RemoveTraderLevelRequirements}"/>
+                    <CheckBox Content="{DynamicResource RemoveCustomizationRequirements}" IsChecked="{Binding Hideout.RemoveCustomizationRequirements}"/>
+                    <CheckBox Content="{DynamicResource RemoveArenaCrafts}" IsChecked="{Binding Hideout.RemoveArenaCrafts}"/>
+
+                    <fa:FANumberBox Maximum="4000" Value="{Binding Hideout.WaterFilterRate, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource WaterFilterRate}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Maximum="4000" Value="{Binding Hideout.WaterFilterTime, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource WaterFilterTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Maximum="40" Value="{Binding Hideout.MaxBitcoins, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource MaxBitcoins}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Maximum="4000" SmallChange="30" Value="{Binding Hideout.BitcoinTime, Mode=TwoWay}" Classes="FlatsBig">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource BitcoinTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Maximum="40" Value="{Binding Hideout.CultistMaxRewards, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource CultistMaxRewards}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Maximum="2880" Value="{Binding Hideout.MusclePainTime, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource MusclePainTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" ToolTip.Tip="{DynamicResource HideoutMisc_TT}" Text="{DynamicResource Multipliers}" VerticalAlignment="Center" Foreground="#FFFFA73B" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <fa:FANumberBox Value="{Binding Hideout.AirFilterRate, Mode=TwoWay}" ToolTip.Tip="{DynamicResource AirFilterRate_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource AirFilterRate}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.GPUBoostRate, Mode=TwoWay}" ToolTip.Tip="{DynamicResource GPUBoostRate_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource GPUBoostRate}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.FuelConsumptionRate, Mode=TwoWay}" ToolTip.Tip="{DynamicResource FuelConsumptionRate_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource FuelConsumptionRate}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.NoFuelMult, Mode=TwoWay}" ToolTip.Tip="{DynamicResource NoFuelMult_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource NoFuelMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.HideoutProdMult, Mode=TwoWay}" ToolTip.Tip="{DynamicResource HideoutProdMult_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource HideoutProdMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.HideoutConstMult, Mode=TwoWay}" ToolTip.Tip="{DynamicResource HideoutConstMult_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource HideoutConstMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.ScavCaseTime, Mode=TwoWay}" ToolTip.Tip="{DynamicResource ScavCaseTime_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource ScavCaseTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.ScavCasePrice, Mode=TwoWay}" ToolTip.Tip="{DynamicResource ScavCasePrice_TT}" Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource ScavCasePrice}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.CultistTime, Mode=TwoWay}"  Classes="ThreeMults">
+                        <fa:FANumberBox.Header>
+                            <!--ToolTip.Tip="{DynamicResource CultistTime_TT}"-->
+                            <TextBlock Text="{DynamicResource CultistTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Regeneration}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <fa:FANumberBox Value="{Binding Hideout.Regeneration.EnergyRegen, Mode=TwoWay}" Minimum="0" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource EnergyRegen}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.Regeneration.HydrationRegen, Mode=TwoWay}" Minimum="0" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource HydrationRegen}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.Regeneration.HealthRegen, Mode=TwoWay}" Minimum="0" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource HealthRegen}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <CheckBox Content="{DynamicResource OfflineRegen}" IsChecked="{Binding Hideout.Regeneration.OfflineRegen}"/>
+                    <TextBlock Text="{DynamicResource HideoutRegen}" HorizontalAlignment="Center"/>
+                    <DockPanel HorizontalAlignment="Center">
+                        <CheckBox Content="{DynamicResource HideoutEnergy}" IsChecked="{Binding Hideout.Regeneration.HideoutEnergy}" Margin="0,0,15,0"/>
+                        <CheckBox Content="{DynamicResource HideoutHydration}" IsChecked="{Binding Hideout.Regeneration.HideoutHydration}" Margin="0,0,15,0"/>
+                        <CheckBox Content="{DynamicResource HideoutHealth}" IsChecked="{Binding Hideout.Regeneration.HideoutHealth}"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Stash}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" x:Name="StashCheck" IsChecked="{Binding Hideout.EnableStash}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="10" IsEnabled="{Binding Hideout.EnableStash}">
+                    <fa:FANumberBox Value="{Binding Hideout.Stash.StashLvl1, Mode=TwoWay}"  Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource StashLvl1}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.Stash.StashLvl2, Mode=TwoWay}" Minimum="{Binding Hideout.Stash.StashLvl1}"  Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource StashLvl2}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.Stash.StashLvl3, Mode=TwoWay}" Minimum="{Binding Hideout.Stash.StashLvl2}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource StashLvl3}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.Stash.StashLvl4, Mode=TwoWay}" Minimum="{Binding Hideout.Stash.StashLvl3}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource StashLvl4}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.Stash.StashTUE, Mode=TwoWay}" Minimum="{Binding Hideout.Stash.StashLvl4}"  Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource StashTUE}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

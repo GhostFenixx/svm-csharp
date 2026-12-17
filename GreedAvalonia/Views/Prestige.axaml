@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Prestige">
+
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Prestige.EnablePrestige}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="920"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Foreground="#FFFFA73B" ToolTip.Tip="{DynamicResource Prestige_TT}" Classes="TabText" Text="{DynamicResource Prestige}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding Hideout.EnablePrestige}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="5" x:Name="PrestigeSection" IsEnabled="{Binding Hideout.EnablePrestige}">
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Hideout.PrestigeLevel, Mode=TwoWay}" Width="440" Margin="0,0,20,0" Minimum="0" Maximum="100" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeLevel}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.PrestigeStrength, Mode=TwoWay}" Minimum="0" Maximum="50" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeStrength}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Hideout.PrestigeEndurance, Mode=TwoWay}" Width="440" Margin="0,0,20,0" Minimum="0" Maximum="50" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Hideout.PrestigeCharisma, Mode=TwoWay}" Minimum="0" Maximum="50" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    </DockPanel>
+                    <fa:FANumberBox Value="{Binding Hideout.PrestigeCurrency, Mode=TwoWay}" Minimum="0" Maximum="500000000" Classes="FlatsBig">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeCurrency}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <DockPanel>
+                        <CheckBox Content="{DynamicResource PrestigeCollector}" Width="300" IsChecked="{Binding Hideout.PrestigeCollector}"/>
+                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Width="300" IsChecked="{Binding Hideout.PrestigeNewBeginnings}"/>
+                        <CheckBox Content="{DynamicResource PrestigeAreas}" ToolTip.Tip="{DynamicResource PrestigeAreas_TT}" IsChecked="{Binding Hideout.PrestigeAreas}"/>
+                    </DockPanel>
+
+                    <DockPanel Margin="0,5,0,5" >
+                        <TextBlock Text="{DynamicResource First}" Width="150" VerticalAlignment="Center" Padding="5,30,0,0"/>
+                        <fa:FANumberBox Value="{Binding Hideout.FirstPrestige.Skills, Mode=TwoWay}"  Margin="0,0,10,0" Width="90" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Skill}"  ToolTip.Tip="{DynamicResource PrestigeSkill_TT}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Hideout.FirstPrestige.Mastery, Mode=TwoWay}"  Margin="0,0,10,0" Width="90" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip.Tip="{DynamicResource PrestigeMastery_TT}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Hideout.FirstPrestige.Height, Mode=TwoWay}"  Margin="0,0,10,0" Width="90" Classes="SizesHeight">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Size}" ToolTip.Tip="{DynamicResource PrestigeSize_TT}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <StackPanel>
+                            <TextBlock Foreground="#FFFFA73B" ToolTip.Tip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Left"/>
+                            <CheckBox IsChecked="{Binding Hideout.FirstPrestige.Filter}" Margin="30,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

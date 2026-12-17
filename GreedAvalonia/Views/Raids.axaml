@@ -1,0 +1,397 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Raids">
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Raids.EnableRaids}">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="500"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <CheckBox Content="{DynamicResource Removelabkey}" IsChecked="{Binding Raids.Removelabkey}"/>
+                    <CheckBox Content="{DynamicResource LabInsurance}" IsChecked="{Binding Raids.LabInsurance}"/>
+                    <CheckBox Content="{DynamicResource NoRunThrough}" ToolTip.Tip="{DynamicResource NoRunThrough_TT}" IsChecked="{Binding Raids.NoRunThrough}"/>
+                    <CheckBox Content="{DynamicResource SaveQuestItems}" IsChecked="{Binding Raids.SaveQuestItems}"/>
+                    
+                    <fa:FANumberBox Value="{Binding Raids.SandboxAccessLevel, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SandboxAccessLevel}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Raids.RaidTime, Mode=TwoWay}" Maximum="720" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource RaidTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Raids.Timeacceleration, Mode=TwoWay}" Maximum="35" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource Timeacceleration}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource RaidStates}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <TextBlock Text="{DynamicResource OnSurvivedState}"/>
+                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnSurvivedState, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource RunnerRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource MIARaid}"/>
+                        <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
+                    </ComboBox>
+                    <TextBlock Text="{DynamicResource OnKilledState}"/>
+                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnKilledState, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource RunnerRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource MIARaid}"/>
+                        <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
+                    </ComboBox>
+                    <TextBlock Text="{DynamicResource OnLeftState}"/>
+                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnLeftState, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource RunnerRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource MIARaid}"/>
+                        <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
+                    </ComboBox>
+                    <TextBlock Text="{DynamicResource OnRunnerState}"/>
+                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnRunnerState, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource RunnerRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource MIARaid}"/>
+                        <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
+                    </ComboBox>
+                    <TextBlock Text="{DynamicResource OnMIAState}"/>
+                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnMIAState, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource RunnerRaid}"/>
+                        <ComboBoxItem Content="{DynamicResource MIARaid}"/>
+                        <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
+                    </ComboBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource ExtractsSettings}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <CheckBox Content="{DynamicResource DisableTransits}" IsChecked="{Binding Raids.Exfils.DisableTransits}"/>
+                    <CheckBox Content="{DynamicResource ChanceExtracts}" ToolTip.Tip="{DynamicResource ChanceExtracts_TT}" IsChecked="{Binding Raids.Exfils.ChanceExtracts}"/>
+                    <CheckBox Content="{DynamicResource ExtendedExtracts}"  ToolTip.Tip="{DynamicResource ExtendedExtracts_TT}" IsChecked="{Binding Raids.Exfils.ExtendedExtracts}"/>
+                    <CheckBox Content="{DynamicResource GearExtract}" ToolTip.Tip="{DynamicResource GearExtract_TT}" IsChecked="{Binding Raids.Exfils.GearExtract}"/>
+                    <CheckBox Content="{DynamicResource ArmorExtract}" ToolTip.Tip="{DynamicResource ArmorExtract_TT}" IsChecked="{Binding Raids.Exfils.ArmorExtract}"/>
+                    <CheckBox Content="{DynamicResource NoBackpack}" ToolTip.Tip="{DynamicResource NoBackpack_TT}" IsChecked="{Binding Raids.Exfils.NoBackpack}"/>
+                    <CheckBox Content="{DynamicResource FenceGift}" IsChecked="{Binding Raids.Exfils.FenceGift}"/>
+
+                    <CheckBox Content="{DynamicResource ForceTransitStash}" IsChecked="{Binding Raids.ForceTransitStash}"/>
+                    <DockPanel Margin="5,5,0,5">
+                        <fa:FANumberBox Value="{Binding Raids.TransitWidth, Mode=TwoWay}" Maximum="6" Width="100" HorizontalAlignment="Center" Margin="80,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Raids.TransitHeight, Mode=TwoWay}" Maximum="20"  Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Height}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource CarAndCoop}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding Raids.EnableCarCoop}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding Raids.EnableCarCoop}" Margin="10">
+                    <CheckBox Content="{DynamicResource FreeCoop}" IsChecked="{Binding Raids.Exfils.FreeCoop}"/>
+                    <CheckBox Content="{DynamicResource CoopPaid}" IsChecked="{Binding Raids.Exfils.CoopPaid}"/>
+                    <fa:FANumberBox Value="{Binding Raids.Exfils.CarExtractTime, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource CarExtractTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <DockPanel Margin="75,5,0,5" Width="340">
+                        <TextBlock Text="{DynamicResource CoopExitPrices}" HorizontalAlignment="Left" Margin="0,0,5,0"/>
+                        <TextBlock Text="{DynamicResource CarExitPrices}" HorizontalAlignment="Right" Margin="0,0,5,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource Woods}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidWoods, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                        <TextBlock Text="{DynamicResource Woods}" Width="100" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CarWoods, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource Interchange}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidInterchange, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                        <TextBlock Text="{DynamicResource Interchange}" Width="100" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CarInterchange, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource Customs}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidCustoms, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                        <TextBlock Text="{DynamicResource Customs}" Width="100" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CarCustoms, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource StreetsShort}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidStreets, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                        <TextBlock Text="{DynamicResource StreetsShort}" Width="100" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CarStreets, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource Lighthouse}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidLighthouse, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                        <TextBlock Text="{DynamicResource Lighthouse}" Width="100" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CarLighthouse, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource Shoreline}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidShoreline, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                        <TextBlock Text="{DynamicResource Shoreline}" Width="100" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CarShoreline, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource GroundZero}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidSandbox, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                        <TextBlock Text="{DynamicResource GroundZero}" Width="100" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CarSandbox, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" HorizontalAlignment="Left">
+                        <TextBlock Text="{DynamicResource Reserve}" Width="100" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.Exfils.CoopPaidReserve, Mode=TwoWay}" Width="100" Classes="FlatsBig"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource BTR}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox x:Name="BTRCheck" Classes="SectionSwitch" IsChecked="{Binding Raids.EnableBTR}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel  IsEnabled="{Binding Raids.EnableBTR}" Margin="10">
+                    <CheckBox Content="{DynamicResource ForceBTRFriendly}" IsChecked="{Binding Raids.ForceBTRFriendly}"/>
+                    <CheckBox Content="{DynamicResource ForceBTRStash}" IsChecked="{Binding Raids.ForceBTRStash}"/>
+                    <DockPanel Margin="5,5,0,5">
+                        <fa:FANumberBox Value="{Binding Raids.BTRWidth, Mode=TwoWay}" Maximum="6" Width="100" HorizontalAlignment="Center" Margin="80,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Raids.BTRHeight, Mode=TwoWay}" Maximum="20"  Width="100">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Height}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource BTRChance}" TextWrapping="Wrap" Width="180" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Raids.BTRWoodsChance, Mode=TwoWay}" Width="100" Margin="10,0,0,0" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Woods}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Raids.BTRStreetsChance, Mode=TwoWay}" Width="100"  Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource StreetsShort}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource BTRTimeMin}"  TextWrapping="Wrap" Width="180"/>
+                        <fa:FANumberBox Value="{Binding Raids.BTRWoodsTimeMin, Mode=TwoWay}" Margin="10,0,0,0" Width="100" Classes="FlatsSmall"/>
+                        <fa:FANumberBox Value="{Binding Raids.BTRStreetsTimeMin, Mode=TwoWay}" Width="100" Classes="FlatsSmall"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource BTRTimeMax}" TextWrapping="Wrap" Width="180"/>
+                        <fa:FANumberBox Value="{Binding Raids.BTRWoodsTimeMax, Mode=TwoWay}" VerticalAlignment="Center" Margin="10,0,0,0" Width="100" Classes="FlatsSmall"/>
+                        <fa:FANumberBox Value="{Binding Raids.BTRStreetsTimeMax, Mode=TwoWay}" VerticalAlignment="Center" Width="100" Classes="FlatsSmall"/>
+                    </DockPanel>
+                    <fa:FANumberBox Margin="0,5,0,5" Value="{Binding Raids.BTRTaxiPrice, Mode=TwoWay}" Minimum="1" Maximum="500000" Classes="FlatsBig">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource BTRTaxiPrice}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Margin="0,5,0,5" Value="{Binding Raids.BTRCoverPrice, Mode=TwoWay}" Minimum="1" Maximum="500000" Classes="FlatsBig">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource BTRCoverPrice}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource BTRPriceMult}" Width="150" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                        <fa:FANumberBox  Value="{Binding Raids.ScavMult, Mode=TwoWay}"  Minimum="0.01" Maximum="20" Margin="5,0,5,0" Width="95" Classes="Mults" VerticalAlignment="Bottom">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource SCAVAI}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Raids.BearMult, Mode=TwoWay}"  Minimum="0.01" Maximum="20"  Margin="5,0,5,0" Width="95" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Bear}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Raids.UsecMult, Mode=TwoWay}"  Minimum="0.01" Maximum="20"  Margin="5,0,5,0" Width="95" Classes="Mults" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Usec}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+
+                    </DockPanel>
+
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Events}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <CheckBox Content="{DynamicResource AITypeOverride}" Foreground="#FFFFA73B" ToolTip.Tip="{DynamicResource AITypeOverride_TT}" IsChecked="{Binding Raids.RaidEvents.AITypeOverride}"/>
+                    <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.RaidEvents.AIType, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource Raiders}"/>
+                        <ComboBoxItem Content="{DynamicResource Rogues}"/>
+                        <ComboBoxItem Content="{DynamicResource Cultist}"/>
+                        <ComboBoxItem Foreground="Orange" Content="{DynamicResource Zombies}"/>
+                        <ComboBoxItem Content="{DynamicResource Bosses}"/>
+                        <ComboBoxItem Content="{DynamicResource PMCAI}"/>
+
+                    </ComboBox>
+                    <CheckBox Content="{DynamicResource GlukharLabs}" IsChecked="{Binding Raids.RaidEvents.GlukharLabs}"/>
+                    <CheckBox Content="{DynamicResource BossesOnCustoms}" IsChecked="{Binding Raids.RaidEvents.BossesOnCustoms}"/>
+                    <CheckBox Content="{DynamicResource BossesOnHealthResort}" IsChecked="{Binding Raids.RaidEvents.BossesOnHealthResort}"/>
+                    <CheckBox Foreground="#FFFFA73B" Margin="20,0,0,0"  ToolTip.Tip="{DynamicResource HealthResortIncludeGuards_TT}" Content="{DynamicResource HealthResortIncludeGuards}" IsChecked="{Binding Raids.RaidEvents.HealthResortIncludeGuards}"/>
+                    <CheckBox Content="{DynamicResource BossesOnReserve}" IsChecked="{Binding Raids.RaidEvents.BossesOnReserve}"/>
+                    <CheckBox Margin="20,0,0,0" Content="{DynamicResource IncludeStreetBosses}" IsChecked="{Binding Raids.RaidEvents.IncludeStreetBosses}"/>
+                    <CheckBox Content="{DynamicResource Christmas}" ToolTip.Tip="{DynamicResource Christmas_TT}" IsChecked="{Binding Raids.RaidEvents.Christmas}"/>
+                    <CheckBox Content="{DynamicResource Halloween}" ToolTip.Tip="{DynamicResource Halloween_TT}" IsChecked="{Binding Raids.RaidEvents.Halloween}"/>
+                    <!--<CheckBox Margin="20,0,0,0"  ToolTip.Tip="{DynamicResource DisableZombies_TT}" Content="{DynamicResource DisableZombies}" IsChecked="{Binding Raids.RaidEvents.DisableZombies}"/>-->
+                    <!--<CheckBox  Foreground="#FFFFA73B" Margin="20,0,0,0"  ToolTip.Tip="{DynamicResource DisableHalloweenAIFriendly_TT}" Content="{DynamicResource DisableHalloweenAIFriendly}" IsChecked="{Binding Raids.RaidEvents.DisableHalloweenAIFriendly}"/>-->
+                    <CheckBox Content="{DynamicResource NonSeasonalQuests}" IsChecked="{Binding Raids.RaidEvents.NonSeasonalQuests}"/>
+                    <CheckBox Content="{DynamicResource DisableEvents}" IsChecked="{Binding Raids.RaidEvents.DisableEvents}"/>
+                    <CheckBox Content="{DynamicResource TagillaInterchange}" IsChecked="{Binding Raids.RaidEvents.TagillaInterchange}"/>
+                    <StackPanel>
+                        <CheckBox Content="{DynamicResource GoonsFactory}" IsChecked="{Binding Raids.RaidEvents.GoonsFactory}"/>
+                        <fa:FANumberBox Value="{Binding Raids.RaidEvents.GoonsFactoryChance, Mode=TwoWay}" Classes="MinMax"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <CheckBox Content="{DynamicResource KillaFactory}" IsChecked="{Binding Raids.RaidEvents.KillaFactory}" Cursor="Hand"/>
+                        <fa:FANumberBox Value="{Binding Raids.RaidEvents.KillaFactoryChance, Mode=TwoWay}"  Classes="MinMax" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <CheckBox Content="{DynamicResource CultistBosses}" IsChecked="{Binding Raids.RaidEvents.CultistBosses}" Cursor="Hand"/>
+                        <fa:FANumberBox Value="{Binding Raids.RaidEvents.CultistBossesChance, Mode=TwoWay}"  Classes="MinMax" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Margin="0,5,0,5" Text="{DynamicResource Bloodhounds}" HorizontalAlignment="Center"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Raids.RaidEvents.HoundsCustoms, Mode=TwoWay}" Margin="80,0,0,0"  Width="100"  Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Customs}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Raids.RaidEvents.HoundsWoods, Mode=TwoWay}" Margin="30,0,0,0"  Width="100"  Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Woods}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Margin="0,5,0,5" Text="{DynamicResource RedBlueEvent}" HorizontalAlignment="Center"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Raids.RaidEvents.SkierFighters, Mode=TwoWay}" Margin="80,0,0,0"  Width="100"  Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Customs}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Raids.RaidEvents.PeaceFighters, Mode=TwoWay}" Margin="30,0,0,0"  Width="100"  Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Shoreline}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource RaidStartup}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox  Classes="SectionSwitch" IsChecked="{Binding Raids.RaidStartup.EnableRaidStartup}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding Raids.RaidStartup.EnableRaidStartup}" Margin="10">
+                    <TextBlock Text="{DynamicResource AIDifficulty}"/>
+                    <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.RaidStartup.AIDifficulty, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource AsOnline}"/>
+                        <ComboBoxItem Content="{DynamicResource Easy}"/>
+                        <ComboBoxItem Content="{DynamicResource Medium}"/>
+                        <ComboBoxItem Content="{DynamicResource Hard}"/>
+                        <ComboBoxItem Content="{DynamicResource Impossible}"/>
+                        <ComboBoxItem Content="{DynamicResource Random}"/>
+                    </ComboBox>
+                    <TextBlock Text="{DynamicResource AIAmount}"/>
+                    <ComboBox Foreground ="White" Width="250" x:Name="AIAmount" SelectedIndex="{Binding Raids.RaidStartup.AIAmount, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource AsOnline}"/>
+                        <ComboBoxItem Content="{DynamicResource Low}"/>
+                        <ComboBoxItem Content="{DynamicResource Medium}"/>
+                        <ComboBoxItem Content="{DynamicResource High}"/>
+                        <ComboBoxItem Content="{DynamicResource Horde}"/>
+                        <ComboBoxItem Content="{DynamicResource NoBots}"/>
+                    </ComboBox>
+                    <fa:FANumberBox HorizontalAlignment="Left" Width="250" Value="{Binding Raids.RaidStartup.TimeBeforeDeployLocal, Mode=TwoWay}" Minimum="5" Maximum="60" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource DeployTimer}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <CheckBox Content="{DynamicResource ScavWars}" IsChecked="{Binding Raids.RaidStartup.ScavWars}"/>
+                    <CheckBox Content="{DynamicResource Bosses}" IsChecked="{Binding Raids.RaidStartup.EnableBosses}"/>
+                    <CheckBox Content="{DynamicResource Cursed}" IsChecked="{Binding Raids.RaidStartup.TaggedAndCursed}"/>
+                    <CheckBox Content="{DynamicResource LootRaid}" IsChecked="{Binding Raids.RaidStartup.SaveLoot}"/>
+
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource ForceSeason}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox x:Name="WeatherCheck" Classes="SectionSwitch" IsChecked="{Binding Raids.ForceSeason}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding Raids.ForceSeason}" Margin="10">
+                    <TextBlock Text="{DynamicResource Season}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <ComboBox Foreground ="White" Width="200" x:Name="WeatherBox" SelectedIndex="{Binding Raids.Season, Mode=TwoWay}">
+                        <ComboBoxItem Content="{DynamicResource Summer}"/>
+                        <ComboBoxItem Content="{DynamicResource Autumn}"/>
+                        <ComboBoxItem Content="{DynamicResource Winter}"/>
+                        <ComboBoxItem Content="{DynamicResource Spring}"/>
+                        <ComboBoxItem Content="{DynamicResource Storm}"/>
+                    </ComboBox>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

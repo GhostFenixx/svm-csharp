@@ -1,0 +1,305 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Bots">
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Bots.EnableBots}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="460"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource BotsSpawnChance}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <CheckBox Content="{DynamicResource DisableWeeklyBoss}" IsChecked="{Binding Bots.AIChance.DisableWeeklyBoss}"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.Sanitar, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Sanitar}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.Reshala, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Reshala}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.Shturman, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Shturman}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.Rogue, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Rogues}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.Zryachiy, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Zryachiy}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.Kaban, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Kaban}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.Glukhar, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Glukhar}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.Killa, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Killa}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Text="{DynamicResource Kollontay}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.KolontayGZ, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource GroundZeroHard}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.KolontayStreets, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Streets}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Text="{DynamicResource Partisan}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+                    <CheckBox Content="{DynamicResource ForcePartisan}" IsChecked="{Binding Bots.AIChance.ForcePartisan}" ToolTip.Tip="{DynamicResource ForcePartisan_TT}"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.PartisanShoreline, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Shoreline}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.PartisanLighthouse, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lighthouse}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.PartisanWoods, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Woods}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.PartisanCustoms, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Customs}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Text="{DynamicResource Tagilla}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.Tagilla, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FactoryDay}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.TagillaNight, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FactoryNight}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Text= "{DynamicResource Raiders}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.RaiderLab, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lab}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.RaiderReserve, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Reserve}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Text="{DynamicResource Cultist}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.CultistFactory, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FactoryNight}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.CultistWoods, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Woods}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.CultistCustoms, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Customs}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.CultistShoreline, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Shoreline}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.CultistGroundZero, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource GroundZeroHard}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <TextBlock Text="{DynamicResource Goons}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.TrioLighthouse, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lighthouse}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.AIChance.TrioWoods, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Woods}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.Trio, Mode=TwoWay}" Classes="MinMax" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Customs}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Bots.AIChance.TrioShoreline, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Shoreline}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <CheckBox Content="{DynamicResource EqualHealth}" ToolTip.Tip="{DynamicResource EqualHealth_TT}" IsChecked="{Binding Bots.EqualHealth}"/>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource BotsArmorDurab}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10" HorizontalAlignment="Left">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource SCAVAI}" Width="180" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                        <fa:FANumberBox Value="{Binding Bots.SCAV.ArmorMin, Mode=TwoWay}"  Maximum="{Binding Bots.SCAV.ArmorMax}" Margin="5,0,5,0" Width="100" Classes="MinMax" VerticalAlignment="Bottom">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.SCAV.ArmorMax, Mode=TwoWay}" Minimum="{Binding Bots.SCAV.ArmorMin}" Maximum="100" Margin="5,0,5,0" Width="100" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource SCAVSniper}" TextWrapping="Wrap" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Marksman.ArmorMin, Mode=TwoWay}"  Maximum="{Binding Bots.Marksman.ArmorMax}"   Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Marksman.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Bots.Marksman.ArmorMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Raiders}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Raider.ArmorMin, Mode=TwoWay}"   Maximum="{Binding Bots.Raider.ArmorMax}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Raider.ArmorMax, Mode=TwoWay}"   Minimum="{Binding Bots.Raider.ArmorMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Rogues}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Rogue.ArmorMin, Mode=TwoWay}"  Maximum="{Binding Bots.Rogue.ArmorMax}"   Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Rogue.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Bots.Rogue.ArmorMin}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource PMCAI}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.PMC.ArmorMin, Mode=TwoWay}" Maximum="{Binding Bots.PMC.ArmorMax}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.PMC.ArmorMax, Mode=TwoWay}" Minimum="{Binding Bots.PMC.ArmorMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Bosses}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Boss.ArmorMin, Mode=TwoWay}" Maximum="{Binding Bots.Boss.ArmorMax}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Boss.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Bots.Boss.ArmorMin}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Followers}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Follower.ArmorMin, Mode=TwoWay}" Maximum="{Binding Bots.Follower.ArmorMax}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Follower.ArmorMax, Mode=TwoWay}"  Minimum="{Binding Bots.Follower.ArmorMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource BotsWeaponDurab}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10" HorizontalAlignment="Left">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource SCAVAI}" Width="180" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                        <fa:FANumberBox Value="{Binding Bots.SCAV.WeaponMin, Mode=TwoWay}"  Maximum="{Binding Bots.SCAV.WeaponMax}" Margin="5,0,5,0" Width="100" Classes="MinMax" VerticalAlignment="Bottom">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Bots.SCAV.WeaponMax, Mode=TwoWay}" Minimum="{Binding Bots.SCAV.WeaponMin}" Margin="5,0,5,0" Width="100" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource SCAVSniper}" TextWrapping="Wrap" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Marksman.WeaponMin, Mode=TwoWay}"  Maximum="{Binding Bots.Marksman.WeaponMax}"   Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Marksman.WeaponMax, Mode=TwoWay}"  Minimum="{Binding Bots.Marksman.WeaponMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Raiders}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Raider.WeaponMin, Mode=TwoWay}"   Maximum="{Binding Bots.Raider.WeaponMax}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Raider.WeaponMax, Mode=TwoWay}"   Minimum="{Binding Bots.Raider.WeaponMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Rogues}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Rogue.WeaponMin, Mode=TwoWay}"  Maximum="{Binding Bots.Rogue.WeaponMax}"   Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Rogue.WeaponMax, Mode=TwoWay}"  Minimum="{Binding Bots.Rogue.WeaponMin}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource PMCAI}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.PMC.WeaponMin, Mode=TwoWay}" Maximum="{Binding Bots.PMC.WeaponMax}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.PMC.WeaponMax, Mode=TwoWay}" Minimum="{Binding Bots.PMC.WeaponMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Bosses}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Boss.WeaponMin, Mode=TwoWay}" Maximum="{Binding Bots.Boss.WeaponMax}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Boss.WeaponMax, Mode=TwoWay}"  Minimum="{Binding Bots.Boss.WeaponMin}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Followers}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Bots.Follower.WeaponMin, Mode=TwoWay}" Maximum="{Binding Bots.Follower.WeaponMax}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Bots.Follower.WeaponMax, Mode=TwoWay}"  Minimum="{Binding Bots.Follower.WeaponMin}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

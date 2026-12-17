@@ -1,0 +1,275 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Traders">
+    <Grid>
+        <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Traders.EnableTraders}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="540"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Column="0" Grid.Row="0">
+                <Expander>
+                    <Expander.Header>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                    </Expander.Header>
+                    <StackPanel Margin="10">
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Margin="0,0,0,5" Width="200" TextWrapping="Wrap" Text="{DynamicResource TraderOffers}" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                            <fa:FANumberBox Width="120" Value="{Binding Traders.CurrencyOffers, Mode=TwoWay}" Classes="ZeroMults">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock HorizontalAlignment="Center" Text="{DynamicResource CurrencyOffers}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Width="120" Value="{Binding Traders.BarterOffers, Mode=TwoWay}" Classes="ZeroMults">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock HorizontalAlignment="Center" Text="{DynamicResource BarterOffers}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Width="200" TextWrapping="Wrap" Text="{DynamicResource TraderRestrictions}" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                            <fa:FANumberBox Width="120"  VerticalAlignment="Center" Value="{Binding Traders.CurrencyRestrictions, Mode=TwoWay}" Classes="ZeroMults"/>
+                            <fa:FANumberBox Width="120" VerticalAlignment="Center" Value="{Binding Traders.BarterRestrictions, Mode=TwoWay}" Classes="ZeroMults"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Margin="0,0,0,5" Width="200" VerticalAlignment="Bottom" TextWrapping="Wrap" Text="{DynamicResource QuestRedeemTime}" HorizontalAlignment="Left"/>
+                            <fa:FANumberBox Width="120" Value="{Binding Traders.QuestRedeemDefault, Mode=TwoWay}" Minimum="6" Maximum="144" Classes="FlatsSmall">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock HorizontalAlignment="Center" Text="{DynamicResource Default}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Width="120" Value="{Binding Traders.QuestRedeemUnheard, Mode=TwoWay}" Minimum="6" Maximum="144" Classes="FlatsSmall">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock HorizontalAlignment="Center" Text="{DynamicResource Unheard}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <fa:FANumberBox Margin="5,5,0,5" Value="{Binding Traders.MinDurabSell, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource MinDurabSell}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Margin="5,5,0,5" Value="{Binding Traders.PlantingTime, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource PlantingTime}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <CheckBox Content="{DynamicResource UnlockJaeger}" IsChecked="{Binding Traders.UnlockJaeger}"/>
+                        <CheckBox Content="{DynamicResource UnlockRef}" IsChecked="{Binding Traders.UnlockRef}"/>
+                        <CheckBox Content="{DynamicResource RandomizeAssort}" IsChecked="{Binding Traders.RandomizeAssort}" ToolTip.Tip="{DynamicResource RandomizeAssort_TT}"/>
+                        <CheckBox Content="{DynamicResource FIRTrade}" IsChecked="{Binding Traders.FIRTrade}"/>
+                        <CheckBox Content="{DynamicResource AllQuestsAvailable}" ToolTip.Tip="{DynamicResource AllQuestsAvailable_TT}" Foreground="#FFFF3B3B"  IsChecked="{Binding Traders.AllQuestsAvailable}"/>
+                        <CheckBox Content="{DynamicResource RemoveTimeCondition}"  IsChecked="{Binding Traders.RemoveTimeCondition}" ToolTip.Tip="{DynamicResource RemoveTimeCondition_TT}"/>
+                        <CheckBox Content="{DynamicResource TradersLevel}"  IsChecked="{Binding Traders.TradersLevel}"/>
+                        <CheckBox Content="{DynamicResource TradersCurrency}"  IsChecked="{Binding Traders.TradersCurrency}"/>
+                        <CheckBox Content="{DynamicResource TradersStanding}"  IsChecked="{Binding Traders.TradersStanding}"/>
+                        <CheckBox Content="{DynamicResource FIRRestrictsQuests}" IsChecked="{Binding Traders.FIRRestrictsQuests}"/>
+                        <CheckBox Content="{DynamicResource UnlockQuestAssort}" Foreground="#FFFFA73B"  ToolTip.Tip="{DynamicResource UnlockQuestAssort_TT}" IsChecked="{Binding Traders.UnlockQuestAssort}"/>
+                    </StackPanel>
+                </Expander>
+                <Expander>
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock Classes="TabText" Text="{DynamicResource FenceSettings}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                            <CheckBox x:Name="FenceCheck" Classes="SectionSwitch" IsChecked="{Binding Traders.Fence.EnableFence}"/>
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel Margin="10" IsEnabled="{Binding Traders.Fence.EnableFence}">
+
+                        <fa:FANumberBox Value="{Binding Traders.Fence.AmountOnSale, Mode=TwoWay}" Maximum="600">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FenceAmountOnSale}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Traders.Fence.PremiumAmountOnSale, Mode=TwoWay}" Maximum="400">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FencePremiumAmountOnSale}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Traders.Fence.PresetCount, Mode=TwoWay}" Maximum="30">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FencePresetCount}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Traders.Fence.PriceMult, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FencePriceMult}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Traders.Fence.PresetMult, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FencePresetMult}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <DockPanel Margin="0,5,0,5">
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource FenceGunDurability}" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                            <fa:FANumberBox Value="{Binding Traders.Fence.ArmorDurability_Min, Mode=TwoWay}" Maximum="{Binding Traders.Fence.ArmorDurability_Max}" Width="100" Classes="MinMax">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.Fence.ArmorDurability_Max, Mode=TwoWay}" Minimum="{Binding Traders.Fence.ArmorDurability_Min}" Width="100" Classes="MinMax">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel Margin="0,5,0,5">
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource FenceArmorDurability}" Width="200"  VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Traders.Fence.GunDurability_Min, Mode=TwoWay}" Maximum="{Binding Traders.Fence.GunDurability_Max}" Width="100" Classes="MinMax"/>
+                            <fa:FANumberBox Value="{Binding Traders.Fence.GunDurability_Max, Mode=TwoWay}" Minimum="{Binding Traders.Fence.GunDurability_Min}" Width="100" Classes="MinMax"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,5,0,5">
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource StockTime}" Width="200"  VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Traders.Fence.StockTime_Min, Mode=TwoWay}" Minimum="5" Maximum="195" Width="100" Classes="FlatsSmall"/>
+                            <fa:FANumberBox Value="{Binding Traders.Fence.StockTime_Max, Mode=TwoWay}" Maximum="200" Minimum="{Binding Traders.Fence.StockTime_Min}" Width="100" Classes="FlatsSmall"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Grid.Row="0">
+                <Expander>
+                    <Expander.Header>
+                        <TextBlock Classes="TabText" ToolTip.Tip="{DynamicResource PriceMarkup_TT}" Text="{DynamicResource PriceMarkup}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                    </Expander.Header>
+                    <StackPanel Margin="10">
+                        <DockPanel>
+                            <fa:FANumberBox Value="{Binding Traders.TraderMarkup.Prapor, Mode=TwoWay}" Classes="MinMax" Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Prapor}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.TraderMarkup.Therapist, Mode=TwoWay}" Classes="MinMax"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Therapist}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel>
+                            <fa:FANumberBox  Value="{Binding Traders.TraderMarkup.Fence, Mode=TwoWay}" Classes="MinMax"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Fence}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox  Value="{Binding Traders.TraderMarkup.Skier, Mode=TwoWay}" Classes="MinMax"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Skier}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel>
+                            <fa:FANumberBox Value="{Binding Traders.TraderMarkup.Peacekeeper, Mode=TwoWay}" Classes="MinMax"   Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Peacekeeper}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.TraderMarkup.Mechanic, Mode=TwoWay}" Classes="MinMax"   Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Mechanic}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel>
+                            <fa:FANumberBox Value="{Binding Traders.TraderMarkup.Ragman, Mode=TwoWay}" Classes="MinMax"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Ragman}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.TraderMarkup.Jaeger, Mode=TwoWay}" Classes="MinMax"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Jaeger}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <fa:FANumberBox Value="{Binding Traders.TraderMarkup.Ref, Mode=TwoWay}" HorizontalAlignment="Left" Classes="MinMax"  Width="150">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Ref}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </StackPanel>
+                </Expander>
+                <Expander>
+                    <Expander.Header>
+                        <TextBlock Classes="TabText" ToolTip.Tip="{DynamicResource PriceAssort_TT}" Text="{DynamicResource PriceAssort}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                    </Expander.Header>
+                    <StackPanel Margin="10">
+                        <DockPanel>
+                            <fa:FANumberBox Value="{Binding Traders.TraderSell.Prapor, Mode=TwoWay}" Classes="Mults" Width="150" >
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Prapor}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.TraderSell.Therapist, Mode=TwoWay}" Classes="Mults" Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Therapist}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel>
+                            <fa:FANumberBox  Value="{Binding Traders.TraderSell.Skier, Mode=TwoWay}" Classes="Mults"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Skier}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.TraderSell.Peacekeeper, Mode=TwoWay}" Classes="Mults"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Peacekeeper}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel>
+                            <fa:FANumberBox Value="{Binding Traders.TraderSell.Ragman, Mode=TwoWay}" Classes="Mults" Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Ragman}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.TraderSell.Jaeger, Mode=TwoWay}" Classes="Mults" Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Jaeger}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <DockPanel>
+                            <fa:FANumberBox Value="{Binding Traders.TraderSell.Mechanic, Mode=TwoWay}" Classes="Mults"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Mechanic}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Traders.TraderSell.Ref, Mode=TwoWay}" Classes="Mults"  Width="150">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Ref}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                    </StackPanel>
+                </Expander>
+                <Expander>
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock Classes="TabText" Text="{DynamicResource Lightkeeper}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                            <CheckBox  Classes="SectionSwitch" IsChecked="{Binding Traders.LightKeeper.EnableLightKeeper}"/>
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel x:Name="LightKeeperSection" Margin="10" IsEnabled="{Binding Traders.LightKeeper.EnableLightKeeper}">
+                        <fa:FANumberBox Margin="5,5,0,5" Value="{Binding Traders.LightKeeper.AccessTime, Mode=TwoWay}" Minimum="1" Maximum="120" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LightKeeperEntry}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Margin="5,5,0,5" Value="{Binding Traders.LightKeeper.LeaveTime, Mode=TwoWay}" Minimum="1" Maximum="10" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LightKeeperLeave}" ToolTip.Tip="{DynamicResource LightKeeperLeave_TT}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
