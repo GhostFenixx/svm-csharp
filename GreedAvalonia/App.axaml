@@ -1,0 +1,238 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sty="using:FluentAvalonia.Styling"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             x:Class="Greed.App"
+             Name="Greed"
+             RequestedThemeVariant="Dark">
+    <!--
+        Port of Greed/App.xaml. WPF keyed styles (Style="{StaticResource X}") are style classes
+        here (Classes="X"); WPF triggers are pseudo-classes (:pointerover, :checked, :disabled...).
+    -->
+    <Application.Resources>
+        <FontFamily x:Key="Bender">avares://Greed/Resources/Bender.otf#Bender</FontFamily>
+        <SolidColorBrush x:Key="GreedBeige" Color="#FFC5C3B2"/>
+        <SolidColorBrush x:Key="GreedDark" Color="#FF0D0D0E"/>
+    </Application.Resources>
+
+    <Application.Styles>
+        <sty:FluentAvaloniaTheme PreferSystemTheme="False" PreferUserAccentColor="False"/>
+
+        <!-- Enablers: a section is dimmed while switched off -->
+        <Style Selector="Grid.Enablers">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="Grid.Enablers:disabled">
+            <Setter Property="Opacity" Value="0.2"/>
+        </Style>
+
+        <Style Selector="TextBlock.TabText">
+            <Setter Property="FontFamily" Value="{StaticResource Bender}"/>
+            <Setter Property="Margin" Value="5,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="ToolTip">
+            <Setter Property="Foreground" Value="{StaticResource GreedBeige}"/>
+            <Setter Property="Background" Value="#CC000000"/>
+            <Setter Property="BorderBrush" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MaxWidth" Value="800"/>
+        </Style>
+
+        <Style Selector="ScrollViewer">
+            <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
+            <!-- sections are laid out for WPF Greed's fixed 1215 px; scroll when the window is narrower -->
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+        </Style>
+
+        <Style Selector="Image">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+        </Style>
+
+        <Style Selector="DockPanel.Healthback">
+            <Setter Property="Width" Value="125"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                    <GradientStop Color="#008D00" Offset="0"/>
+                    <GradientStop Color="#004500" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="Expander">
+            <Setter Property="BorderBrush" Value="#585D60"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,5,5"/>
+            <Setter Property="IsExpanded" Value="True"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <!-- NumberBox: the style that affects all, then the WPF keyed styles as classes -->
+        <Style Selector="fa|FANumberBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Margin" Value="0,2,0,4"/>
+            <Setter Property="ValidationMode" Value="InvalidInputOverwritten"/>
+            <!-- ModernWPF hid them by default; inline buttons eat the narrow boxes -->
+            <Setter Property="SpinButtonPlacementMode" Value="Hidden"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.Mults">
+            <Setter Property="SimpleNumberFormat" Value="F2"/>
+            <Setter Property="SmallChange" Value="0.25"/>
+            <Setter Property="Maximum" Value="100"/>
+            <Setter Property="Minimum" Value="0.01"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.ZeroMults">
+            <Setter Property="SimpleNumberFormat" Value="F2"/>
+            <Setter Property="SmallChange" Value="0.25"/>
+            <Setter Property="Maximum" Value="100"/>
+            <Setter Property="Minimum" Value="0"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.ThreeMults">
+            <Setter Property="SimpleNumberFormat" Value="F3"/>
+            <Setter Property="SmallChange" Value="0.20"/>
+            <Setter Property="Maximum" Value="100"/>
+            <Setter Property="Minimum" Value="0.001"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.MinusMults">
+            <Setter Property="SimpleNumberFormat" Value="F2"/>
+            <Setter Property="SmallChange" Value="0.10"/>
+            <Setter Property="Maximum" Value="10"/>
+            <Setter Property="Minimum" Value="-10"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.FlatsSmall">
+            <Setter Property="SmallChange" Value="5"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="2000"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.FlatsBig">
+            <Setter Property="SmallChange" Value="5000"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="20000000"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.MinMax">
+            <Setter Property="SmallChange" Value="5"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="100"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.MinMaxOne">
+            <Setter Property="SmallChange" Value="5"/>
+            <Setter Property="Minimum" Value="1"/>
+            <Setter Property="Maximum" Value="168"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.SizesHeight">
+            <Setter Property="SmallChange" Value="1"/>
+            <Setter Property="Minimum" Value="1"/>
+            <Setter Property="Maximum" Value="18"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.SizesWidth">
+            <Setter Property="SmallChange" Value="1"/>
+            <Setter Property="Minimum" Value="1"/>
+            <Setter Property="Maximum" Value="36"/>
+        </Style>
+        <Style Selector="fa|FANumberBox.Health">
+            <Setter Property="SmallChange" Value="15"/>
+            <Setter Property="Minimum" Value="5"/>
+            <Setter Property="Maximum" Value="5000"/>
+            <Setter Property="Foreground" Value="#018E00"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+
+        <!-- CheckBox: lock / fulfilled icon with an underline, like the WPF template -->
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Opacity" Value="0.9"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource GreedBeige}" Height="30" Margin="0,5,0,5" Background="Transparent">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Name="Icon" Width="30" Height="30" Opacity="0.8"
+                                   Source="avares://Greed/Resources/Icons/icon_requirement_locked.png"/>
+                            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="CheckBox:checked /template/ Image#Icon">
+            <Setter Property="Source" Value="avares://Greed/Resources/Icons/icon_requirement_fulfilled.png"/>
+        </Style>
+
+        <!-- SectionSwitch: the generator power switch on tab and expander headers -->
+        <Style Selector="CheckBox.SectionSwitch">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Image Name="Switch" Width="30" Height="30" Margin="0,0,5,0" HorizontalAlignment="Right"
+                           Source="avares://Greed/Resources/Icons/icon_switcher_generator_off.png"/>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="CheckBox.SectionSwitch:checked /template/ Image#Switch">
+            <Setter Property="Source" Value="avares://Greed/Resources/Icons/icon_switcher_generator_on.png"/>
+        </Style>
+
+        <Style Selector="TabControl">
+            <Setter Property="Background" Value="{StaticResource GreedDark}"/>
+            <Setter Property="Opacity" Value="0.9"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style Selector="TabItem">
+            <Setter Property="Width" Value="260"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="{StaticResource GreedBeige}"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="TabBorder" CornerRadius="3,3,0,0" Background="{StaticResource GreedDark}">
+                        <ContentPresenter Name="PART_HeaderPresenter" Content="{TemplateBinding Header}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          HorizontalContentAlignment="Stretch" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="TabItem:pointerover /template/ Border#TabBorder, TabItem:selected /template/ Border#TabBorder">
+            <Setter Property="Background" Value="Gray"/>
+        </Style>
+        <Style Selector="TabItem:pointerover, TabItem:selected">
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+
+        <!-- Class "Greed" so buttons inside control templates (e.g. a TextBox clear button) keep their look -->
+        <Style Selector="Button.Greed">
+            <Setter Property="FontFamily" Value="{StaticResource Bender}"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource GreedBeige}"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="ButtonBorder" Background="{TemplateBinding Background}">
+                        <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.Greed:pointerover">
+            <Setter Property="Background" Value="{StaticResource GreedBeige}"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+    </Application.Styles>
+</Application>

@@ -1,0 +1,195 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Services">
+    <Grid>
+        <Grid  Classes="Enablers" Margin="5" IsEnabled="{Binding Services.EnableServices}">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="460"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Column="0" Grid.Row="0">
+                <Expander>
+                    <Expander.Header>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Clothing}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                    </Expander.Header>
+                    <StackPanel Margin="10">
+                        <CheckBox Content="{DynamicResource ClothesAnySide}" IsChecked="{Binding Services.ClothesAnySide}" ToolTip.Tip="{DynamicResource ClothesAnySide_TT}"/>
+                        <CheckBox Content="{DynamicResource ScavClothes}" IsChecked="{Binding Services.ScavClothes}" ToolTip.Tip="{DynamicResource ClothesAnySide_TT}"/>
+                        <CheckBox Content="{DynamicResource ClothesLevelUnlock}" IsChecked="{Binding Services.ClothesLevelUnlock}" ToolTip.Tip="{DynamicResource ClothesLevelUnlock_TT}"/>
+                        <CheckBox Content="{DynamicResource ClothesFree}" IsChecked="{Binding Services.ClothesFree}"  ToolTip.Tip="{DynamicResource ClothesFree_TT}"/>
+                    </StackPanel>
+                </Expander>
+                <Expander>
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock Classes="TabText" Text="{DynamicResource Insurance}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                            <CheckBox Classes="SectionSwitch" IsChecked="{Binding Services.EnableInsurance}"/>
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel Margin="10" HorizontalAlignment="Left" IsEnabled="{Binding Services.EnableInsurance}">
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource InsuranceMinimumTime}" Width="200" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                            <fa:FANumberBox Value="{Binding Services.Therapist_Min, Mode=TwoWay}" Minimum="1" Maximum="{Binding Services.Therapist_Max}"  Margin="5,0,5,0" Width="100" Classes="MinMaxOne">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Therapist}" HorizontalAlignment="Center"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Services.Prapor_Min, Mode=TwoWay}" Minimum="1" Maximum="{Binding Services.Prapor_Max}"   Margin="5,0,5,0" Width="100" Classes="MinMaxOne">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Prapor}" HorizontalAlignment="Center"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource InsuranceMaximumTime}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.Therapist_Max, Mode=TwoWay}"  Minimum="{Binding Services.Therapist_Min}"   Margin="5,0,5,0" Width="100" Classes="MinMaxOne" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.Prapor_Max, Mode=TwoWay}" Minimum="{Binding Services.Prapor_Min}"  Margin="5,0,5,0" Width="100" Classes="MinMaxOne" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource InsuranceStorageTime}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.TherapistStorageTime, Mode=TwoWay}" Minimum="1" Maximum="14400"  Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                            <fa:FANumberBox Value="{Binding Services.PraporStorageTime, Mode=TwoWay}" Minimum="1"  Maximum="14400" Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource InsuranceTradersChance}" Width="200" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.ReturnChanceTherapist, Mode=TwoWay}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                            <fa:FANumberBox Value="{Binding Services.ReturnChancePrapor, Mode=TwoWay}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource InsuranceTradersPriceMult}" ToolTip.Tip="{DynamicResource InsuranceTradersPriceMult_TT}" TextWrapping="Wrap" Width="250" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource Lvl1}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultTherapistLvl1, Mode=TwoWay}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultPraporLvl1, Mode=TwoWay}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource Lvl2}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultTherapistLvl2, Mode=TwoWay}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultPraporLvl2, Mode=TwoWay}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource Lvl3}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultTherapistLvl3, Mode=TwoWay}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultPraporLvl3, Mode=TwoWay}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        </DockPanel>
+                        <DockPanel Margin="5,5,0,5">
+                            <TextBlock Text="{DynamicResource Lvl4}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultTherapistLvl4, Mode=TwoWay}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                            <fa:FANumberBox Value="{Binding Services.InsuranceMultPraporLvl4, Mode=TwoWay}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        </DockPanel>
+                        <fa:FANumberBox Value="{Binding Services.InsuranceAttachmentChance, Mode=TwoWay}" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource InsuranceAttachmentChance}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Services.InsuranceInterval, Mode=TwoWay}" Minimum="180" Maximum="720" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Foreground="#FFFFA73B" ToolTip.Tip="{DynamicResource InsuranceInterval_TT}" Text="{DynamicResource InsuranceInterval}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <StackPanel>
+                            <CheckBox Content="{DynamicResource InsuranceTimeOverride}" ToolTip.Tip="{DynamicResource InsuranceTimeOverride_TT}"  IsChecked="{Binding Services.EnableTimeOverride}" Cursor="Hand"/>
+                            <fa:FANumberBox Margin="0,0,0,5" Value="{Binding Services.InsuranceTimeOverride, Mode=TwoWay}" Minimum="180" Maximum="3600" Classes="FlatsSmall" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Grid.Row="0">
+                <Expander>
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock Classes="TabText" Text="{DynamicResource Repair}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                            <CheckBox Classes="SectionSwitch" IsChecked="{Binding Services.EnableRepair}"/>
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel Margin="10" IsEnabled="{Binding Services.EnableRepair}">
+                        <fa:FANumberBox Value="{Binding Services.RepairBox.RepairMult, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource RepairMarkup}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Services.RepairBox.ArmorSkillMult, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource ArmorSkillMult}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Services.RepairBox.WeaponMaintenanceSkillMult, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource WeaponMaintenanceSkillMult}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <TextBlock Text="{DynamicResource IntellectSkillMult}" Margin="10" HorizontalAlignment="Center"/>
+                        <DockPanel>
+                            <fa:FANumberBox Value="{Binding Services.RepairBox.IntellectSkillMultWeaponKit, Mode=TwoWay}" Width="200" Classes="ThreeMults">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource WeaponRepairKit}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Services.RepairBox.IntellectSkillMultArmorKit, Mode=TwoWay}" Width="200" Classes="ThreeMults">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource ArmorRepairKit}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </DockPanel>
+                        <TextBlock Text="{DynamicResource IntellectSkillLimit}" Margin="10" HorizontalAlignment="Center"/>
+                        <CheckBox Content="{DynamicResource NoRandomDamageOnRepair}" IsChecked="{Binding Services.RepairBox.NoRandomRepair}"/>
+                        <CheckBox Content="{DynamicResource NoPermDamageWeapon}" IsChecked="{Binding Services.RepairBox.OpGunRepair}"/>
+                        <CheckBox Content="{DynamicResource NoPermDamageArmor}" IsChecked="{Binding Services.RepairBox.OpArmorRepair}"/>
+                    </StackPanel>
+                </Expander>
+                <Expander>
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock Classes="TabText" Text="{DynamicResource HealthMarkup}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                            <CheckBox  Classes="SectionSwitch" IsChecked="{Binding Services.EnableHealMarkup}"/>
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel Margin="10" IsEnabled="{Binding Services.EnableHealMarkup}">
+                        <fa:FANumberBox Value="{Binding Services.FreeHealLvl, Mode=TwoWay}" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FreeHealLvl}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Services.FreeHealRaids, Mode=TwoWay}" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource FreeHealRaids}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <TextBlock Text="{DynamicResource TherapistHealthPrice}" TextWrapping="Wrap" Width="250" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Services.TherapistLvl1, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lvl1}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Services.TherapistLvl2, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lvl2}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Services.TherapistLvl3, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lvl3}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Services.TherapistLvl4, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lvl4}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

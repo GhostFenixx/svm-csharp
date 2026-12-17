@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.PMC">
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding PMC.EnablePMC}">
+        <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="460"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Column="0" Grid.Row="0">
+                    <Expander>
+                        <Expander.Header>
+                            <TextBlock Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        </Expander.Header>
+                        <StackPanel Margin="10">
+                            <!--<StackPanel>
+          <CheckBox Content="{DynamicResource ForcePMC}" IsChecked="{Binding PMC.ForceCustomWaves}"/>
+          <fa:FANumberBox Value="{Binding PMC.CustomWaveChance, Mode=TwoWay}" Classes="FlatsSmall"/>
+         </StackPanel>-->
+                            <fa:FANumberBox  Value="{Binding PMC.PMCRatio, Mode=TwoWay}" ToolTip.Tip="{DynamicResource PMCRatio_TT}" Classes="MinMax">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Foreground="RoyalBlue" Text="{DynamicResource PMCRatio}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding PMC.LevelUpMargin, Mode=TwoWay}" Minimum="1" Maximum="70" Classes="MinMax">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource PMCLevelUpMargin}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding PMC.LevelDownMargin, Mode=TwoWay}" Minimum="1" Maximum="70" Classes="MinMax">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource PMCLevelDownMargin}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <CheckBox Content="{DynamicResource LootMelee}" IsChecked="{Binding PMC.LootableMelee}"/>
+                            <CheckBox Content="{DynamicResource DisableLowLevelPMC}" IsChecked="{Binding PMC.DisableLowLevelPMC}"/>
+                        </StackPanel>
+                    </Expander>
+                    <!--<Expander>
+                        <Expander.Header>
+                            <DockPanel>
+                                <TextBlock Classes="TabText" Text="{DynamicResource AIConverter}" VerticalAlignment="Center"  Foreground="RoyalBlue" FontSize="20"/>
+                                <CheckBox Classes="SectionSwitch" IsChecked="{Binding PMC.AItoPMC.AIConverterEnable}"/>
+                            </DockPanel>
+                        </Expander.Header>
+                <StackPanel IsEnabled="{Binding PMC.AItoPMC.AIConverterEnable}" Margin="10">
+                            <fa:FANumberBox Value="{Binding PMC.AItoPMC.PMCToScav, Mode=TwoWay}" Classes="MinMax">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource PMCToAI}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding PMC.AItoPMC.ScavToPMC, Mode=TwoWay}" Classes="MinMax">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource AIToPMC}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                        </StackPanel>
+                    </Expander>-->
+                </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Chances}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding PMC.ChancesEnable}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding PMC.ChancesEnable}" Margin="10">
+                    <fa:FANumberBox Value="{Binding PMC.PMCChance.PMCLooseWep, Mode=TwoWay}" Classes="MinMax">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource WeaponInBackpacks}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding PMC.PMCChance.PMCWepEnhance, Mode=TwoWay}" Classes="MinMax">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PMCUpgradedWeapon}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding PMC.PMCChance.PMCNamePrefix, Mode=TwoWay}" Classes="MinMax">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PMCHaveYourName}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding PMC.PMCChance.PMCAllNamePrefix, Mode=TwoWay}" Classes="MinMax">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource AllPMCHaveYourName}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding PMC.PMCChance.HostileSamePMC, Mode=TwoWay}" Classes="MinMax">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PMCSameHostility}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding PMC.PMCChance.HostilePMC, Mode=TwoWay}" Classes="MinMax">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource PMCHostility}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource PMCNames}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding PMC.NamesEnable}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding PMC.NamesEnable}" Margin="10">
+                    <DockPanel>
+                        <TextBox TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding PMC.PMCNameList}" Height="220"/>
+                    </DockPanel>
+                    <CheckBox Content="{DynamicResource OverridePMCNames}" IsChecked="{Binding PMC.NameOverride}"/>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

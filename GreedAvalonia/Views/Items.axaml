@@ -1,0 +1,218 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Items">
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Items.EnableItems}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="550"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <CheckBox Content="{DynamicResource AllExaminedItems}" IsChecked="{Binding Items.AllExaminedItems}"/>
+                        <CheckBox Margin="15,0,0,0" Content="{DynamicResource ExamineKeys}"  IsChecked="{Binding Items.ExamineKeys}"/>
+                    </DockPanel>
+                    <CheckBox Content="{DynamicResource EquipRigsWithArmors}" IsChecked="{Binding Items.EquipRigsWithArmors}" ToolTip.Tip="{DynamicResource EquipRigsWithArmors_TT}"/>
+                    <CheckBox Content="{DynamicResource RemoveBackpacksRestrictions}" Foreground="#FFFFA73B" IsChecked="{Binding Items.RemoveBackpacksRestrictions}" ToolTip.Tip="{DynamicResource RemoveBackpacksRestrictions_TT}"/>
+                    <CheckBox Content="{DynamicResource RemoveSecureContainerFilters}" Foreground="#FFFFA73B" IsChecked="{Binding Items.RemoveSecureContainerFilters}" ToolTip.Tip="{DynamicResource RemoveSecureContainerFilters_TT}"/>
+                    <CheckBox Content="{DynamicResource RemoveRaidRestr}" IsChecked="{Binding Items.RemoveRaidRestr}" ToolTip.Tip="{DynamicResource RemoveRaidRestr_TT}"/>
+                    <CheckBox Content="{DynamicResource NoGearPenalty}" IsChecked="{Binding Items.NoGearPenalty}" ToolTip.Tip="{DynamicResource NoGearPenalty_TT}"/>
+                    <CheckBox Content="{DynamicResource RaidDrop}" IsChecked="{Binding Items.RaidDrop}" ToolTip.Tip="{DynamicResource RaidDrop_TT}"/>
+                    <CheckBox Content="{DynamicResource PistolToMain}" IsChecked="{Binding Items.PistolToMain}" ToolTip.Tip="{DynamicResource PistolToMain_TT}"/>
+                    <CheckBox Content="{DynamicResource SMGToHolster}" IsChecked="{Binding Items.SMGToHolster}" ToolTip.Tip="{DynamicResource SMGToHolster_TT}"/>
+                    <CheckBox Content="{DynamicResource WeaponHeatOff}" IsChecked="{Binding Items.WeaponHeatOff}"/>
+                    <CheckBox Content="{DynamicResource SurvCMSToSpec}" IsChecked="{Binding Items.SurvCMSToSpec}"/>
+                    <CheckBox Content="{DynamicResource SurvCMSSecConBlock}" IsChecked="{Binding Items.SurvCMSSecConBlock}"/>
+                    <fa:FANumberBox Classes="MinMaxOne" Value="{Binding Items.BackpackStacking, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource BackpackStacking}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+            <DockPanel>
+                <Expander Width="275" x:Name="AmmoExpander" Collapsed="CurrencyAmmoExpander_Collapsed" Expanded="CurrencyAmmoExpander_Expanded">
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock Classes="TabText" Text="{DynamicResource AmmoStack}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                            <CheckBox Classes="SectionSwitch"  IsChecked="{Binding Items.AmmoSwitch}"/>
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel Margin="10" IsEnabled="{Binding Items.AmmoSwitch}">
+                        <fa:FANumberBox Value="{Binding Items.AmmoStacks.PistolRound, Mode=TwoWay}" Classes="FlatsSmall"  ToolTip.Tip="{DynamicResource PistolRound_TT}">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource PistolRound}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Items.AmmoStacks.ShotgunRound, Mode=TwoWay}" Classes="FlatsSmall"  ToolTip.Tip="{DynamicResource ShotgunRound_TT}">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource ShotgunRound}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Items.AmmoStacks.RifleRound, Mode=TwoWay}" Classes="FlatsSmall"  ToolTip.Tip="{DynamicResource RifleRound_TT}">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource RifleRound}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Items.AmmoStacks.MarksmanRound, Mode=TwoWay}" Classes="FlatsSmall"  ToolTip.Tip="{DynamicResource MarksmanRound_TT}">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource MarksmanRound}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Items.AmmoStacks.LargeCaliberRound, Mode=TwoWay}" Classes="FlatsSmall"  ToolTip.Tip="{DynamicResource LargeCaliberRound_TT}">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LargeCaliberRound}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </StackPanel>
+                </Expander>
+
+                <Expander x:Name="CurrencyExpander" Collapsed="CurrencyAmmoExpander_Collapsed" Expanded="CurrencyAmmoExpander_Expanded">
+                    <Expander.Header>
+                        <DockPanel>
+                            <TextBlock Classes="TabText" Text="{DynamicResource CurrencyStack}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                            <CheckBox Classes="SectionSwitch" IsChecked="{Binding Items.EnableCurrency}"/>
+
+                        </DockPanel>
+                    </Expander.Header>
+                    <StackPanel Margin="10" IsEnabled="{Binding Items.EnableCurrency}">
+                        <!--<CheckBox Content="{DynamicResource DisableDefaultCashStack}" ToolTip.Tip="{DynamicResource DisableDefaultCashStack_TT}" IsChecked="{Binding Items.BSGCashStack}"/>-->
+                        <fa:FANumberBox Value="{Binding Items.RubStack, Mode=TwoWay}" Classes="FlatsBig" SmallChange="50000">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource RoublesOrDefault}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Items.DollarStack, Mode=TwoWay}" Minimum="500" Classes="FlatsBig" SmallChange="500">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Dollars}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Items.EuroStack, Mode=TwoWay}" Minimum="500" Classes="FlatsBig" SmallChange="500">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Euros}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Items.GPStack, Mode=TwoWay}" Minimum="5" Classes="FlatsSmall" SmallChange="5">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource GPCoin}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </StackPanel>
+                </Expander>
+            </DockPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander IsExpanded="True"  BorderThickness="1">
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Multipliers}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.ItemPriceMult, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock  Text="{DynamicResource ItemPriceMult}" ToolTip.Tip="{DynamicResource ItemPriceMult_TT}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.WeightChanger, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource WeightChanger}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.LootExp, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource LootExp}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.ExamineExp, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource ExamineExp}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.MalfunctChanceMult, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource MalfunctChanceMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults"  Value="{Binding Items.MisfireChance, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource MisfireChance}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults"  Value="{Binding Items.FragmentMult, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource FragmentMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.AmmoLoadSpeed, Mode=TwoWay}" ToolTip.Tip="{DynamicResource AmmoLoadSpeed_TT}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource AmmoLoadSpeed}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.AmmoUnLoadSpeed, Mode=TwoWay}" ToolTip.Tip="{DynamicResource AmmoLoadSpeed_TT}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource AmmoUnLoadSpeed}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.ExamineTime, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource ExamineTime}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Classes="Mults" Value="{Binding Items.HeatFactor, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource HeatFactor}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Keys}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox x:Name="KeysCheck" Classes="SectionSwitch" IsChecked="{Binding Items.Keys.EnableKeys}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel  IsEnabled="{Binding Items.Keys.EnableKeys}" Margin="10">
+                    <fa:FANumberBox Value="{Binding Items.Keys.KeyUseMult, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource KeyUseMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Items.Keys.KeycardUseMult, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource KeycardUseMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Items.Keys.KeyDurabilityThreshold, Mode=TwoWay}" Minimum="1" Maximum="400" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource KeyDurabilityThreshold}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Items.Keys.KeyCardDurabilityThreshold, Mode=TwoWay}" Minimum="1" Maximum="400" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource KeyCardDurabilityThreshold}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <CheckBox Content="{DynamicResource IgnoreAccessKeycard}" ToolTip.Tip="{DynamicResource IgnoreAccessKeycard_TT}" IsChecked="{Binding Items.Keys.IgnoreAccessCard}"/>
+                    <CheckBox Content="{DynamicResource InfiniteKeycards}" IsChecked="{Binding Items.Keys.InfiniteKeycards}"/>
+                    <CheckBox Margin="30,0,0,0" Content="{DynamicResource AvoidResidential}" ToolTip.Tip="{DynamicResource AvoidResidential_TT}" IsChecked="{Binding Items.Keys.AvoidResidential}"/>
+                    <CheckBox Margin="30,0,0,0" Content="{DynamicResource AvoidSingleKeyCards}" ToolTip.Tip="{DynamicResource AvoidSingleKeyCards_TT}" IsChecked="{Binding Items.Keys.AvoidSingleKeyCards}"/>
+                    <CheckBox Content="{DynamicResource InfiniteKeys}" IsChecked="{Binding Items.Keys.InfiniteKeys}"/>
+                    <CheckBox Margin="30,0,0,0" Content="{DynamicResource AvoidSingleKeys}" IsChecked="{Binding Items.Keys.AvoidSingleKeys}"/>
+                    <CheckBox Margin="30,0,0,0" Content="{DynamicResource AvoidOddKeys}"  ToolTip.Tip="{DynamicResource AvoidOddKeys_TT}" IsChecked="{Binding Items.Keys.AvoidOddKeys}"/>
+                    <CheckBox Margin="30,0,0,0" Content="{DynamicResource AvoidMarkedKeys}" IsChecked="{Binding Items.Keys.AvoidMarkedKeys}"/>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

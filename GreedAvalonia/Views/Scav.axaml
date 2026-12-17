@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Scav">
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Scav.EnableScav}">
+        <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="410"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Column="0" Grid.Row="0">
+                    <Expander>
+                        <Expander.Header>
+                            <TextBlock Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        </Expander.Header>
+                        <StackPanel Margin="10">
+                            <fa:FANumberBox Value="{Binding Scav.ScavTimer, Mode=TwoWay}" Classes="FlatsSmall" Maximum="14400" Minimum="1" >
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Foreground="#FFFFA73B" ToolTip.Tip="{DynamicResource ScavTimer_TT}" Text="{DynamicResource ScavTimer}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+                            <fa:FANumberBox Value="{Binding Scav.CarBaseStanding, Mode=TwoWay}" Classes="Mults">
+                                <fa:FANumberBox.Header>
+                                    <TextBlock Text="{DynamicResource CarBaseStanding}"/>
+                                </fa:FANumberBox.Header>
+                            </fa:FANumberBox>
+
+                            <CheckBox Content="{DynamicResource ScavLab}" IsChecked="{Binding Scav.ScavLab}"/>
+
+                    <CheckBox Content="{DynamicResource HostileScavs}" x:Name="HostileScav" ToolTip.Tip="{DynamicResource FenceRep_TT}" IsChecked="{Binding Scav.HostileScavs}" Click="HostilitySwitchers"/>
+                    <CheckBox Content="{DynamicResource FriendlyScavs}" x:Name="FriendlyScav" ToolTip.Tip="{DynamicResource FenceRep_TT}" IsChecked="{Binding Scav.FriendlyScavs}" Click="FriendlySwitchers"/>
+                    <CheckBox Content="{DynamicResource HostileBosses}" x:Name="HostileBoss" ToolTip.Tip="{DynamicResource FenceRep_TT}" IsChecked="{Binding Scav.HostileBosses}" Click="FriendlyBossSwitchers"/>
+                    <CheckBox Content="{DynamicResource FriendlyBosses}" x:Name="FriendlyBoss" ToolTip.Tip="{DynamicResource FenceRep_TT}" IsChecked="{Binding Scav.FriendlyBosses}" Click="HostilityBossSwitchers"/>
+                            <!--<TextBox Margin="0,10" Text="{Binding Raids.RaidStartup.AIAmount}"/>-->
+                        </StackPanel>
+                    </Expander>
+                    <Expander>
+                        <Expander.Header>
+                            <DockPanel>
+                                <TextBlock Classes="TabText" ToolTip.Tip="{DynamicResource ScavPockets_TT}" Text="{DynamicResource SCAVPockets}" Foreground="#FFFFA73B" VerticalAlignment="Center" FontSize="20"/>
+                                <CheckBox Classes="SectionSwitch" IsChecked="{Binding Scav.ScavCustomPockets}"/>
+                            </DockPanel>
+                        </Expander.Header>
+                <StackPanel Margin="10" IsEnabled="{Binding Scav.ScavCustomPockets}">
+
+                            <DockPanel Margin="5,5,0,5">
+                                <TextBlock Text="{DynamicResource FirstCell}" Width="110" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.FirstWidth, Mode=TwoWay}" Maximum="20" Width="100">
+                                    <fa:FANumberBox.Header>
+                                        <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
+                                    </fa:FANumberBox.Header>
+                                </fa:FANumberBox>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.FirstHeight, Mode=TwoWay}" Maximum="6"  Width="100">
+                                    <fa:FANumberBox.Header>
+                                        <TextBlock Text="{DynamicResource Height}" HorizontalAlignment="Center"/>
+                                    </fa:FANumberBox.Header>
+                                </fa:FANumberBox>
+                            </DockPanel>
+                            <DockPanel Margin="5,5,0,5" Height="35">
+                                <TextBlock Text="{DynamicResource SecondCell}" Width="110" VerticalAlignment="Center"/>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.SecondWidth, Mode=TwoWay}"  Maximum="20" Width="100"/>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.SecondHeight, Mode=TwoWay}"  Maximum="6" Width="100"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,5,0,5" Height="35">
+                                <TextBlock Text="{DynamicResource ThirdCell}" Width="110" VerticalAlignment="Center"/>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.ThirdWidth, Mode=TwoWay}" Maximum="20" Width="100"/>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.ThirdHeight, Mode=TwoWay}" Maximum="6" Width="100"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,5,0,5" Height="35">
+                                <TextBlock Text="{DynamicResource FourthCell}" Width="110" VerticalAlignment="Center"/>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.FourthWidth, Mode=TwoWay}" Maximum="20" Width="100"/>
+                                <fa:FANumberBox Value="{Binding Scav.SCAVPockets.FourthHeight, Mode=TwoWay}" Maximum="6" Width="100"/>
+                            </DockPanel>
+                            <!--<TextBox Margin="0,10" Text="{Binding Raids.RaidStartup.AIAmount}"/>-->
+                        </StackPanel>
+                    </Expander>
+                    <Expander>
+                        <Expander.Header>
+                            <DockPanel>
+                                <TextBlock Classes="TabText" Foreground="White" Text="{DynamicResource ScavStats}" VerticalAlignment="Center" FontSize="20"/>
+                                <CheckBox Classes="SectionSwitch" IsChecked="{Binding Scav.EnableStats}"/>
+                            </DockPanel>
+                        </Expander.Header>
+                <StackPanel Margin="5" IsEnabled="{Binding Scav.EnableStats}">
+                            <DockPanel>
+                                <fa:FANumberBox  Value="{Binding Scav.ScavStats.MaxEnergy, Mode=TwoWay}" Classes="FlatsSmall" Width="200" Margin="0,0,5,0">
+                                    <fa:FANumberBox.Header>
+                                        <TextBlock Text="{DynamicResource MaxEnergy}"/>
+                                    </fa:FANumberBox.Header>
+                                </fa:FANumberBox>
+                                <fa:FANumberBox  Value="{Binding Scav.ScavStats.MaxHydration, Mode=TwoWay}" Classes="FlatsSmall">
+                                    <fa:FANumberBox.Header>
+                                        <TextBlock Text="{DynamicResource MaxHydration}"/>
+                                    </fa:FANumberBox.Header>
+                                </fa:FANumberBox>
+                            </DockPanel>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" ToolTip.Tip="{DynamicResource ScavHealth_TT}" Text="{DynamicResource SCAVHealth}" VerticalAlignment="Center" Foreground="#FFFFA73B" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding Scav.EnableScavHealth}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <Grid IsEnabled="{Binding Scav.EnableScavHealth}">
+                    <Image Opacity="1" Width="480" Height="480" Source="{DynamicResource HealthImage}" Stretch="Fill"/>
+                    <DockPanel Classes="Healthback" Margin="180,240,184,208">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Scav.Health.Stomach, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="14,240,350,208">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Scav.Health.RightArm, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="180,160,184,288">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Scav.Health.Chest, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="64,400,300,46">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Scav.Health.RightLeg, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="293,400,71,46">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Scav.Health.LeftLeg, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="345,240,19,208">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Scav.Health.LeftArm, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="304,60,60,390">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Scav.Health.Head, Mode=TwoWay}"/>
+                    </DockPanel>
+                </Grid>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

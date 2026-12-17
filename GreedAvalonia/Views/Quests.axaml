@@ -1,0 +1,468 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Quests">
+
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Quests.EnableQuests}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="920"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock ToolTip.Tip="{DynamicResource QuestSwitch_TT}" Foreground="#FFFF3B3B" Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox  Classes="SectionSwitch" IsChecked="{Binding Quests.EnableQuestsMisc}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="10" IsEnabled="{Binding Quests.EnableQuestsMisc}">
+                    <CheckBox Content="{DynamicResource QuestRepToZero}" IsChecked="{Binding Quests.QuestRepToZero}"/>
+                    <fa:FANumberBox Value="{Binding Quests.QuestCostMult, Mode=TwoWay}"  Classes="Mults" HorizontalAlignment="Left" Width="300" Margin="0,0,40,0">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource QuestCostMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource DailyQuests}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Quests.DailyQuests.Lifespan, Mode=TwoWay}" HorizontalAlignment="Left" Width="300" Margin="0,0,40,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource QuestLifespan}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.DailyQuests.QuestAmount, Mode=TwoWay}" Maximum="20" Width="300" HorizontalAlignment="Left" Margin="0,0,40,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource AmountofQuests}" HorizontalAlignment="Left"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+
+                    <!--<StackPanel>
+                                        <TextBlock Text="{DynamicResource Types}" HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                                        <ComboBox Foreground ="White" Margin="0,4,0,0" Width="500" SelectedIndex="{Binding Path=Quests.DailyQuests.Types, Mode=TwoWay}" ToolTip.Tip="{DynamicResource Types_TT}">
+                                            <ComboBoxItem Content="{DynamicResource Elimination}"/>
+                                            <ComboBoxItem Content="{DynamicResource Completion}"/>
+                                            <ComboBoxItem Content="{DynamicResource Exploration}"/>
+                                            <ComboBoxItem Content="{DynamicResource CompElim}"/>
+                                            <ComboBoxItem Content="{DynamicResource CompExpl}"/>
+                                            <ComboBoxItem Content="{DynamicResource ExplElim}"/>
+                                            <ComboBoxItem Content="{DynamicResource ExplElimComp}"/>
+                                        </ComboBox>
+                                    </StackPanel>-->
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Quests.DailyQuests.Access, Mode=TwoWay}" Margin="0,0,40,0" Width="300" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource QuestLevel}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.DailyQuests.Reroll, Mode=TwoWay}" Classes="MinMax" HorizontalAlignment="Left" Width="300">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Reroll}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinKills}" Width="320" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Quests.DailyQuests.LR1.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR1}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.DailyQuests.LR2.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR2}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.DailyQuests.LR3.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR3}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxKills}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR1.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR1.MinKills}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR2.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR2.MinKills}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR3.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR3.MinKills}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinItems}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR1.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR2.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR3.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxItems}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR1.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR1.MinItems}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR2.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR2.MinItems}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR3.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR3.MinItems}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinExtracts}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR1.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR2.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR3.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxExtracts}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR1.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR1.MinExtracts}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR2.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR2.MinExtracts}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR3.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR3.MinExtracts}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinSpecExits}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR1.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR2.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR3.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxSpecExits}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR1.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR1.MinSpecExits}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR2.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR2.MinSpecExits}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.DailyQuests.LR3.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.DailyQuests.LR3.MinSpecExits}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <TextBlock Foreground="#FF9F0ACC" Text="{DynamicResource RewardScale}" HorizontalAlignment="Left" Margin="275,10,0,10"/>
+                    <DockPanel>
+                        <StackPanel Margin="5,0,40,0">
+                            <TextBlock  Text="{DynamicResource Levels}" Margin="0,0,0,5"/>
+                            <TextBox  Text="{Binding Quests.DailyQuests.Levels}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Experience}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.DailyQuests.Experience}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="5,0,40,0">
+                            <TextBlock Text="{DynamicResource RoublesOrDefault}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.DailyQuests.Roubles}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource GPCoin}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.DailyQuests.GPcoins}"  g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="5,0,40,0">
+                            <TextBlock Text="{DynamicResource ItemsReward}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.DailyQuests.ItemsReward}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Reputation}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.DailyQuests.Reputation}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="5,0,40,0">
+                            <TextBlock Text="{DynamicResource SkillChance}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.DailyQuests.SkillChance}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource SkillPoint}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.DailyQuests.SkillPoint}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource WeeklyQuests}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Quests.WeeklyQuests.Lifespan, Mode=TwoWay}" HorizontalAlignment="Left" Width="300" Margin="0,0,40,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource QuestLifespan}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.WeeklyQuests.QuestAmount, Mode=TwoWay}" Maximum="20" Width="300" HorizontalAlignment="Left" Margin="0,0,40,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource AmountofQuests}" HorizontalAlignment="Left"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <!--<StackPanel>
+                                        <TextBlock Text="{DynamicResource Types}" HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                                        <ComboBox Foreground ="White" Margin="0,4,0,0" Width="500" SelectedIndex="{Binding Path=Quests.WeeklyQuests.Types, Mode=TwoWay}" ToolTip.Tip="{DynamicResource Types_TT}">
+                                            <ComboBoxItem Content="{DynamicResource Elimination}"/>
+                                            <ComboBoxItem Content="{DynamicResource Completion}"/>
+                                            <ComboBoxItem Content="{DynamicResource Exploration}"/>
+                                            <ComboBoxItem Content="{DynamicResource CompElim}"/>
+                                            <ComboBoxItem Content="{DynamicResource CompExpl}"/>
+                                            <ComboBoxItem Content="{DynamicResource ExplElim}"/>
+                                            <ComboBoxItem Content="{DynamicResource ExplElimComp}"/>
+                                        </ComboBox>
+                                    </StackPanel>-->
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Quests.WeeklyQuests.Access, Mode=TwoWay}" Margin="0,0,40,0" Width="300" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource QuestLevel}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.WeeklyQuests.Reroll, Mode=TwoWay}" Classes="MinMax" HorizontalAlignment="Left" Width="300">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Reroll}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinKills}" Width="320" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Quests.WeeklyQuests.LR1.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR1}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.WeeklyQuests.LR2.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR2}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.WeeklyQuests.LR3.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR3}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxKills}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR1.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR1.MinKills}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR2.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR2.MinKills}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR3.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR3.MinKills}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinItems}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR1.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR2.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR3.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxItems}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR1.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR1.MinItems}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR2.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR2.MinItems}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR3.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR3.MinItems}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinExtracts}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR1.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR2.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR3.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxExtracts}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR1.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR1.MinExtracts}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR2.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR2.MinExtracts}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR3.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR3.MinExtracts}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinSpecExits}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR1.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR2.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR3.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxSpecExits}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR1.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR1.MinSpecExits}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR2.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR2.MinSpecExits}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.WeeklyQuests.LR3.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.WeeklyQuests.LR3.MinSpecExits}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <TextBlock Foreground="#FF9F0ACC" Text="{DynamicResource RewardScale}" HorizontalAlignment="Left" Margin="275,10,0,10"/>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock  Text="{DynamicResource Levels}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.Levels}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Experience}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.Experience}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock Text="{DynamicResource RoublesOrDefault}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.Roubles}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource GPCoin}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.GPcoins}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock Text="{DynamicResource ItemsReward}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.ItemsReward}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Reputation}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.Reputation}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock Text="{DynamicResource SkillChance}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.SkillChance}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource SkillPoint}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.WeeklyQuests.SkillPoint}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource ScavQuests}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Quests.ScavQuests.Lifespan, Mode=TwoWay}" HorizontalAlignment="Left" Width="300" Margin="0,0,40,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource QuestLifespan}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.ScavQuests.QuestAmount, Mode=TwoWay}" Maximum="20" Width="300" HorizontalAlignment="Left" Margin="0,0,40,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource AmountofQuests}" HorizontalAlignment="Left"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <!--<StackPanel>
+                                        <TextBlock Text="{DynamicResource Types}" HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                                        <ComboBox Foreground ="White" Margin="0,4,0,0" Width="500" SelectedIndex="{Binding Path=Quests.ScavQuests.Types, Mode=TwoWay}" ToolTip.Tip="{DynamicResource Types_TT}">
+                                            <ComboBoxItem Content="{DynamicResource Elimination}"/>
+                                            <ComboBoxItem Content="{DynamicResource Completion}"/>
+                                            <ComboBoxItem Content="{DynamicResource Exploration}"/>
+                                            <ComboBoxItem Content="{DynamicResource CompElim}"/>
+                                            <ComboBoxItem Content="{DynamicResource CompExpl}"/>
+                                            <ComboBoxItem Content="{DynamicResource ExplElim}"/>
+                                            <ComboBoxItem Content="{DynamicResource ExplElimComp}"/>
+                                        </ComboBox>-->
+                    <!--</StackPanel>-->
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Quests.ScavQuests.Access, Mode=TwoWay}" Margin="0,0,40,0" Width="300" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource QuestLevel}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.ScavQuests.Reroll, Mode=TwoWay}" Classes="MinMax" HorizontalAlignment="Left" Width="300">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Reroll}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinKills}" Width="320" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding Quests.ScavQuests.LR1.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR1}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Quests.ScavQuests.LR2.MinKills, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR2}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxKills}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR1.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR1.MinKills}"  Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MaxKills, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR2.MinKills}"  Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinItems}" Width="320" VerticalAlignment="Bottom"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR1.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MinItems, Mode=TwoWay}" Minimum="1"  Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LR2}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxItems}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR1.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR1.MinItems}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR2.MinItems}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR3.MaxItems, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR3.MinItems}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinExtracts}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR1.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR3.MinExtracts, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxExtracts}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR1.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR1.MinExtracts}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR2.MinExtracts}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR3.MaxExtracts, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR3.MinExtracts}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MinSpecExits}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR1.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR3.MinSpecExits, Mode=TwoWay}" Minimum="1" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource MaxSpecExits}" Width="320"  Padding="0,20,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR1.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR1.MinSpecExits}" Width="135" Classes="MinMax"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR2.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR2.MinSpecExits}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                        <fa:FANumberBox VerticalAlignment="Bottom" Value="{Binding Quests.ScavQuests.LR3.MaxSpecExits, Mode=TwoWay}" Minimum="{Binding Quests.ScavQuests.LR3.MinSpecExits}" Width="135" Classes="MinMax" HorizontalAlignment="Left" Margin="15,0,0,0"/>
+                    </DockPanel>
+                    <TextBlock Foreground="#FF9F0ACC" Text="{DynamicResource RewardScale}" HorizontalAlignment="Left" Margin="275,10,0,10"/>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock  Text="{DynamicResource Levels}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.Levels}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Experience}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.Experience}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock Text="{DynamicResource RoublesOrDefault}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.Roubles}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource GPCoin}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.GPcoins}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock Text="{DynamicResource ItemsReward}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.ItemsReward}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Reputation}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.Reputation}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <StackPanel Margin="0,0,40,0">
+                            <TextBlock Text="{DynamicResource SkillChance}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.SkillChance}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource SkillPoint}" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Quests.ScavQuests.SkillPoint}" g:InputFilter.Reject="Number" Width="350" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

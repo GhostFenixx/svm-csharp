@@ -1,0 +1,313 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Player">
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Player.EnablePlayer}">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="410"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Multipliers}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <fa:FANumberBox Value="{Binding Player.SkillProgMult, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SkillProgMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.WeaponSkillMult, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource WeaponSkillMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.HydrationLoss, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource HydrationLoss}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.EnergyLoss, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource EnergyLoss}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.BlackStomach, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource BlackStomach}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Skills}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox  Classes="SectionSwitch" IsChecked="{Binding Player.EnableFatigue}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <fa:FANumberBox Value="{Binding Player.Skills.SkillMinEffect, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SkillMinEffect}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.Skills.SkillFatiguePerPoint, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SkillFatiguePerPoint}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.Skills.SkillFreshEffect, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SkillFreshEffect}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.Skills.SkillFPoints, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SkillFPoints}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.Skills.SkillPointsBeforeFatigue, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SkillPointsBeforeFatigue}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.Skills.SkillFatigueReset, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SkillFatigueReset}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                </StackPanel>
+            </Expander>
+
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Foreground="White" Text="{DynamicResource LegsStamina}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox x:Name="StaminaLegsCheck" Classes="SectionSwitch" IsChecked="{Binding Player.EnableStaminaLegs}"/>
+                    </DockPanel>
+                </Expander.Header>
+
+                <StackPanel Margin="10" x:Name="StaminaLegsSection" IsEnabled="{Binding Player.EnableStaminaLegs}">
+                    <fa:FANumberBox Value="{Binding Player.MaxStaminaLegs, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource MaxStamina}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.RegenStaminaLegs, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource StaminaRegenRate}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.JumpConsumption, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource JumpConsumption}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <TextBlock TextWrapping="Wrap" Margin="10,5,10,5" Text="{DynamicResource StanceSwitchConsumption}" HorizontalAlignment="Center"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Player.LayToStand, Mode=TwoWay}" Margin="20,0,0,0"  Width="150"  Classes="FlatsSmall" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LayingDown}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Player.CrouchToStand, Mode=TwoWay}" Margin="30,0,0,0"  Width="150"  Classes="FlatsSmall" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Crouching}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Foreground="White" Text="{DynamicResource HandsStamina}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding Player.EnableStaminaHands}" />
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="10" IsEnabled="{Binding Player.EnableStaminaHands}">
+                    <fa:FANumberBox Value="{Binding Player.MaxStaminaHands, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource MaxStamina}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Player.RegenStaminaHands, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource StaminaRegenRate}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <TextBlock TextWrapping="Wrap" Margin="10,5,10,5" Text="{DynamicResource StaminaStanceConsumption}" HorizontalAlignment="Center"/>
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Player.Standing, Mode=TwoWay}" Margin="20,0,0,0"  Width="100"  Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Standing}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Player.Crouching, Mode=TwoWay}" Margin="30,0,0,0"  Width="100"  Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Crouching}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Player.LayingDown, Mode=TwoWay}" Margin="30,0,0,0"  Width="100"  Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource LayingDown}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <CheckBox Content="{DynamicResource UnlimitedStamina}" IsChecked="{Binding Player.UnlimitedStamina}"/>
+                    <CheckBox Content="{DynamicResource FallDamage}" IsChecked="{Binding Player.FallDamage}"/>
+
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource DiedHealth}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+
+                    <fa:FANumberBox Value="{Binding Player.DiedHealth.Health_blacked, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource Blacked}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <CheckBox Content="{DynamicResource Savehealth}" IsChecked="{Binding Player.DiedHealth.Savehealth}"/>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource RaidMult}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Player.RaidMult.Survived, Mode=TwoWay}" Classes="Mults" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Survived}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Player.RaidMult.MIA, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource MIA}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Player.RaidMult.Killed, Mode=TwoWay}" Classes="Mults" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Killed}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Player.RaidMult.Runner, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Runner}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource CharXP}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <fa:FANumberBox Value="{Binding Player.CharXP.ScavKill, Mode=TwoWay}" Classes="FlatsSmall" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource ScavKill}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Player.CharXP.PMCKill, Mode=TwoWay}" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource PMCKill}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Player.CharXP.ScavHMult, Mode=TwoWay}" Classes="Mults" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource ScavHMult}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Player.CharXP.PMCHMult, Mode=TwoWay}" Classes="Mults">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource PMCHMult}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource PMCStats}" ToolTip.Tip="{DynamicResource PMCStats_TT}" VerticalAlignment="Center" Foreground="#FFFF3B3B" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding Player.EnableStats}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="10" IsEnabled="{Binding Player.EnableStats}">
+                    <DockPanel>
+                        <fa:FANumberBox  Value="{Binding Player.PMCStats.MaxEnergy, Mode=TwoWay}" Classes="FlatsSmall" Width="200" Margin="0,0,5,0">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource MaxEnergy}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox  Value="{Binding Player.PMCStats.MaxHydration, Mode=TwoWay}" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource MaxHydration}"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" ToolTip.Tip="{DynamicResource PMCHealth_TT}" Text="{DynamicResource PMCHealth}" VerticalAlignment="Center" Foreground="#FFFF3B3B" FontSize="20"/>
+                        <CheckBox x:Name="HealthCheck" Classes="SectionSwitch" IsChecked="{Binding Player.EnableHealth}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <Grid>
+                    <Image x:Name="PMCHealth" Opacity="1" Width="480" Height="480" Source="{DynamicResource HealthImage}" Stretch="Fill"/>
+                    <DockPanel Classes="Healthback" Margin="180,240,184,208">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Player.Health.Stomach, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="14,240,350,208">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Player.Health.RightArm, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="180,160,184,288">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Player.Health.Chest, Mode=TwoWay}" />
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="64,400,300,46">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Player.Health.RightLeg, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="293,400,71,46">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Player.Health.LeftLeg, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="345,240,19,208">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Player.Health.LeftArm, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel Classes="Healthback" Margin="304,60,60,390">
+                        <fa:FANumberBox Classes="Health" Value="{Binding Player.Health.Head, Mode=TwoWay}" />
+                    </DockPanel>
+                </Grid>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

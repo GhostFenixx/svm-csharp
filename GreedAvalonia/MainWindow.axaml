@@ -1,0 +1,343 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:Greed.UserControls"
+        xmlns:g="using:Greed.Controls"
+        x:Class="Greed.MainWindow"
+        Title="Greed"
+        Width="1225" Height="715" MinWidth="800" MinHeight="600"
+        WindowDecorations="None"
+        Icon="avares://Greed/Resources/SVMLOGO.png">
+    <!-- Port of Greed/MainWindow.xaml -->
+    <Window.Background>
+        <ImageBrush Source="avares://Greed/Resources/Cultist1080.png" Stretch="UniformToFill"/>
+    </Window.Background>
+    <Window.Styles>
+        <Style Selector="Menu > MenuItem, MenuItem">
+            <Setter Property="FontFamily" Value="{StaticResource Bender}"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="{StaticResource GreedBeige}"/>
+        </Style>
+        <Style Selector="Menu > MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{StaticResource GreedBeige}"/>
+        </Style>
+        <Style Selector="Menu > MenuItem:pointerover">
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="TabItem TextBlock.TabText">
+            <Setter Property="Foreground" Value="{StaticResource GreedBeige}"/>
+        </Style>
+        <Style Selector="TabItem:selected TextBlock.TabText, TabItem:pointerover TextBlock.TabText">
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+    </Window.Styles>
+    <Panel>
+    <!-- DockPanel, not Grid: an Auto grid row measures the header at infinite width, so the wrapped menu got no height -->
+    <DockPanel Margin="10,10,0,0">
+        <!-- header: own panel so wide section content can't stretch it -->
+        <Panel DockPanel.Dock="Top">
+        <!-- dragging the header's empty space moves the window -->
+        <Border Background="Transparent" PointerPressed="Dragger"/>
+        <DockPanel>
+        <!-- title bar: dragging anywhere on it moves the window -->
+        <TextBlock DockPanel.Dock="Left" Width="255" Margin="2,8,0,0" FontWeight="Bold" FontFamily="{StaticResource Bender}" Foreground="{StaticResource GreedBeige}"
+                   Text="Greed | Made in Ukraine" VerticalAlignment="Top" FontSize="18" IsHitTestVisible="False"/>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,0,5,0">
+            <Button Classes="Greed" Width="45" Click="AppMinimize"><Image Source="avares://Greed/Resources/Icons/icon_Down.png" Width="30" Height="25"/></Button>
+            <Button Classes="Greed" Width="45" Click="AppMaximize"><Image Source="avares://Greed/Resources/Icons/icon_Up.png" Width="30" Height="25"/></Button>
+            <Button Classes="Greed" Width="45" Click="AppClose"><Image Source="avares://Greed/Resources/Icons/icon_button_logout_over.png" Width="30" Height="25"/></Button>
+        </StackPanel>
+        <Menu HorizontalAlignment="Left" Padding="0,4,0,0" MinHeight="40" Height="NaN"><!-- the theme fixes the height; unset it so wrapped rows show -->
+            <!-- wraps when the window is narrower than WPF Greed's fixed 1215 px (tiling window managers) -->
+            <Menu.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </Menu.ItemsPanel>
+            <MenuItem Header="{DynamicResource Options}">
+                <MenuItem Header="{DynamicResource LoadLast}" ToggleType="CheckBox" Name="LoadLast" Click="LoadLast_Click"/>
+                <MenuItem Header="{DynamicResource RunServerAndLauncher}" Click="RunEverything"/>
+                <MenuItem Header="{DynamicResource CloseServerAndLauncher}" Click="CloseEverything"/>
+                <MenuItem Header="{DynamicResource PresetFolder}" Click="PresetFolder"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Changelog}" Click="ChangelogOpen"/>
+            <MenuItem Header="{DynamicResource Links}">
+                <MenuItem Header="{DynamicResource SPTHUB}" Click="SPTDiscord"/>
+                <MenuItem Header="{DynamicResource SPTWEB}" Click="SPTWEB"/>
+                <MenuItem Header="{DynamicResource ModWeb}" Click="ModLink"/>
+                <MenuItem Header="{DynamicResource WikiPage}" Click="WikiPage"/>
+                <MenuItem Header="{DynamicResource ItemIDWeb}" Click="ItemFinder"/>
+                <MenuItem Header="{DynamicResource GitHub}" Click="GitHubLink"/>
+                <MenuItem Header="{DynamicResource Fika}" Click="FikaDiscord"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Info}">
+                <MenuItem Header="{DynamicResource Disclaimer}" Click="Disclaimer"/>
+                <MenuItem Header="{DynamicResource ThanksTo}" Click="ThanksTo"/>
+                <MenuItem Header="{DynamicResource License}" Click="License"/>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Language}">
+                <MenuItem Header="English" Tag="en-US" Click="LangSwitchClick"/>
+                <MenuItem Header="한국어" Tag="ko-KR" Click="LangSwitchClick"/>
+                <MenuItem Header="简体中文" Tag="zh-CN" Click="LangSwitchClick"/>
+                <MenuItem Header="Русский" Tag="ru-RU" Click="LangSwitchClick"/>
+                <MenuItem Header="Українська" Tag="uk-UA" Click="LangSwitchClick"/>
+                <MenuItem Header="Español" Tag="es-ES" Click="LangSwitchClick"/>
+            </MenuItem>
+        </Menu>
+        </DockPanel>
+        </Panel>
+
+        <DockPanel DockPanel.Dock="Bottom" Height="50">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+            <Button Classes="Greed" Margin="5" Width="250" Click="Apply_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="avares://Greed/Resources/Icons/icon_survived_big.png" Width="30" Height="30"/>
+                    <TextBlock Name="Apply" Classes="TabText" Text="{DynamicResource ApplyButton}" Foreground="{Binding $parent[Button].Foreground}"/>
+                </StackPanel>
+            </Button>
+            <Button Classes="Greed" Margin="5,0,15,0" Width="NaN" Click="SavePreset">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="avares://Greed/Resources/Icons/Trade_Sell_Icon_Idle.png" Width="35" Height="30"/>
+                    <TextBlock Margin="5,0,5,0" Name="Save" Classes="TabText" Text="{DynamicResource SaveButton}" Foreground="{Binding $parent[Button].Foreground}"/>
+                </StackPanel>
+            </Button>
+            <Button Classes="Greed" Margin="0,0,15,0" Width="NaN" Click="LoadPreset">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="avares://Greed/Resources/Icons/Trade_BuyTab_Icon_Idle.png" Width="35" Height="30"/>
+                    <TextBlock Margin="5,0,5,0" Name="Load" Classes="TabText" Text="{DynamicResource LoadButton}" Foreground="{Binding $parent[Button].Foreground}"/>
+                </StackPanel>
+            </Button>
+            <ComboBox Name="Presets" Width="350" Height="32" VerticalAlignment="Center" IsEditable="True"
+                      g:InputFilter.Reject="PresetName"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Right" Margin="0,0,15,15" FontWeight="Bold" FontFamily="{StaticResource Bender}"
+                   Foreground="{StaticResource GreedBeige}" TextWrapping="Wrap" Text="Version № 2.2.3"
+                   VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+        </DockPanel>
+        <TabControl Name="Sections" TabStripPlacement="Left" BorderThickness="2" BorderBrush="LightGray">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="avares://Greed/Resources/Icons/icon_system_big.png" Height="30"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource MainPage}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <SelectableTextBlock Name="WelcomeMessage" TextWrapping="Wrap" Margin="8"/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="avares://Greed/Resources/Icons/icon_random_big.png" Height="30"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource faq}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <SelectableTextBlock Name="Faq" TextWrapping="Wrap" Margin="8"/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="avares://Greed/Resources/Icons/icon_library.png"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Notes}"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource PresetInitialText}" Margin="4"/>
+                    <TextBox TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding PresetNotes}" Background="Transparent" BorderBrush="Transparent"/>
+                </DockPanel>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_stash.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Items.EnableItems, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Items}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Items/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/hideout_icon_black.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Hideout.EnableHideout, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Hideout}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Hideout/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/hideout_icon_black.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Prestige.EnablePrestige, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Prestige}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Prestige/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_bitcoinfarm.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Traders.EnableTraders, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Traders}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Traders/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_workbench.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Services.EnableServices, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Services}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Services/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_statscategory_looting.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Loot.EnableLoot, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Loot}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Loot/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_profile_big.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Player.EnablePlayer, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Player}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Player/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/extraction_point_icon_human_white.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Raids.EnableRaids, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Raid}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Raids/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_flea_market.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Fleamarket.EnableFleamarket, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Fleamarket}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Fleamarket/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_quest.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Quests.EnableQuests, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Quests}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Quests/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_itemtype_cont.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding CSM.EnableCSM, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource CSM}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:CSM/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_scav_case.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Scav.EnableScav, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource SCAV}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Scav/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_shooting_range.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Bots.EnableBots, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Bots}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Bots/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="{DynamicResource PMCIcon}" Height="35"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding PMC.EnablePMC, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource PMC}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:PMC/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <DockPanel>
+                        <Image Source="avares://Greed/Resources/Icons/icon_placeoffame_old.png"/>
+                        <CheckBox DockPanel.Dock="Right" Classes="SectionSwitch" IsChecked="{Binding Custom.EnableCustom, Mode=TwoWay}"/>
+                        <TextBlock Classes="TabText" Text="{DynamicResource AdvFeatures}"/>
+                    </DockPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:Custom/>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+    </DockPanel>
+    <!-- resize grip (WPF ResizeMode="CanResizeWithGrip") -->
+    <Border Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent"
+            Cursor="BottomRightCorner" PointerPressed="ResizeGrip"/>
+    </Panel>
+</Window>

@@ -1,0 +1,223 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.Fleamarket">
+
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding Fleamarket.EnableFleamarket}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="450"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0">
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource PlayerFlea}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox  Classes="SectionSwitch" IsChecked="{Binding Fleamarket.EnablePlayerOffers}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding Fleamarket.EnablePlayerOffers}" Margin="10">
+                    <fa:FANumberBox Value="{Binding Fleamarket.FleaMarketLevel, Mode=TwoWay}" Classes="MinMax">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource FleaMarketLevel}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Fleamarket.Sell_chance, Mode=TwoWay}"  ToolTip.Tip="{DynamicResource Sell_chance_TT}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource Sell_chance}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Fleamarket.Sell_mult, Mode=TwoWay}" ToolTip.Tip="{DynamicResource Sell_mult_TT}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource Sell_mult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Fleamarket.FeesMult, Mode=TwoWay}" Classes="ZeroMults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource FeesMult}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Fleamarket.Rep_gain, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource RepGain}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Fleamarket.Rep_loss, Mode=TwoWay}" Classes="Mults">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource RepLoss}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource Fleatime}" Width="180" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.Tradeoffer_min, Mode=TwoWay}" Maximum="{Binding Fleamarket.Tradeoffer_max}" SmallChange="1" Margin="5,0,5,0" Width="100" Classes="MinMax" VerticalAlignment="Bottom">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Fleamarket.Tradeoffer_max, Mode=TwoWay}" Minimum="{Binding Fleamarket.Tradeoffer_min}" SmallChange="1" Margin="5,0,5,0" Width="100" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+
+                    </DockPanel>
+                    <CheckBox Content="{DynamicResource FleaFIR}" IsChecked="{Binding Fleamarket.FleaFIR}"/>
+                    <CheckBox Content="{DynamicResource FleaNoFIRSell}" IsChecked="{Binding Fleamarket.FleaNoFIRSell}"/>
+                    <CheckBox Foreground="#FFFFA73B" Content="{DynamicResource DisableBSGList}" ToolTip.Tip="{DynamicResource DisableBSGList_TT}" IsChecked="{Binding Fleamarket.DisableBSGList}"/>
+                    <CheckBox Content="{DynamicResource EventOffers}" IsChecked="{Binding Fleamarket.EventOffers}"/>
+                    <CheckBox Content="{DynamicResource OverrideOffers}" IsChecked="{Binding Fleamarket.OverrideOffers}"/>
+                    <fa:FANumberBox Value="{Binding Fleamarket.SellOffersAmount, Mode=TwoWay}" Classes="FlatsSmall">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SellOffersAmount}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <!--<TextBox Margin="0,10" Text="{Binding Raids.RaidStartup.AIAmount}"/>-->
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource FleaConditions}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox Classes="SectionSwitch" IsChecked="{Binding Fleamarket.EnableFleaConditions}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding Fleamarket.EnableFleaConditions}" Margin="10" HorizontalAlignment="Left">
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource FleaWeapons}" Width="180" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaWeapons_Min, Mode=TwoWay}"  Maximum="{Binding Fleamarket.FleaConditions.FleaWeapons_Max}" Margin="5,0,5,0" Width="100" Classes="MinMax" VerticalAlignment="Bottom">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaWeapons_Max, Mode=TwoWay}" Minimum="{Binding Fleamarket.FleaConditions.FleaWeapons_Min}" Margin="5,0,5,0" Width="100" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FleaMedical}" TextWrapping="Wrap" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaMedical_Min, Mode=TwoWay}"  Maximum="{Binding Fleamarket.FleaConditions.FleaMedical_Max}"   Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaMedical_Max, Mode=TwoWay}"  Minimum="{Binding Fleamarket.FleaConditions.FleaMedical_Min}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FleaSpec}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaSpec_Min, Mode=TwoWay}"   Maximum="{Binding Fleamarket.FleaConditions.FleaSpec_Max}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaSpec_Max, Mode=TwoWay}"   Minimum="{Binding Fleamarket.FleaConditions.FleaSpec_Min}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FleaKeys}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaKeys_Min, Mode=TwoWay}"  Maximum="{Binding Fleamarket.FleaConditions.FleaKeys_Max}"   Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaKeys_Max, Mode=TwoWay}"  Minimum="{Binding Fleamarket.FleaConditions.FleaKeys_Min}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FleaVests}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaVests_Min, Mode=TwoWay}" Maximum="{Binding Fleamarket.FleaConditions.FleaVests_Max}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaVests_Max, Mode=TwoWay}" Minimum="{Binding Fleamarket.FleaConditions.FleaVests_Min}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FleaArmor}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaArmor_Min, Mode=TwoWay}" Maximum="{Binding Fleamarket.FleaConditions.FleaArmor_Max}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaArmor_Max, Mode=TwoWay}"  Minimum="{Binding Fleamarket.FleaConditions.FleaArmor_Min}" Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FleaFood}" Width="180" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaFood_Min, Mode=TwoWay}" Maximum="{Binding Fleamarket.FleaConditions.FleaFood_Max}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.FleaConditions.FleaFood_Max, Mode=TwoWay}"  Minimum="{Binding Fleamarket.FleaConditions.FleaFood_Min}"  Margin="5,0,5,0" Width="100" Classes="MinMax"/>
+                    </DockPanel>
+                    <!--<TextBox Margin="0,10" Text="{Binding Raids.RaidStartup.AIAmount}"/>-->
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Classes="TabText" Text="{DynamicResource AIOffers}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10" HorizontalAlignment="Left">
+                    <CheckBox Content="{DynamicResource TieredFlea}" IsChecked="{Binding Fleamarket.TieredFlea}"/>
+                    <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.BundleOfferChance, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource BundleOfferChance}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.BarterChance, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource BarterChance}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.ExpireThreshold, Mode=TwoWay}">
+                        <fa:FANumberBox.Header>
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource ExpireThreshold}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource OffersRatio}" Width="180" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                        <fa:FANumberBox x:Name="RoubleRatio" Value="{Binding Fleamarket.DynamicOffers.Roubleoffers, Mode=TwoWay}" Margin="5,0,5,0" Width="75" Classes="MinMax" VerticalAlignment="Bottom">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource RoublesOrDefault}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox x:Name="DollarRatio" Value="{Binding Fleamarket.DynamicOffers.Dollaroffers, Mode=TwoWay}"  Margin="5,0,5,0" Width="75" Classes="MinMax">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Dollars}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox x:Name="EuroRatio" Value="{Binding Fleamarket.DynamicOffers.Eurooffers, Mode=TwoWay}"  Margin="5,0,5,0" Width="75" Classes="MinMax" HorizontalAlignment="Left">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Euros}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+
+                    </DockPanel>
+
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource NonStack}" Width="205" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.NonStack_min, Mode=TwoWay}" Maximum="{Binding Fleamarket.DynamicOffers.NonStack_max}" Margin="5,0,5,0" Width="100" Classes="FlatsSmall" VerticalAlignment="Bottom">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Min}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.NonStack_max, Mode=TwoWay}" Maximum="30" Margin="5,0,5,0" Width="100" Classes="FlatsSmall">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Max}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Stack}" TextWrapping="Wrap" Width="205" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.Stack_min, Mode=TwoWay}" Maximum="{Binding Fleamarket.DynamicOffers.Stack_max}"  Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.Stack_max, Mode=TwoWay}" Maximum="1800" Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource OffersPerItem}" Width="205" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.PerOffer_min, Mode=TwoWay}" Maximum="{Binding Fleamarket.DynamicOffers.PerOffer_max}"  Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.PerOffer_max, Mode=TwoWay}" Maximum="45" Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock  Foreground="#FFFFA73B" Text="{DynamicResource PriceRange}" ToolTip.Tip="{DynamicResource PriceRange_TT}" Width="205" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.Price_min, Mode=TwoWay}" Maximum="{Binding Fleamarket.DynamicOffers.Price_max}"  Margin="5,0,5,0" Width="100" Classes="Mults"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.Price_max, Mode=TwoWay}" Minimum="{Binding Fleamarket.DynamicOffers.Price_min}"  Margin="5,0,5,0" Width="100" Classes="Mults"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{DynamicResource OfferTime}" Width="205"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.Time_min, Mode=TwoWay}" Maximum="{Binding Fleamarket.DynamicOffers.Time_max}" VerticalAlignment="Center" Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                        <fa:FANumberBox Value="{Binding Fleamarket.DynamicOffers.Time_max, Mode=TwoWay}" Maximum="300" VerticalAlignment="Center" Margin="5,0,5,0" Width="100" Classes="FlatsSmall"/>
+                    </DockPanel>
+                    <!--<TextBox Margin="0,10" Text="{Binding Raids.RaidStartup.AIAmount}"/>-->
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

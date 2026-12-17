@@ -1,0 +1,303 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:g="using:Greed.Controls"
+             x:Class="Greed.UserControls.CSM">
+    <Grid Classes="Enablers" Margin="5" IsEnabled="{Binding CSM.EnableCSM}">
+        <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="520"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <Expander>
+                        <Expander.Header>
+                            <DockPanel>
+                                <TextBlock Classes="TabText" Text="{DynamicResource Cases}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                                <CheckBox  Classes="SectionSwitch" IsChecked="{Binding CSM.EnableCases}"/>
+                            </DockPanel>
+                        </Expander.Header>
+                <StackPanel Margin="5" IsEnabled="{Binding CSM.EnableCases}">
+                            <DockPanel Margin="5,5,0,5">
+                                <TextBlock Text="{DynamicResource MoneyCase}" Width="195" VerticalAlignment="Center" Padding="0,30,0,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.MoneyCase.Width, Mode=TwoWay}"  Margin="0,0,10,0" Width="80" Classes="SizesWidth">
+                                    <fa:FANumberBox.Header>
+                                        <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
+                                    </fa:FANumberBox.Header>
+                                </fa:FANumberBox>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.MoneyCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight">
+                                    <fa:FANumberBox.Header>
+                                        <TextBlock Text="{DynamicResource Height}" HorizontalAlignment="Center"/>
+                                    </fa:FANumberBox.Header>
+                                </fa:FANumberBox>
+                                <StackPanel>
+                                    <TextBlock Foreground="#FFFFA73B" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Center"/>
+                                    <CheckBox IsChecked="{Binding CSM.Cases.MoneyCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource SimpleWallet}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.SimpleWallet.Width, Mode=TwoWay}"  Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.SimpleWallet.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.SimpleWallet.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource WZWallet}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.WZWallet.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.WZWallet.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.WZWallet.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource GrenadeCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.GrenadeCase.Width, Mode=TwoWay}"  Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.GrenadeCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.GrenadeCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource ItemsCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ItemsCase.Width, Mode=TwoWay}"  Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ItemsCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.ItemsCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource WeaponCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.WeaponCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.WeaponCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.WeaponCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource LuckyScav}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.LuckyScav.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.LuckyScav.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.LuckyScav.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource AmmunitionCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.AmmunitionCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.AmmunitionCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.AmmunitionCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource MagazineCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.MagazineCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.MagazineCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.MagazineCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource DogtagCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.DogtagCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.DogtagCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.DogtagCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource MedicineCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.MedicineCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.MedicineCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.MedicineCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource ThiccItemsCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ThiccItemsCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ThiccItemsCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.ThiccItemsCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource ThiccWeaponCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ThiccWeaponCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ThiccWeaponCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.ThiccWeaponCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource SiccCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.SiccCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.SiccCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.SiccCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource Keytool}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.Keytool.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.Keytool.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.Keytool.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource DocumentsCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.DocumentsCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.DocumentsCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.DocumentsCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource PistolCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.PistolCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.PistolCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.PistolCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource Holodilnick}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.Holodilnick.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.Holodilnick.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.Holodilnick.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource InjectorCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.InjectorCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.InjectorCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.InjectorCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource KeycardHolderCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.KeycardHolderCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.KeycardHolderCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.KeycardHolderCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource GKeychain}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.GKeychain.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.GKeychain.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.GKeychain.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource StreamerCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.StreamerCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.StreamerCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.StreamerCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource ArmorPlateCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ArmorPlateCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.ArmorPlateCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.ArmorPlateCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel Margin="5,0,0,5">
+                                <TextBlock Text="{DynamicResource KeysCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.KeysCase.Width, Mode=TwoWay}" Margin="0,0,10,0" Width="80" Classes="SizesWidth"/>
+                                <fa:FANumberBox Value="{Binding CSM.Cases.KeysCase.Height, Mode=TwoWay}" Width="80" Classes="SizesHeight"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.KeysCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <!--<TextBox Margin="0,10" Text="{Binding Raids.RaidStartup.AIAmount}"/>-->
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+        <StackPanel Grid.Row="0" Grid.Column="1">
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource SecureContainers}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <CheckBox  Classes="SectionSwitch" IsChecked="{Binding CSM.EnableSecureCases}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel IsEnabled="{Binding CSM.EnableSecureCases}" Margin="5">
+                    <DockPanel Margin="5,5,0,5" Height="60">
+                        <TextBlock Text="{DynamicResource Alpha}" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Alpha.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80" Height="60">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Alpha.Height, Mode=TwoWay}" Classes="SizesHeight"  Width="80">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Height}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Beta}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Beta.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Beta.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Gamma}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Gamma.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Gamma.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource GammaTUE}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.GammaTUE.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.GammaTUE.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Epsilon}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Epsilon.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Epsilon.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Kappa}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Kappa.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Kappa.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource DesecratedKappa}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.DesecratedKappa.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.DesecratedKappa.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource WaistPouch}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.WaistPouch.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.WaistPouch.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource Dev}" Width="200" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Dev.Width, Mode=TwoWay}" Classes="SizesWidth" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.SecureContainers.Dev.Height, Mode=TwoWay}" Classes="SizesHeight" Width="80"/>
+                    </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <TextBlock Classes="TabText" Text="{DynamicResource Pockets}" Foreground="#FFFF3B3B" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox  Classes="SectionSwitch" IsChecked="{Binding CSM.CustomPocket}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="10" IsEnabled="{Binding CSM.CustomPocket}">
+                    <fa:FANumberBox Value="{Binding CSM.Pockets.SpecSlots, Mode=TwoWay}" Maximum="5" Minimum="0" Classes="SizesHeight" Width="200" HorizontalAlignment="Left">
+                        <fa:FANumberBox.Header>
+                            <TextBlock Text="{DynamicResource SpecsAmount}"/>
+                        </fa:FANumberBox.Header>
+                    </fa:FANumberBox>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource FirstCell}" Width="130" VerticalAlignment="Center" Padding="0,20,0,0"/>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.FirstWidth, Mode=TwoWay}" Maximum="20" Width="80">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.FirstHeight, Mode=TwoWay}" Maximum="6"  Width="80">
+                            <fa:FANumberBox.Header>
+                                <TextBlock Text="{DynamicResource Height}" HorizontalAlignment="Center"/>
+                            </fa:FANumberBox.Header>
+                        </fa:FANumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource SecondCell}" Width="130" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.SecondWidth, Mode=TwoWay}"  Maximum="20" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.SecondHeight, Mode=TwoWay}"  Maximum="6" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource ThirdCell}" Width="130" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.ThirdWidth, Mode=TwoWay}" Maximum="20" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.ThirdHeight, Mode=TwoWay}" Maximum="6" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,5,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource FourthCell}" Width="130" VerticalAlignment="Center"/>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.FourthWidth, Mode=TwoWay}" Maximum="20" Width="80"/>
+                        <fa:FANumberBox Value="{Binding CSM.Pockets.FourthHeight, Mode=TwoWay}" Maximum="6" Width="80"/>
+                    </DockPanel>
+                    <TextBlock Text="{DynamicResource CasesInSpec}" HorizontalAlignment="Center" />
+                    <CheckBox Content="{DynamicResource SimpleWallet}" IsChecked="{Binding CSM.Pockets.SpecSimpleWallet}"/>
+                    <CheckBox Content="{DynamicResource WZWallet}" IsChecked="{Binding CSM.Pockets.SpecWZWallet}"/>
+                    <CheckBox Content="{DynamicResource KeycardHolderCase}" IsChecked="{Binding CSM.Pockets.SpecKeycardHolder}"/>
+                    <CheckBox Content="{DynamicResource InjectorCase}" IsChecked="{Binding CSM.Pockets.SpecInjectorCase}"/>
+                    <CheckBox Content="{DynamicResource Keytool}" IsChecked="{Binding CSM.Pockets.SpecKeytool}"/>
+                    <CheckBox Content="{DynamicResource GKeychain}" IsChecked="{Binding CSM.Pockets.SpecGKeychain}"/>
+                    <Button Classes="Greed" Width="320" Content="{DynamicResource InstallCSMPlugin}" ToolTip.Tip="{DynamicResource InstallCSMPlugin_Tooltip}" Click="InstallPlugin"/>
+                    <!--<TextBox Margin="0,10" Text="{Binding Raids.RaidStartup.AIAmount}"/>-->
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</UserControl>

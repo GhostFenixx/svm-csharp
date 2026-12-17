@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Greed</AssemblyName>
+    <RootNamespace>Greed</RootNamespace>
+    <ApplicationIcon>..\Greed\SVM.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <Version>2.2.3</Version>
+    <FileVersion>2.2.3</FileVersion>
+    <Authors>GhostFenixx</Authors>
+    <Description>Cross-platform (Avalonia) port of Greed, the GUI preset creator for SVM (Server Value Modifier) - A mod for SPT</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" />
+  </ItemGroup>
+
+  <!-- Assets are shared with the WPF project, not copied. -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\Greed\Resources\**\*.png;..\Greed\Resources\Bender.otf" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\Greed\Languages\**\*.png" Link="Languages\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- English is built in; the other languages are read from the mod's Languages folder, like WPF Greed. -->
+    <EmbeddedResource Include="..\Greed\Languages\English\Dictionary-en-US.xaml" LogicalName="Greed.Languages.English.Dictionary-en-US.xaml" />
+    <EmbeddedResource Include="..\Greed\Languages\English\HelloEN.rtf" LogicalName="Greed.Languages.English.HelloEN.rtf" />
+    <EmbeddedResource Include="..\Greed\Languages\English\faqEN.rtf" LogicalName="Greed.Languages.English.faqEN.rtf" />
+    <EmbeddedResource Include="..\Greed\Resources\HideSpecialIconGrids.dll" LogicalName="Greed.Resources.HideSpecialIconGrids.dll" Condition="Exists('..\Greed\Resources\HideSpecialIconGrids.dll')" />
+  </ItemGroup>
+
+  <Import Project="..\Models\Models.projitems" Label="Shared" />
+
+</Project>
