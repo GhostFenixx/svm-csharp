@@ -61,7 +61,7 @@ namespace ServerValueModifier.HarmonyOverrides
                                 case 3: wave.WildSpawnType = zombies[rnd.Next(zombies.Length)]; break;
                                 case 4: wave.WildSpawnType = bosses[rnd.Next(bosses.Length)]; break;
                                 case 5: wave.WildSpawnType = pmcs[rnd.Next(pmcs.Length)]; break;
-                                case 6: wave.WildSpawnType = WildSpawnType.blackDivision; break; //WIP 5.0
+                             //   case 6: wave.WildSpawnType = WildSpawnType.pmcBotBlackDiv; break; //WIP 5.0
                             }
                         }
                     }

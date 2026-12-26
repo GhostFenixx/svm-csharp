@@ -312,7 +312,6 @@
                         <ComboBoxItem Foreground="Orange" Content="{DynamicResource Zombies}"/>
                         <ComboBoxItem Content="{DynamicResource Bosses}"/>
                         <ComboBoxItem Content="{DynamicResource PMCAI}"/>
-                        <ComboBoxItem Content="{DynamicResource BlackDivision}"/>
 
                     </ComboBox>
                     <CheckBox Content="{DynamicResource GlukharLabs}" IsChecked="{Binding Raids.RaidEvents.GlukharLabs}"/>
@@ -340,29 +339,29 @@
                         <CheckBox Content="{DynamicResource CultistBosses}" IsChecked="{Binding Raids.RaidEvents.CultistBosses}" Cursor="Hand"/>
                         <ui:NumberBox Value="{Binding Raids.RaidEvents.CultistBossesChance}"  Style="{StaticResource MinMax}" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <TextBlock Margin="0,5,0,5" Text="{DynamicResource Bloodhounds}" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,5,0,5" Text="{DynamicResource Bloodhounds}"  Foreground="RoyalBlue" HorizontalAlignment="Center"/>
                     <DockPanel>
                         <ui:NumberBox Value="{Binding Raids.RaidEvents.HoundsCustoms}" Margin="80,0,0,0"  Width="100"  Style="{StaticResource MinMax}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Customs}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Customs}" Foreground="RoyalBlue" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                         <ui:NumberBox Value="{Binding Raids.RaidEvents.HoundsWoods}" Margin="30,0,0,0"  Width="100"  Style="{StaticResource MinMax}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Woods}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Woods}" Foreground="RoyalBlue" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                     </DockPanel>
-                    <TextBlock Margin="0,5,0,5" Text="{DynamicResource RedBlueEvent}" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,5,0,5" Text="{DynamicResource RedBlueEvent}" Foreground="RoyalBlue" HorizontalAlignment="Center"/>
                     <DockPanel>
                         <ui:NumberBox Value="{Binding Raids.RaidEvents.SkierFighters}" Margin="80,0,0,0"  Width="100"  Style="{StaticResource MinMax}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Customs}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Customs}" Foreground="RoyalBlue" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                         <ui:NumberBox Value="{Binding Raids.RaidEvents.PeaceFighters}" Margin="30,0,0,0"  Width="100"  Style="{StaticResource MinMax}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Shoreline}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Shoreline}" Foreground="RoyalBlue" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                     </DockPanel>

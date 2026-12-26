@@ -41,62 +41,32 @@ Spanish - og_ruby
 Everyone else who provided any kind of support to the project, whether bug reports, feedback related to UI or helped other to with issues.
 </System:String>
  <System:String xml:space="preserve" x:Key="ChangelogText">I Will not include logs from previous versions on major releases.
- 2.2.0 for SPT 4.1.0+
+ 2.3.0 for SPT 5.0.0+
      
  Added:
- Tooltip clarifying what friendly scav/bosses are exactly.
+ New fields related to major SPT update (Icebreaker and Cases)
+ Player section - Added Edition XP bonuses (both solo and team), sprint consumption
+ Advanced Features section - Global Editor, allows editing globals.json similarly to IIC
+ Services section - More Battlepass clothing
+ Preset version checker, to avoid loading outdated presets
+ Traders and Raids section - Unlock Base traders and maps for new accounts
+ Raids section - New options related to insurance and access to certain maps
+ Insurance - added Jaeger
      
  Reworked:
- Whole code was revamped to work with 4.1.0 codebase.
- Additional conversion checks for IIC
- AI Type override supports multiple types of AI now, which allowed me to make new fields to contain all zombie and bosses types
- Slight experimental reworks on airdrop section affecting additional fields.
+ Prestige was reworked into separated section
+ Number field handling on both ends, to avoid fields having values over their allowed maximum/minimum
+ Clothing handling - now it's a outside the .dll and can be easily accessed and modified further upon.
      
  Removed:
- Couple of boxes related to trader services > repair section, they are not present in SPT anymore
- Cleaned old fields from the model, such as scav standing and old softcore stuff.
- Links pointing to SPT domains, you know why.
+ Marked blue Smugglers/Skier/Peacekeeper forces - they don't exist in locations now, but i may add them back in future via custom waves.
      
  Fixed:
- Global price multiplier wasn't affecting traders and overscaled flea prices
- Assort Randomisation > inconsistent value between first and next restocks
- Offline regeneration disabler field being always active.
+ Bunch of fields with odd/broken fields and/or conditions, from some stamina fields to hideout checks.
+ Ammo Stacks now looks into calibers as well
+ Adjusted certain limits to avoid server hangs, still WIP for more fields.
      
- 2.2.1 for SPT 4.1.0+
-     
- Added:
- Bots section > Misc > Equalise health - user request
-     
- Reworked:
- On 0 in the insurance return chance trader’s insurance service won’t be accessible, to avoid paying by accident with 0 return rate. - suggestion by ffloid
 
- Fixed:
- Couple of override methods weren’t handled via try-catch, causing the game to hang if no preset exist - why would you run svm without it?
- Custom Pocket fix that will stop throwing out items from pockets into filtering table.
- Locales were still pointing to SPT and not SPT_Runtime
- Extra checks in Item section to avoid mod incompats.
- 
-     
- 2.2.2 for SPT 4.1.0+    
-     
- Added:
- Returned links to SPT domains back (Discord server, main page and mod page) since everything is back as it was.
- Muscle pain duration in hideout section - user request
-
- Fixed:
- Removed experimental thing from aidrops, didn’t expect it to break them altogether.
- In raid states - count as raid never happened.
-     
- 2.2.3 for SPT 4.1.3+
-     
- Reworked:
- Traders section > Traders LV4 turned into separate fields for each requirements
-     
- Fixed:
- Airdrops
- UA Locale error
- Updated CSM plugin to work with 4.1.3 and above
-     
  </System:String>
  <!--MessageBoxes and/or Exception handlers-->
     <System:String xml:space="preserve" x:Key="SVMWrongInstallation">Greed couldn't find ServerValueModifier.dll under SPT_Runtime/user/mods/[SVM] Server Value Modifier
