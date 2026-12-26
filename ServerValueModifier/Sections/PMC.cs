@@ -21,10 +21,10 @@ namespace ServerValueModifier.Sections
 
             if (svmcfg.PMC.ChancesEnable)
             {
-                pmc.HostilitySettings["pmcbear"].UsecEnemyChance = svmcfg.PMC.PMCChance.HostilePMC;
-                pmc.HostilitySettings["pmcusec"].UsecEnemyChance = svmcfg.PMC.PMCChance.HostileSamePMC;
-                pmc.HostilitySettings["pmcbear"].BearEnemyChance = svmcfg.PMC.PMCChance.HostileSamePMC;
-                pmc.HostilitySettings["pmcusec"].BearEnemyChance = svmcfg.PMC.PMCChance.HostilePMC;//hehe, palindromes
+                pmc.HostilitySettings[Roles.PmcBear].UsecEnemyChance = svmcfg.PMC.PMCChance.HostilePMC;
+                pmc.HostilitySettings[Roles.PmcUsec].UsecEnemyChance = svmcfg.PMC.PMCChance.HostileSamePMC;
+                pmc.HostilitySettings[Roles.PmcBear].BearEnemyChance = svmcfg.PMC.PMCChance.HostileSamePMC;
+                pmc.HostilitySettings[Roles.PmcUsec].BearEnemyChance = svmcfg.PMC.PMCChance.HostilePMC;//hehe, palindromes
                 string[] applicabletypes = [Roles.PmcBear, Roles.PmcUsec];
                 for (int i = 0 ; i < applicabletypes.Length; i++)
                 {
@@ -89,20 +89,20 @@ namespace ServerValueModifier.Sections
             if (svmcfg.PMC.NameOverride && svmcfg.PMC.NamesEnable)
             {
                 List<string> names = svmcfg.PMC.PMCNameList.Split("\r\n").ToList();
-                    bottypes.Types["pmcusec"].FirstNames = names;
-                    bottypes.Types["usec"].FirstNames = names;
-                    bottypes.Types["pmcbear"].FirstNames = names;
-                    bottypes.Types["bear"].FirstNames = names;
+                    bottypes.Types[Roles.PmcBear].FirstNames = names;
+                    //bottypes.Types["usec"].FirstNames = names;
+                    bottypes.Types[Roles.PmcUsec].FirstNames = names;
+                    //bottypes.Types["bear"].FirstNames = names;
             }
             else if (svmcfg.PMC.NamesEnable)
             {
                 string[] names = svmcfg.PMC.PMCNameList.Split("\r\n");
                 foreach (string name in names)
                 {
-                    bottypes.Types["pmcusec"].FirstNames.Add(name);
-                    bottypes.Types["usec"].FirstNames.Add(name);
-                    bottypes.Types["pmcbear"].FirstNames.Add(name);
-                    bottypes.Types["bear"].FirstNames.Add(name);
+                    bottypes.Types[Roles.PmcBear].FirstNames.Add(name);
+                    //bottypes.Types["usec"].FirstNames.Add(name);
+                    bottypes.Types[Roles.PmcUsec].FirstNames.Add(name);
+                    //bottypes.Types["bear"].FirstNames.Add(name);
                 }
 
             }
