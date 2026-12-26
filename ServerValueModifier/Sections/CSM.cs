@@ -58,6 +58,7 @@ namespace ServerValueModifier.Sections
                     secCon.GammaLP,
                     secCon.GammaBal,
                     secCon.WaistPouch,
+                    secCon.WaistPouchLP,
                     secCon.Dev];
 
                 for (int i = 0; i < secConID.Length; i++)

@@ -272,25 +272,61 @@
                                 <TextBlock Text="{DynamicResource Standard}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Player.CharXP.PMCKill}" Style="{StaticResource FlatsSmall}" Width="200"  HorizontalAlignment="Left">
+                        <ui:NumberBox Value="{Binding Player.XPEditions.LeftBehind}" Style="{StaticResource FlatsSmall}" Width="200"  HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource lb}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                     </DockPanel>
                     <DockPanel>
-                        <ui:NumberBox  Value="{Binding Player.CharXP.ScavHMult}" Style="{StaticResource Mults}" Width="200" Margin="0,0,5,0">
+                        <ui:NumberBox  Value="{Binding Player.XPEditions.PrepareForEscape}" Style="{StaticResource FlatsSmall}" Width="200" Margin="0,0,5,0">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource pfe}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox  Value="{Binding Player.XPEditions.EdgeOfDarkness}" Style="{StaticResource FlatsSmall}"  Width="200"  HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource eod}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox  Value="{Binding Player.CharXP.PMCHMult}" Style="{StaticResource Mults}"  Width="200"  HorizontalAlignment="Left">
+                    </DockPanel>
+                    <ui:NumberBox  Value="{Binding Player.XPEditions.Unheard}" Width="200" HorizontalAlignment="Left" Style="{StaticResource FlatsSmall}">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource Unheard}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource TeamXPEditions}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Player.TeamXPEditions.Standard}" Style="{StaticResource FlatsSmall}" Width="200" Margin="0,0,5,0">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Unheard}"/>
+                                <TextBlock Text="{DynamicResource Standard}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Player.TeamXPEditions.LeftBehind}" Style="{StaticResource FlatsSmall}" Width="200"  HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource lb}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                     </DockPanel>
-                    <ui:NumberBox  Value="{Binding Player.CharXP.PMCHMult}" Width="200" HorizontalAlignment="Left" Style="{StaticResource Mults}">
+                    <DockPanel>
+                        <ui:NumberBox  Value="{Binding Player.TeamXPEditions.PrepareForEscape}" Style="{StaticResource FlatsSmall}" Width="200" Margin="0,0,5,0">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource pfe}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox  Value="{Binding Player.TeamXPEditions.EdgeOfDarkness}" Style="{StaticResource FlatsSmall}"  Width="200"  HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource eod}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <ui:NumberBox  Value="{Binding Player.TeamXPEditions.Unheard}" Width="200" HorizontalAlignment="Left" Style="{StaticResource FlatsSmall}">
                         <ui:NumberBox.Header>
                             <TextBlock Text="{DynamicResource Unheard}"/>
                         </ui:NumberBox.Header>

@@ -5,6 +5,7 @@ using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Models.Spt.Tables.Globals;
 using SPTarkov.Server.Core.Models.Utils;
 using SPTarkov.Server.Core.Servers;
 using SPTarkov.Server.Core.Services;
@@ -57,6 +58,29 @@ namespace ServerValueModifier.Sections
             globals.Configuration.Exp.MatchEnd.MiaMultiplier = Config.Player.RaidMult.MIA;
             globals.Configuration.Exp.MatchEnd.SurvivedMultiplier = Config.Player.RaidMult.Survived;
             globals.Configuration.Exp.MatchEnd.KilledMultiplier = Config.Player.RaidMult.Killed;
+            //############## XP Edition mults Box ############## 
+
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[0].SelfExpMultiplier = Config.Player.XPEditions.LeftBehind;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[1].SelfExpMultiplier = Config.Player.XPEditions.PrepareForEscape;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[2].SelfExpMultiplier = Config.Player.XPEditions.EdgeOfDarkness;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[3].SelfExpMultiplier = Config.Player.XPEditions.Unheard;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[4].SelfExpMultiplier = Config.Player.XPEditions.Unheard;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[5].SelfExpMultiplier = Config.Player.XPEditions.Unheard;
+
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[0].TeamExpMultiplier = Config.Player.TeamXPEditions.LeftBehind;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[1].TeamExpMultiplier = Config.Player.TeamXPEditions.PrepareForEscape;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[2].TeamExpMultiplier = Config.Player.TeamXPEditions.EdgeOfDarkness;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[3].TeamExpMultiplier = Config.Player.TeamXPEditions.Unheard;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[4].TeamExpMultiplier = Config.Player.TeamXPEditions.Unheard;
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier[5].TeamExpMultiplier = Config.Player.TeamXPEditions.Unheard;
+            ExperienceByGameEditionMultiplier standard = new()
+            {
+                SelfExpMultiplier = Config.Player.XPEditions.Standard,
+                TeamExpMultiplier = Config.Player.TeamXPEditions.Standard,
+                GameEdition = "standard"
+            };
+
+            globals.Configuration.Exp.ExperienceByGameEditionMultiplier.Add(standard);
             //############## Health ############## 
             globals.Configuration.Health.Effects.Existence.HydrationLoopTime /= Config.Player.HydrationLoss;
             globals.Configuration.Health.Effects.Existence.EnergyLoopTime /= Config.Player.EnergyLoss;

@@ -460,8 +460,10 @@ Something went wrong, is there incorrect type in the field or it is empty?</Syst
  <System:String x:Key="Survived">Survived:</System:String>
  <System:String x:Key="Killed">Killed:</System:String>
  <System:String x:Key="Runner">Run Through:</System:String>
+    <System:String x:Key="XPEditions">XP bonus by game edition (in %)</System:String>
+    <System:String x:Key="TeamXPEditions">XP Team bonus by game edition (in %)</System:String>
 
- <System:String x:Key="CharXP">Character XP per action</System:String>
+    <System:String x:Key="CharXP">Character XP per action</System:String>
  <System:String x:Key="ScavKill">Scav Kills:</System:String>
  <System:String x:Key="PMCKill">PMC kills:</System:String>
  <System:String x:Key="ScavHMult">Scav Headshot multiplier:</System:String>

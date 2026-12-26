@@ -7,6 +7,7 @@
         public CharXP CharXP { get; set; }
 
         public XPEditions XPEditions { get; set; }
+        public XPEditions TeamXPEditions { get; set; }
         public RaidMult RaidMult { get; set; }
         public bool EnableStats { get; set; }
         public Skills Skills { get; set; }
@@ -50,6 +51,22 @@
                 LeftLeg = 65,
                 RightArm = 60,
                 RightLeg = 65
+            };
+            XPEditions = new XPEditions()
+            {
+                Standard = 0,
+                LeftBehind = 7,
+                PrepareForEscape = 9,
+                EdgeOfDarkness = 12,
+                Unheard = 20
+            };
+            TeamXPEditions = new XPEditions()
+            {
+                Standard = 0,
+                LeftBehind = 0,
+                PrepareForEscape = 0,
+                EdgeOfDarkness = 0,
+                Unheard = 20
             };
             DiedHealth = new DiedHealth();
         }
