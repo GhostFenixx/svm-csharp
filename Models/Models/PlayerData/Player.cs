@@ -16,9 +16,9 @@
         public double HydrationLoss { get; set; } = 1;
         public double EnergyLoss { get; set; } = 1;
         public bool EnableHealth { get; set; }
-        public double SkillProgMult { get; set; } = 0.4;
+        public double SkillProgMult { get; set; } = 0.65;
         public Health Health { get; set; }
-        public double WeaponSkillMult { get; set; } = 1;
+        public double WeaponSkillMult { get; set; } = 1.65;
         public bool EnablePlayer { get; set; }
         public DiedHealth DiedHealth { get; set; }
         public int MaxStaminaLegs { get; set; } = 115;

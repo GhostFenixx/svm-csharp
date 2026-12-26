@@ -59,6 +59,7 @@ namespace ServerValueModifier.Sections
             //fleaconfig.TieredFlea.Enabled = !svmconfig.Fleamarket.TieredFlea;
             if (!svmconfig.Fleamarket.TieredFlea)
             {
+                globals.Configuration.RagFair.RagfairMinUserLevelByCategory = false;
                 foreach (var item in templateTable.Items)
                 {
                     item.Value.Properties.RagfairLevelToTrade = 0;
