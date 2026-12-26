@@ -44,7 +44,7 @@ namespace ServerValueModifier
             {
                 //Load Preset
                 MainClass.MainConfig svmcfg = new SVMConfig(modhelper).CallConfig();
-                if (svmcfg.PresetVersion >= 50)
+                if (svmcfg.PresetVersion < 50)
                 {
                     throw new InvalidDataException();
                 }

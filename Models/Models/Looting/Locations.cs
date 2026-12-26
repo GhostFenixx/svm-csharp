@@ -84,6 +84,11 @@
                 Loose = 1,
                 Container = 1
             };
+            Icebreaker = new LootOnLocations()
+            {
+                Loose = 1,
+                Container = 1
+            };
         }
     }
 }
