@@ -9,7 +9,7 @@
         public bool AllExaminedItems { get; set; }
         public bool EquipRigsWithArmors { get; set; }
         public bool RemoveSecureContainerFilters { get; set; }
-        public bool EnableCurrency { get; set; }
+        public bool EnableCurrency { get; set => SetProperty(ref field, value); }
         public int RubStack { get; set => SetClamped(ref field, value, 50000, 50000000); } = 1000000;
         public int DollarStack { get; set => SetClamped(ref field, value, 5000, 1000000); } = 50000;
         public int EuroStack { get; set => SetClamped(ref field, value, 5000, 1000000); } = 50000;
@@ -17,11 +17,11 @@
         public double AmmoLoadSpeed { get; set => SetClamped(ref field, value, 0, 40); } = 1;
         public double AmmoUnLoadSpeed { get; set => SetClamped(ref field, value, 0, 40); } = 1;
         public double LootExp { get; set => SetClamped(ref field, value, 0, 100); } = 1;
-        public bool EnableItems { get; set; }
+        public bool EnableItems { get; set => SetProperty(ref field, value); }
         public double ExamineExp { get; set => SetClamped(ref field, value, 0, 100); } = 1;
         public AmmoStacks AmmoStacks { get; set; }
         public Keys Keys { get; set; }
-        public bool AmmoSwitch { get; set; }
+        public bool AmmoSwitch { get; set => SetProperty(ref field, value); }
         public bool RemoveRaidRestr { get; set; }
         public bool RemoveBackpacksRestrictions { get; set; }
         public bool SurvCMSToSpec { get; set; }

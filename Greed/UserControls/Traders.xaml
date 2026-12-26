@@ -63,6 +63,7 @@
                                 <TextBlock Text="{DynamicResource PlantingTime}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
+                        <CheckBox Content="{DynamicResource UnlockBaseTraders}" ToolTip="{DynamicResource UnlockBaseTraders_TT}" Foreground="#FFFFA73B"  IsChecked="{Binding Traders.UnlockBaseTraders}"/>
                         <CheckBox Content="{DynamicResource UnlockJaeger}" IsChecked="{Binding Traders.UnlockJaeger}"/>
                         <CheckBox Content="{DynamicResource UnlockRef}" IsChecked="{Binding Traders.UnlockRef}"/>
                         <CheckBox Content="{DynamicResource RandomizeAssort}" IsChecked="{Binding Traders.RandomizeAssort}" ToolTip="{DynamicResource RandomizeAssort_TT}"/>

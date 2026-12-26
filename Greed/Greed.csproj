@@ -11,15 +11,26 @@
     <Title>Greed</Title>
     <Authors>GhostFenixx</Authors>
     <Description>A .Json loader creator with a GUI for SVM (Server Value Modifier) - A mod for SPT</Description>
-    <Copyright>© GhostFenixx 2026</Copyright>
+    <Copyright>© GhostFenixx 2027</Copyright>
     <PackageIcon>SVMLOGO.png</PackageIcon>
     <PlatformTarget>x64</PlatformTarget>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <FileVersion>2.2.3</FileVersion>
+    <FileVersion>2.3.0</FileVersion>
     <EnableNETAnalyzers>False</EnableNETAnalyzers>
     <CETCompat>false</CETCompat>
-    <Version>2.2.3</Version>
+    <Version>2.3.0</Version>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Icons\icon_fifthprestige.png" />
+    <None Remove="Resources\Icons\icon_firstprestige.png" />
+    <None Remove="Resources\Icons\icon_fourthprestige.png" />
+    <None Remove="Resources\Icons\icon_hideout_black.png" />
+    <None Remove="Resources\Icons\icon_prestige.png" />
+    <None Remove="Resources\Icons\icon_secondprestige.png" />
+    <None Remove="Resources\Icons\icon_sixthprestige.png" />
+    <None Remove="Resources\Icons\icon_thirdprestige.png" />
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="SVM.ico" />
@@ -74,6 +85,7 @@
     <Content Include="Languages\Ukrainian\HelloUA.rtf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Resource Include="Resources\Icons\icon_sixthprestige.png" />
     <EmbeddedResource Include="Resources\HideSpecialIconGrids.dll" />
     <Resource Include="Resources\Cultist1080.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
@@ -94,7 +106,6 @@
 
   <ItemGroup>
     <PackageReference Include="ModernWpfUI" Version="0.9.6" />
-    <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
 
   <ItemGroup>
@@ -103,9 +114,6 @@
     </Resource>
     <Resource Include="Resources\EFTFONT.png" />
     <Resource Include="Resources\Icons\extraction_point_icon_human_white.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Resources\Icons\hideout_icon_black.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Icons\icon_bear.png">
@@ -117,9 +125,13 @@
     <Resource Include="Resources\Icons\icon_Down.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Icons\icon_fifthprestige.png" />
+    <Resource Include="Resources\Icons\icon_firstprestige.png" />
     <Resource Include="Resources\Icons\icon_flea_market.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Icons\icon_fourthprestige.png" />
+    <Resource Include="Resources\Icons\icon_hideout_black.png" />
     <Resource Include="Resources\Icons\icon_itemtype_cont.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
@@ -129,6 +141,7 @@
     <Resource Include="Resources\Icons\icon_placeoffame_old.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Icons\icon_prestige.png" />
     <Resource Include="Resources\Icons\icon_profile_big.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
@@ -147,6 +160,7 @@
     <Resource Include="Resources\Icons\icon_scav_case.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Icons\icon_secondprestige.png" />
     <Resource Include="Resources\Icons\icon_shooting_range.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
@@ -168,6 +182,7 @@
     <Resource Include="Resources\Icons\icon_system_big.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Icons\icon_thirdprestige.png" />
     <Resource Include="Resources\Icons\icon_Up.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>

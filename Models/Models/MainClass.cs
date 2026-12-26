@@ -21,6 +21,7 @@ namespace Greed.Models
         public class MainConfig
         {
             public string PresetNotes { get; set; } = "";
+            public int PresetVersion { get; set; }
             public Items Items { get; set; }
             public Hideout Hideout { get; set; }
             public Traders Traders { get; set; }

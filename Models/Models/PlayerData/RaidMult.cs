@@ -1,10 +1,10 @@
 ﻿namespace Greed.Models.PlayerData
 {
-    public class RaidMult
+    public class RaidMult : Clamper
     {
-        public double MIA { get; set; } = 1;
-        public double Runner { get; set; } = 0.5;
-        public double Survived { get; set; } = 1.3;
-        public double Killed { get; set; } = 1;
+        public double MIA { get; set => SetClamped(ref field, value, 0.01, 20); } = 1;
+        public double Runner { get; set => SetClamped(ref field, value, 0.01, 20); } = 0.5;
+        public double Survived { get; set => SetClamped(ref field, value, 0.01, 20); } = 1.3;
+        public double Killed { get; set => SetClamped(ref field, value, 0.01, 20); } = 1;
     }
 }

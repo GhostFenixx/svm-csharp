@@ -1,46 +1,68 @@
-﻿namespace Greed.Models.TraderServices
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace Greed.Models.TraderServices
 {
     public class Services : Clamper
     {
         public RepairBox RepairBox { get; set; }
-        public bool EnableHealMarkup { get; set; }
-        public bool EnableInsurance { get; set; }
-        public bool EnableTimeOverride { get; set; }
+        public Insurance Prapor { get; set; }
+        public Insurance Jaeger { get; set; }
+        public Insurance Therapist { get; set; }
+        public bool EnableHealMarkup { get; set => SetProperty(ref field, value); }
+        public bool EnableInsurance { get; set => SetProperty(ref field, value); }
+        public bool EnableTimeOverride { get; set => SetProperty(ref field, value); }
         public int FreeHealLvl { get; set; } = 5;
         public int FreeHealRaids { get; set; } = 30;
-        public int ReturnChancePrapor { get; set; } = 85;
-        public int ReturnChanceTherapist { get; set; } = 95;
         public int InsuranceInterval { get; set; } = 600;
         public int InsuranceTimeOverride { get; set; } = 30;
         public int InsuranceAttachmentChance { get; set; } = 10;
-        public int TherapistStorageTime { get; set; } = 144;
-        public int PraporStorageTime { get; set; } = 96;
-        public int Prapor_Max { get; set; } = 36;
-        public int Prapor_Min { get; set; } = 24;
-        public int Therapist_Max { get; set; } = 24;
-        public int Therapist_Min { get; set; } = 12;
         public double TherapistLvl1 { get; set; } = 1;
         public double TherapistLvl2 { get; set; } = 1.1;
         public double TherapistLvl3 { get; set; } = 1.2;
         public double TherapistLvl4 { get; set; } = 1.35;
-        public double InsuranceMultTherapistLvl1 { get; set => SetClamped(ref field, value, 0, 100); } = 20;
-        public double InsuranceMultTherapistLvl2 { get; set => SetClamped(ref field, value, 0, 100); } = 21;
-        public double InsuranceMultTherapistLvl3 { get; set => SetClamped(ref field, value, 0, 100); } = 22;
-        public double InsuranceMultTherapistLvl4 { get; set => SetClamped(ref field, value, 0, 100); } = 23;
-        public double InsuranceMultPraporLvl1 { get; set => SetClamped(ref field, value, 0, 100); } = 16;
-        public double InsuranceMultPraporLvl2 { get; set => SetClamped(ref field, value, 0, 100); } = 17;
-        public double InsuranceMultPraporLvl3 { get; set => SetClamped(ref field, value, 0, 100); } = 18;
-        public double InsuranceMultPraporLvl4 { get; set => SetClamped(ref field, value, 0, 100); } = 19;
 
-        public bool EnableServices { get; set; }
-        public bool EnableRepair { get; set; }
-        public bool ClothesAnySide { get; set; }
-        public bool ClothesLevelUnlock { get; set; }
-        public bool ClothesFree { get; set; }
-        public bool ScavClothes { get; set; }
+        public bool EnableServices { get; set => SetProperty(ref field, value); }
+        public bool EnableRepair { get; set => SetProperty(ref field, value); }
+        public bool ClothesAnySide { get; set => SetProperty(ref field, value); }
+        public bool ClothesLevelUnlock { get; set => SetProperty(ref field, value); }
+        public bool ClothesFree { get; set => SetProperty(ref field, value); }
+        public bool ScavClothes { get; set => SetProperty(ref field, value); }
         public Services()
         {
             RepairBox = new RepairBox();
+            Prapor = new Insurance()
+            {
+                Lv1 = 21,
+                Lv2 = 20,
+                Lv3 = 19,
+                Lv4 = 18,
+                StorageTime = 168,
+                ReturnTimeMin = 12,
+                ReturnTimeMax = 20,
+                ReturnChance = 85
+            };
+            Jaeger = new Insurance()
+            {
+                Lv1 = 45,
+                Lv2 = 43,
+                Lv3 = 41,
+                Lv4 = 39,
+                StorageTime = 24,
+                ReturnTimeMin = 1,
+                ReturnTimeMax = 2,
+                ReturnChance = 95
+            };
+            Therapist = new Insurance()
+            {
+                Lv1 = 28,
+                Lv2 = 27,
+                Lv3 = 26,
+                Lv4 = 23,
+                StorageTime = 240,
+                ReturnTimeMin = 6,
+                ReturnTimeMax = 10,
+                ReturnChance = 95
+            };
         }
     }
 }

@@ -175,6 +175,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="ItemIDWeb">物品ID查询网站</System:String>
  <System:String x:Key="ModWeb">Mod 网页</System:String>
  <System:String x:Key="KoFi">Ko-Fi捐款链接</System:String>
+    <System:String x:Key="GitHub">在 GitHub 上报告问题</System:String> <!-- Machine translated -->
  <System:String x:Key="Fika">Project Fika Discord</System:String>
  <System:String x:Key="WikiPage">塔科夫维基百科Wiki</System:String>
 
@@ -216,8 +217,8 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="InfiniteKeys">无限使用 钥匙</System:String>
  <System:String x:Key="AvoidOddKeys">除奇数次数钥匙</System:String>
  <System:String x:Key="AvoidResidential">除实验室生活区钥匙卡</System:String>
- <System:String x:Key="IgnoreAccessKeycard">无需实验室白卡</System:String>
- <System:String x:Key="AvoidSingleKeyCards">除一次性钥匙卡</System:String>
+    <System:String x:Key="IgnoreAccessKeycard">排除实验室通行卡</System:String> <!-- Machine translate -->
+    <System:String x:Key="AvoidSingleKeyCards">除一次性钥匙卡</System:String>
  <System:String x:Key="AvoidSingleKeys">除一次性钥匙</System:String>
  <System:String x:Key="AvoidMarkedKeys">除邪教符号钥匙</System:String>
  <System:String x:Key="KeyUseMult">钥匙使用次数 倍率:</System:String>
@@ -227,11 +228,13 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <!--Ammo Stack Section-->
  <System:String x:Key="AmmoStack">弹药堆叠数</System:String>
  <System:String x:Key="MarksmanRound">精确射手步枪 子弹:</System:String>
+    <System:String x:Key="LargeCaliberRound">大口径 子弹:</System:String> <!-- Machine translated -->
  <System:String x:Key="RifleRound">突击步枪 子弹:</System:String>
  <System:String x:Key="ShotgunRound">霰弹枪 子弹:</System:String>
  <System:String x:Key="PistolRound">手枪/冲锋枪 子弹:</System:String>
  <!--Currency stack Section-->
     <System:String x:Key="CurrencyStack">货币堆叠数</System:String>
+    <System:String x:Key="DisableDefaultCashStack">沿用 EFT 默认的现金堆叠设计</System:String> <!-- Machine translated -->
     <System:String x:Key="Dollars">美刀:</System:String>
  <System:String x:Key="Euros">欧元:</System:String>
  <System:String x:Key="GPCoin">GP币:</System:String>
@@ -241,6 +244,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="IDDefault">默认IIC:</System:String>
  <System:String x:Key="IDParent">父级IIC:</System:String>
  <System:String x:Key="IDPrice">价格修改:</System:String>
+    <System:String x:Key="GlobalEditor">全局编辑器:</System:String> <!-- Machine translated -->
  <System:String x:Key="IDFilter">过滤IIC:</System:String>
 
  <!--Hideout Section-->
@@ -252,6 +256,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="WaterFilterTime">纯净水 生产时间(分钟):</System:String>
  <System:String x:Key="MaxBitcoins">比特币存储数 上限:</System:String>
  <System:String x:Key="BitcoinTime">比特币 生产时间(分钟):</System:String>
+    <System:String x:Key="MusclePainTime">肌肉疼痛持续时间（分钟）:</System:String> <!-- Machine translated -->
  <System:String x:Key="RemoveConstructionsRequirements">去除藏身处设施 材料 要求</System:String>
  <System:String x:Key="RemoveConstructionsFIRRequirements">移除藏身处建材“在战局中找到”要求</System:String>
  <System:String x:Key="RemoveSkillRequirements">移除藏身处设施 技能 要求</System:String>
@@ -265,13 +270,21 @@ Everyone else who provided any kind of support to the project, whether bug repor
     <System:String x:Key="Skill">技能</System:String>
     <System:String x:Key="Mastery">精通</System:String>
     <System:String x:Key="PrestigeLevel">转生所需 等级:</System:String>
-    <System:String x:Key="PrestigeStrength">转生所需 力量:</System:String>
-    <System:String x:Key="PrestigeCharisma">转生所需 耐力:</System:String>
-    <System:String x:Key="PrestigeEndurance">转生所需 魅力:</System:String>
+    <System:String x:Key="PrestigeStats">转生所需 属性:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeStrength">力量:</System:String>
+    <System:String x:Key="PrestigeCharisma">魅力:</System:String>
+    <System:String x:Key="PrestigeEndurance">耐力:</System:String>
     <System:String x:Key="PrestigeCurrency">转生所需 卢布:</System:String>
-    <System:String x:Key="PrestigeAreas">移除转生所需藏身处设施解锁限制</System:String>
-    <System:String x:Key="PrestigeCollector">移除转生“收藏家”任务限制</System:String>
-    <System:String x:Key="PrestigeNewBeginnings">移除转生“新起点”任务限制</System:String>
+    <System:String x:Key="PrestigeAreas">所需藏身处设施等级:</System:String>
+    <System:String x:Key="PrestigeQuests">转生所需 任务:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeCollector">收藏家</System:String>
+    <System:String x:Key="PrestigeStory">剧情任务</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeNewBeginnings">新起点</System:String>
+    <System:String x:Key="PrestigeInheritance">继承:</System:String> <!-- Machine translated -->
+    <System:String x:Key="IntelligenceCenter">情报中心</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutritionUnit">营养供给单元</System:String> <!-- Machine translated -->
+    <System:String x:Key="RestSpace">休息区</System:String> <!-- Machine translated -->
+    <System:String x:Key="Security">安保</System:String> <!-- Machine translated -->
  <!--Hideout Multipliers-->
  <System:String x:Key="HideoutProdMult">藏身处 生产时间:</System:String>
  <System:String x:Key="HideoutConstMult">藏身处 建造时间:</System:String>
@@ -302,6 +315,9 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="UnlockRef">解锁 竞技场商人Ref</System:String>
  <System:String x:Key="AllQuestsAvailable">所有任务可用</System:String>
  <System:String x:Key="RemoveTimeCondition">移除 新任务时间限制</System:String>
+    <System:String x:Key="TradersLevel">取消商人等级要求</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersStanding">取消商人好感度要求</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersCurrency">取消商人货币要求</System:String> <!-- Machine translated -->
  <System:String x:Key="TradersLvl4">全商人 4(皇冠)等级</System:String>
  <System:String x:Key="FIRRestrictsQuests">移除 任务"在战局中找到"要求</System:String>
     <System:String x:Key="RandomizeAssort">随机商品库存数量</System:String>
@@ -381,7 +397,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="LocationsLoot">地图物资倍率</System:String>
  <!--Airdrop Section-->
  <System:String x:Key="Airdrops">空投</System:String>
- <System:String x:Key="AirdropsTimeMinMax">空投 冷却时间(分钟):</System:String>
+    <System:String x:Key="AirdropsTimeMinMax">空投时间窗口(分钟)::</System:String>
  <System:String x:Key="AirdropChance">地图空投 概率(百分比)</System:String>
 
  <!--Unified names of fields inside crates and expander headers-->
@@ -437,6 +453,9 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="Stamina">耐力</System:String>
  <System:String x:Key="UnlimitedStamina">启动无限耐力</System:String>
  <System:String x:Key="FallDamage">关闭跌落伤害</System:String>
+    <System:String x:Key="MapAccess">移除进入地图所需的通行物品要求:</System:String> <!-- Machine translated -->
+    <System:String x:Key="MapInsurance">启用保险:</System:String> <!-- Machine translated -->
+    <System:String x:Key="DirectLabyrinth">允许通过战局菜单进入迷宫</System:String> <!-- Machine translated -->
  <System:String x:Key="MaxStamina">耐力 最大值:</System:String>
  
  <System:String x:Key="HandsStamina">耐力(上肢)</System:String>
@@ -447,6 +466,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="LayingDown">匍匐姿态</System:String>
  <System:String x:Key="Crouching">半蹲姿态</System:String>
  <System:String x:Key="JumpConsumption">跳跃 消耗倍率:</System:String>
+    <System:String x:Key="SprintConsumption">冲刺消耗速率:</System:String> <!-- Machine translated -->
  <System:String x:Key="StanceSwitchConsumption">切换姿态 消耗倍率:</System:String>
  <!--Raid Settings Section-->
  <System:String x:Key="Removelabkey">移除 实验室白卡限制</System:String>
@@ -522,8 +542,8 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="Bloodhounds">走私者 生成概率</System:String>
  <System:String x:Key="RedBlueEvent">配件商Skier/美商Peacekeepers 小队 生成概率</System:String>
  <System:String x:Key="DisableHalloweenAIFriendly">禁用停战状态</System:String>
- <System:String x:Key="NonSeasonalQuests">禁用季节活动任务</System:String>
- <System:String x:Key="CultistBosses">邪教徒Boss 及 生成概率:</System:String>
+    <System:String x:Key="NonSeasonalQuests">启用非季节性活动任务</System:String> <!-- Machine translated -->
+    <System:String x:Key="CultistBosses">邪教徒Boss 及 生成概率:</System:String>
  <!--Raid Startup Section-->
  <System:String x:Key="RaidStartup">战局开局 设置</System:String>
     <System:String x:Key="Cursed">被标记诅咒</System:String>
@@ -578,7 +598,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="OfferTime">到期时间:</System:String>
  <System:String x:Key="FleaConditions">报价 磨损状况(百分比)</System:String>
  <System:String x:Key="OffersRatio">各货币比例(百分比)</System:String>
- <System:String x:Key="ExpireThreshold">新报价覆盖旧报价 时间(分钟):</System:String>
+    <System:String x:Key="ExpireThreshold">过期报价超过此数量时生成新报价::</System:String>
     <System:String x:Key="BundleOfferChance">物品打包报价出售 概率(百分比):</System:String>
     <System:String x:Key="BarterChance">以物易物 概率(%):</System:String>
     <System:String x:Key="TieredFlea">移除 跳蚤市场分级</System:String>
@@ -588,6 +608,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="MoneyCase">钱箱:</System:String>
  <System:String x:Key="SimpleWallet">简易钱包:</System:String>
  <System:String x:Key="WZWallet">WZ钱包:</System:String>
+    <System:String x:Key="LPWallet">LP钱包:</System:String> <!-- Machine translated -->
  <System:String x:Key="GrenadeCase">手榴弹箱:</System:String>
  <System:String x:Key="ItemsCase">物品箱:</System:String>
  <System:String x:Key="WeaponCase">武器箱:</System:String>
@@ -609,16 +630,24 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="KeysCase">钥匙箱:</System:String>
  <System:String x:Key="StreamerCase">主播物品箱:</System:String>
  <System:String x:Key="ArmorPlateCase">防弹插板箱:</System:String>
+    <System:String x:Key="PosterTube">海报筒:</System:String> <!-- Machine translated -->
+    <System:String x:Key="ToolBox">工具箱:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PiggyBank">SheefGG 存钱罐:</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutsAndBolts">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
  <!--Secure case Section-->
  <System:String x:Key="SecureContainers">安全箱</System:String>
  <System:String x:Key="Alpha">Alpha:</System:String>
  <System:String x:Key="Beta">Beta:</System:String>
  <System:String x:Key="Gamma">Gamma:</System:String>
+    <System:String x:Key="GammaDamaged">受损的 Gamma:</System:String> <!-- Machine translated -->
  <System:String x:Key="GammaTUE">Gamma（蓝边）:</System:String>
+    <System:String x:Key="GammaLP">Loui Peeton Gamma:</System:String> <!-- Machine translated -->
+    <System:String x:Key="GammaBal">Balesaiga Gamma:</System:String> <!-- Machine translated -->
  <System:String x:Key="Epsilon">Epsilon:</System:String>
  <System:String x:Key="Kappa">Kappa:</System:String>
  <System:String x:Key="DesecratedKappa">Kappa（亵渎版）:</System:String>
  <System:String x:Key="WaistPouch">腰包:</System:String>
+    <System:String x:Key="WaistPouchLP">Loui Peeton 腰包:</System:String> <!-- Machine translated -->
  <System:String x:Key="Dev">开发者Developer:</System:String>
  <!--PMC Pockets Section-->
  <System:String x:Key="Pockets">PMC口袋:</System:String>
@@ -668,6 +697,9 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="Reputation">声望:</System:String>
  <System:String x:Key="SkillPoint">技能点数:</System:String>
  <System:String x:Key="SkillChance">获得技能奖励 概率:</System:String>
+    <System:String x:Key="SpecExtractsAmountLvl1">所需指定出口数量 [1-15级时]:</System:String> <!-- Machine translated -->
+    <System:String x:Key="SpecExtractsAmountLvl2">所需指定出口数量 [16-40级时]:</System:String> <!-- Machine translated -->
+    <System:String x:Key="SpecExtractsAmountLvl3">所需指定出口数量 [41-100级时]:</System:String> <!-- Machine translated -->
 
 
  <System:String x:Key="Elimination">歼灭</System:String>
@@ -689,6 +721,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="ScavTimer">Scav冷却时间（秒）:</System:String>
  <System:String x:Key="ScavStats">Scav状态</System:String>
  <System:String x:Key="CarBaseStanding">载具/合作撤离 基础声望:</System:String>
+    <System:String x:Key="EqualHealth">将AI生命值统一为默认的440</System:String> <!-- Machine translated -->
 
  <!--Bots Section-->
  <System:String x:Key="BotsSpawnChance">Boss/精英AI 刷新概率</System:String>
@@ -732,7 +765,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="FleaMedical">医疗物品:</System:String>
  <System:String x:Key="FleaSpec">特殊物品:</System:String>
  <System:String x:Key="FleaKeys">钥匙:</System:String>
- <System:String x:Key="FleaVests">防弹背心:</System:String>
+    <System:String x:Key="FleaVests">胸挂:</System:String>
  <System:String x:Key="FleaArmor">护甲/头盔:</System:String>
  <System:String x:Key="FleaFood">食品/饮品:</System:String>
 
@@ -762,6 +795,8 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="Streets">塔科夫街区:</System:String>
  <System:String x:Key="StreetsShort">街区:</System:String>
  <System:String x:Key="Lab">实验室:</System:String>
+    <System:String x:Key="Labyrinth">迷宫:</System:String> <!-- Machine translated -->
+    <System:String x:Key="Icebreaker">破冰船:</System:String> <!-- Machine translated -->
  <System:String x:Key="Interchange">立交桥:</System:String>
  <System:String x:Key="GroundZero">中心区:</System:String>
  <System:String x:Key="GroundZeroHard">中心区-困难:</System:String>
@@ -803,6 +838,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String x:Key="Bosses">Boss</System:String>
  <System:String x:Key="Followers">Boss保镖</System:String>
  <System:String x:Key="Zombies">丧尸</System:String>
+    <System:String x:Key="BlackDivision">Black Division</System:String> <!-- Machine translated -->
 
 
  <!--Tooltips-->
@@ -824,7 +860,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String  xml:space="preserve" x:Key="AmmoLoadSpeed_TT">在战局中乘以子弹装填或卸下到弹匣所需的时间
 值越小，速度越快</System:String>
  <System:String xml:space="preserve" x:Key="PistolRound_TT">设置单格的最大弹药堆叠数大小
-适用于以下口径：9x18，9x19，9x21，7.65x25，.357(9x33)，.45ACP(11.43x23ACP)，46x30，5.7x28</System:String>
+适用于以下口径：9x18，9x19，9x21，7.62x25，.357(9x33)，.45ACP(11.43x23ACP)，46x30，5.7x28</System:String>
  <System:String xml:space="preserve" x:Key="ShotgunRound_TT">设置单格的最大弹药堆叠数大小
 适用于以下口径：12x70, 20x70, 23x75</System:String>
  <System:String xml:space="preserve" x:Key="RifleRound_TT">设置单格的最大弹药堆叠数大小
@@ -838,6 +874,8 @@ Everyone else who provided any kind of support to the project, whether bug repor
  例如：竞技场藏身处钥匙、工厂出口钥匙、几个街道钥匙（Chek 15）、货物钥匙等。</System:String>
     <System:String x:Key="IgnoreAccessKeycard_TT">实验室白卡不会变成 无限次数 同时也不会有 多次使用次数</System:String>
     <System:String x:Key="AvoidSingleKeyCards_TT">避免单次使用次数的钥匙卡，如蓝色记号钥匙卡、生活区钥匙卡和实验室白卡</System:String>
+    <System:String xml:space="preserve" x:Key="DisableDefaultCashStack_TT">勾选后，美元和欧元的堆叠上限将按 1:100 的比例随卢布堆叠上限变化。
+美元和欧元的输入框将被禁用。</System:String> <!-- Machine translated -->
     <System:String x:Key="RemoveConstructionsRequirements_TT">移除藏身处设施所需的材料要求</System:String>
  <System:String x:Key="RemoveSkillRequirements_TT">移除藏身处设施所需的PMC技能要求</System:String>
  <System:String x:Key="RemoveTraderLevelRequirements_TT">移除藏身处设施所需的商人等级要求</System:String>
@@ -871,6 +909,8 @@ Everyone else who provided any kind of support to the project, whether bug repor
 安保 3级
 休息区 3级
 此功能将移除以上限制要求</System:String>
+    <System:String xml:space="preserve" x:Key="EqualHealth_TT">默认情况下，不同类型AI的生命值差异极大（最高可达默认玩家PMC的4倍）
+此选项会将所有AI的生命值改为默认PMC生命值，但少数活动AI除外，例如各类丧尸和复仇状态的 Zryachiy</System:String> <!-- Machine translated -->
     <System:String xml:space="preserve" x:Key="PrestigeSkill_TT">角色转生时将继承的技能百分比%</System:String>
     <System:String xml:space="preserve" x:Key="PrestigeMastery_TT">角色转生时将继承的枪械精通百分比%</System:String>
     <System:String xml:space="preserve" x:Key="PrestigeSize_TT">转生时转移仓库的物品栏垂直尺寸</System:String>
@@ -892,6 +932,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
 值越高，物品越贵</System:String>
  <System:String xml:space="preserve" x:Key="PriceMarkup_TT">影响卖给商人的物品"打折"。100为全价收购物品
 1为最低价收购</System:String>
+    <System:String xml:space="preserve" x:Key="RandomizeAssort_TT">随机更改可用库存数量，最高 1440</System:String> <!-- Machine translated -->
  <System:String x:Key="ClothesAnySide_TT">允许购买Usec和Bear的服装</System:String>
  <System:String x:Key="ClothesFree_TT">移除购买服装的现金要求</System:String>
  <System:String x:Key="ClothesLevelUnlock_TT">移除购买服装的PMC等级，商人等级和任务要求</System:String>
@@ -936,6 +977,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
   灯塔: 山间小路
   储备站: 峭壁斜坡
  </System:String>
+    <!--<System:String xml:space="preserve" x:Key="FenceRep_TT">NEEDTRANSLATION</System:String> --><!-- Needs manual translation -->
 
     <System:String xml:space="preserve" x:Key="AITypeOverride_TT">将覆盖所有初始 PMC 和 SCAV 生成修改为下方指定的 AI类型</System:String>
     <System:String xml:space="preserve" x:Key="HealthResortIncludeGuards_TT">强烈不推荐！这更类似于压力测试而非正常游玩功能

@@ -96,6 +96,11 @@
                         <ui:NumberBox Value="{Binding Loot.Locations.Labyrinth.Loose}" Width="115" Style="{StaticResource Mults}"/>
                         <ui:NumberBox Value="{Binding Loot.Locations.Labyrinth.Container}" Width="115" Style="{StaticResource Mults}"/>
                     </DockPanel>
+                    <DockPanel Margin="5,5,0,5">
+                        <TextBlock Text="{DynamicResource Icebreaker}" Width="150" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ui:NumberBox Value="{Binding Loot.Locations.Icebreaker.Loose}" Width="115" Style="{StaticResource Mults}"/>
+                        <ui:NumberBox Value="{Binding Loot.Locations.Icebreaker.Container}" Width="115" Style="{StaticResource Mults}"/>
+                    </DockPanel>
                     <CheckBox Content="{DynamicResource AllContainers}" ToolTip="{DynamicResource AllContainers_TT}" IsChecked="{Binding Loot.Locations.AllContainers}"/>
                 </StackPanel>
             </Expander>

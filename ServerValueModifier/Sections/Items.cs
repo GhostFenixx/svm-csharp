@@ -23,7 +23,7 @@ namespace ServerValueModifier.Sections
         private readonly MongoId[] KeyTypes = ["5c99f98d86f7745c314214b3", "5c164d2286f774194c5e69fa", "543be5e94bdc2df1348b4568"];
         private readonly string[] Pistol = ["9x19", "9x18pm", "9x21", "762x25tt", "46x30", "57x28", "1143x23", "9x33r", "127x33"];
         private readonly string[] ARifle = ["762x39", "545x39", "556x45", "9x39", "366", "762x35", "300blk", "58x42"];
-        private readonly string[] Shotgun = ["12x70", "20x70", "23x75"];
+        private readonly string[] Shotgun = ["12x70", "20x70", "23x75", "12g", "20g"];
         private readonly string[] MRifle = ["762x51", "68x51", "762х54R", "762x54", "762x54r", "784x49", "277",];
         private readonly string[] LCRifle = ["127x55", "127x99", "86x70", "93x64", "BMG"];
         private readonly MongoId[] OddKeys = ["5448ba0b4bdc2d02308b456c", "63a399193901f439517cafb6", "63a39fc0af870e651d58e6ae", "63a39fdf1e21260da44a0256", "6582dbf0b8d7830efc45016f", "664d3db6db5dea2bad286955", "664d3dd590294949fe2d81b7", "664d3ddfdda2e85aca370d75", "664d3de85f2355673b09aed5", "664d4b0103ef2c61246afb56", "6761a6ccd9bbb27ad703c48a", "6761a6f90575f25e020816a4"];
@@ -137,7 +137,7 @@ namespace ServerValueModifier.Sections
                     basetemplate.Properties.MalfunctionChance *= svmconfig.Items.MalfunctChanceMult;
                 }
                 //Multiplier of a chance to misfire
-                if (basetemplate.Parent == "5661632d4bdc2d903d8b456b" && (basetemplate.Properties.MisfireChance is not null || basetemplate.Properties.MisfireChance is not null)) 
+                if (basetemplate.Parent == "5661632d4bdc2d903d8b456b" && (basetemplate.Properties.MisfireChance is not null || basetemplate.Properties.MalfMisfireChance is not null)) 
                 {
                     basetemplate.Properties.MalfMisfireChance *= svmconfig.Items.MisfireChance;
                     basetemplate.Properties.MisfireChance *= svmconfig.Items.MisfireChance;
@@ -176,35 +176,23 @@ namespace ServerValueModifier.Sections
                 //Ammo stacks section, allows you to adjust ammo stack sizes per caliber
                 if (basetemplate.Parent == "5485a8684bdc2da71d8b4567" && svmconfig.Items.AmmoSwitch)
                 {
-                    if (SimpleFilter(ARifle, basetemplate.Name))
+                    var stacks = svmconfig.Items.AmmoStacks;
+
+                    bool Is(params string[] calibers) =>
+                        SimpleFilter(calibers, basetemplate.Name) ||
+                        SimpleFilter(calibers, basetemplate.Properties.Caliber); // github issue request - additional check to look into calibers in case some ammo magically isn't named properly.
+
+                    basetemplate.Properties.StackMaxSize = basetemplate.Properties.StackMaxSize switch // The power of modern switch, fuck ye :D
                     {
-                        basetemplate.Properties.StackMaxSize = svmconfig.Items.AmmoStacks.RifleRound;
-                    }
-                    if (SimpleFilter(MRifle, basetemplate.Name))
-                    {
-                        basetemplate.Properties.StackMaxSize = svmconfig.Items.AmmoStacks.MarksmanRound;
-                    }
-                    if (SimpleFilter(Pistol, basetemplate.Name))
-                    {
-                        basetemplate.Properties.StackMaxSize = svmconfig.Items.AmmoStacks.PistolRound;
-                        //Additional balancing editing for ammo, not the best way to handle it.
-                        if (basetemplate.Name.Contains("127x33"))
-                        {
-                            basetemplate.Properties.StackMaxSize = (int)Math.Round((double)svmconfig.Items.AmmoStacks.PistolRound / 2);//(double) is to remove ambiguity, don't ask.
-                        }
-                        if (basetemplate.Name.Contains("9x33r"))
-                        {
-                            basetemplate.Properties.StackMaxSize = (int)Math.Round(svmconfig.Items.AmmoStacks.PistolRound / 1.8);
-                        }
-                    }
-                    if (SimpleFilter(Shotgun, basetemplate.Name))
-                    {
-                        basetemplate.Properties.StackMaxSize = svmconfig.Items.AmmoStacks.ShotgunRound;
-                    }
-                    if (SimpleFilter(LCRifle, basetemplate.Name))
-                    {
-                        basetemplate.Properties.StackMaxSize = svmconfig.Items.AmmoStacks.LargeCaliberRound;
-                    }
+                        _ when Is(LCRifle) => stacks.LargeCaliberRound,
+                        _ when Is(Shotgun) => stacks.ShotgunRound,
+                        _ when Is("9x33r") => (int)Math.Round(stacks.PistolRound / 1.8),
+                        _ when Is("127x33") => (int)Math.Round(stacks.PistolRound / 2.0),
+                        _ when Is(Pistol) => stacks.PistolRound,
+                        _ when Is(MRifle) => stacks.MarksmanRound,
+                        _ when Is(ARifle) => stacks.RifleRound,
+                        _ => basetemplate.Properties.StackMaxSize
+                    };
                 }
                 //Change currency stacks, Euro,Dollars,GPCoins,Roubles.
                 if (basetemplate.Parent == "543be5dd4bdc2deb348b4569" && basetemplate.Properties.ContainsJsonProperty("StackMaxSize") && svmconfig.Items.EnableCurrency)

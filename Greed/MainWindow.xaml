@@ -148,7 +148,7 @@
             <TabItem Name="Hideout">
                 <TabItem.Header>
                     <DockPanel Height="34" VerticalAlignment="Center">
-                        <Image Source="Resources/Icons/hideout_icon_black.png" />
+                        <Image Source="Resources/Icons/icon_hideout_black.png" />
                         <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource Hideout}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                         <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Hideout.EnableHideout}"/>
                     </DockPanel>
@@ -160,7 +160,7 @@
             <TabItem Name="Prestige">
                 <TabItem.Header>
                     <DockPanel Height="34" VerticalAlignment="Center">
-                        <Image Source="Resources/Icons/hideout_icon_black.png" />
+                        <Image Source="/Resources/Icons/icon_prestige.png" />
                         <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource Prestige}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                         <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Prestige.EnablePrestige}"/>
                     </DockPanel>
@@ -336,6 +336,6 @@
             </Button>
             <ComboBox Name="Presets" Width="350" Height="30"  PreviewTextInput="TextValidationTextBox" VerticalAlignment="Center" IsEditable="True"/>
         </StackPanel>
-        <TextBlock Grid.Row="2" Grid.Column="3" Margin="0,0,15,15" FontWeight="Bold" FontFamily="{StaticResource Bender}" Foreground="#FFC5C3B2" Style="{StaticResource TabText}" TextWrapping="Wrap" Text="Version № 2.2.3" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Row="2" Grid.Column="3" Margin="0,0,15,15" FontWeight="Bold" FontFamily="{StaticResource Bender}" Foreground="#FFC5C3B2" Style="{StaticResource TabText}" TextWrapping="Wrap" Text="Version № 2.3.0" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
     </Grid>
 </Window>

@@ -25,18 +25,40 @@ namespace ServerValueModifier.Sections
         public void CSMSection()//Will probably separate pockets and cases.
         {
             Dictionary<SPTarkov.Server.Core.Models.Common.MongoId, TemplateItem> items = templateTable.Items;
-            //Temporary TODO: rework this when CSM is fully implemented
-            //List of Cases IDs, order is important since used in cycles
-            MongoId[] casesID = ["59fb016586f7746d0d4b423a", "5783c43d2459774bbe137486", "60b0f6c058e0b0481a09ad11", "5e2af55f86f7746d4159f07c", "59fb042886f7746c5005a7b2", "59fb023c86f7746d0d4b423c", "5b7c710788a4506dec015957", "5aafbde786f774389d0cbc0f", "5c127c4486f7745625356c13", "5c093e3486f77430cb02e593", "5aafbcd986f7745e590fff23", "5c0a840b86f7742ffa4f2482", "5b6d9ce188a4501afc1b2b25", "5d235bb686f77443f4331278", "59fafd4b86f7745ca07e1232", "590c60fc86f77412b13fddcf", "567143bf4bdc2d1a0f8b4567", "5c093db286f7740a1b2617e3", "619cbf7d23893217ec30b689", "619cbf9e0a7c3a1a2731940a", "62a09d3bcf4a99369e262447", "66bc98a01a47be227a5e956e", "67600929bd0a0549d70993f6", "67d3ed3271c17ff82e0a5b0b"];
-
             //Lacy said to use less arrays and more lists. also used case class for secure containers.
             if (svmconfig.CSM.EnableSecureCases)
             {
                 //Temporary TODO: rework this when CSM is fully implemented
                 //List of Sec.Cases IDs, order is important since used in cycles
-                MongoId[] secConID = ["544a11ac4bdc2d470e8b456a", "5c093ca986f7740a1867ab12", "676008db84e242067d0dc4c9", "5857a8b324597729ab0a0e7d", "59db794186f77448bc595262", "5857a8bc2459772bad15db29", "665ee77ccf2d642e98220bca", "5732ee6a24597719ae0c0281", "64f6f4c5911bcdfe8b03b0dc"];
+                MongoId[] secConID = [
+                    ItemTpl.SECURE_CONTAINER_ALPHA,
+                    ItemTpl.SECURE_CONTAINER_KAPPA,
+                    ItemTpl.SECURE_CONTAINER_KAPPA_DESECRATED,
+                    ItemTpl.SECURE_CONTAINER_BETA,
+                    ItemTpl.SECURE_CONTAINER_EPSILON,
+                    ItemTpl.SECURE_CONTAINER_GAMMA,
+                    ItemTpl.SECURE_CONTAINER_GAMMA_DAMAGED,
+                    ItemTpl.SECURE_CONTAINER_GAMMA_TUE,
+                    ItemTpl.SECURE_CONTAINER_GAMMA_LOUI_PEETON,
+                    ItemTpl.SECURE_CONTAINER_GAMMA_BALESAIGA,
+                    ItemTpl.SECURE_WAIST_POUCH,
+                    ItemTpl.SECURE_FANNY_PACK_LOUI_PEETON,
+                    ItemTpl.SECURE_DEVELOPER_SECURE_CONTAINER
+                    ];
                 Greed.Models.CaseSpaceManager.SecureContainers secCon = svmconfig.CSM.SecureContainers;
-                List<Case> secsizes = [secCon.Alpha,secCon.Kappa,secCon.DesecratedKappa,secCon.Beta,secCon.Epsilon,secCon.Gamma,secCon.GammaTUE,secCon.WaistPouch,secCon.Dev];
+                List<Case> secsizes = [
+                    secCon.Alpha,
+                    secCon.Kappa,
+                    secCon.DesecratedKappa,
+                    secCon.Beta,
+                    secCon.Epsilon,
+                    secCon.Gamma,
+                    secCon.GammaDamaged,
+                    secCon.GammaTUE,
+                    secCon.GammaLP,
+                    secCon.GammaBal,
+                    secCon.WaistPouch,
+                    secCon.Dev];
 
                 for (int i = 0; i < secConID.Length; i++)
                 {
@@ -49,12 +71,45 @@ namespace ServerValueModifier.Sections
             }
             if (svmconfig.CSM.EnableCases)
             {
+                //List of Cases IDs
+                MongoId[] casesID = [
+                ItemTpl.CONTAINER_MONEY_CASE,
+                ItemTpl.CONTAINER_SIMPLE_WALLET,
+                ItemTpl.CONTAINER_WZ_WALLET,
+                ItemTpl.CONTAINER_LOUI_PEETON_DELUXE_WALLET,
+                ItemTpl.CONTAINER_GRENADE_CASE,
+                ItemTpl.CONTAINER_ITEM_CASE,
+                ItemTpl.CONTAINER_WEAPON_CASE,
+                ItemTpl.CONTAINER_LUCKY_SCAV_JUNK_BOX,
+                ItemTpl.CONTAINER_AMMUNITION_CASE,
+                ItemTpl.CONTAINER_MAGAZINE_CASE,
+                ItemTpl.CONTAINER_DOGTAG_CASE,
+                ItemTpl.CONTAINER_MEDICINE_CASE,
+                ItemTpl.CONTAINER_THICC_ITEM_CASE,
+                ItemTpl.CONTAINER_THICC_WEAPON_CASE,
+                ItemTpl.CONTAINER_SICC,
+                ItemTpl.CONTAINER_KEY_TOOL,
+                ItemTpl.CONTAINER_DOCUMENT_CASE,
+                ItemTpl.CONTAINER_PISTOL_CASE,
+                ItemTpl.CONTAINER_MR_HOLODILNICK_THERMAL_BAG,
+                ItemTpl.CONTAINER_INJECTOR_CASE,
+                ItemTpl.CONTAINER_KEYCARD_HOLDER_CASE,
+                ItemTpl.CONTAINER_GINGY_KEYCHAIN,
+                ItemTpl.CONTAINER_STREAMER_ITEM_CASE,
+                ItemTpl.CONTAINER_BALLISTIC_PLATE_CASE,
+                ItemTpl.CONTAINER_KEY_CASE,
+                ItemTpl.CONTAINER_NUT_CAN,
+                ItemTpl.CONTAINER_TOOLBOX_DISCORD_VERSION,
+                ItemTpl.CONTAINER_POSTER_TUBE,
+                ItemTpl.CONTAINER_SHEEFGG_PIGGY_BANK
+                ];
                 //Sorting Sizes, order is important to apply for IDs above
                 Cases cases = svmconfig.CSM.Cases;
                 List<Case> casesSizes = [
-                        cases.MoneyCase,
+                    cases.MoneyCase,
                     cases.SimpleWallet,
                     cases.WZWallet,
+                    cases.LPWallet,
                     cases.GrenadeCase,
                     cases.ItemsCase,
                     cases.WeaponCase,
@@ -75,7 +130,11 @@ namespace ServerValueModifier.Sections
                     cases.GKeychain,
                     cases.StreamerCase,
                     cases.ArmorPlateCase,
-                    cases.KeysCase
+                    cases.KeysCase,
+                    cases.NutsAndBolts,
+                    cases.ToolBox,
+                    cases.PosterTube,
+                    cases.PiggyBank
                     ];
 
                 for (int i = 0; i < casesID.Length; i++)

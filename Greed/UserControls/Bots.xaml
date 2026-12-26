@@ -123,6 +123,11 @@
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                     </DockPanel>
+                    <ui:NumberBox Value="{Binding Bots.AIChance.TagillaInterchange}" Style="{StaticResource MinMax}" HorizontalAlignment="Left" Width="200" Margin="0,0,5,0">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource Interchange}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
                     <TextBlock Text= "{DynamicResource Raiders}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
                     <DockPanel>
                         <ui:NumberBox  Value="{Binding Bots.AIChance.RaiderLab}" Style="{StaticResource MinMax}" Width="200" Margin="0,0,5,0">
@@ -169,30 +174,32 @@
                         </ui:NumberBox>
                     </DockPanel>
                     <TextBlock Text="{DynamicResource Goons}" HorizontalAlignment="Center" Margin="0,5,0,5"/>
-                    <DockPanel>
-                        <ui:NumberBox Value="{Binding Bots.AIChance.TrioLighthouse}" Style="{StaticResource MinMax}" Width="200" Margin="0,0,5,0">
-                            <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Lighthouse}"/>
-                            </ui:NumberBox.Header>
-                        </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Bots.AIChance.TrioWoods}" Style="{StaticResource MinMax}">
-                            <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Woods}"/>
-                            </ui:NumberBox.Header>
-                        </ui:NumberBox>
-                    </DockPanel>
+                    <CheckBox Content="{DynamicResource ForceGoons}" IsChecked="{Binding Bots.AIChance.ForceGoons}" ToolTip="{DynamicResource ForceGoons_TT}"/>
                     <DockPanel>
                         <ui:NumberBox  Value="{Binding Bots.AIChance.Trio}" Style="{StaticResource MinMax}" Width="200" Margin="0,0,5,0">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource Customs}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox  Value="{Binding Bots.AIChance.TrioShoreline}" Style="{StaticResource MinMax}">
+                        <ui:NumberBox  Value="{Binding Bots.AIChance.TrioShoreline}"  Style="{StaticResource MinMax}">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Shoreline}"/>
+                                <TextBlock Text="{DynamicResource Shoreline}"  Foreground="#FFFFA73B"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                     </DockPanel>
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Bots.AIChance.TrioLighthouse}" Style="{StaticResource MinMax}" Width="200" Margin="0,0,5,0">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Lighthouse}" Foreground="#FFFFA73B"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Bots.AIChance.TrioWoods}"  Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Woods}" Foreground="#FFFFA73B"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+
                 </StackPanel>
             </Expander>
         </StackPanel>

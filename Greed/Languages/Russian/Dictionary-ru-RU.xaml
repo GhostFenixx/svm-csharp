@@ -119,7 +119,9 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="ItemIDWeb">ID Item Finder website</System:String>
  <System:String x:Key="ModWeb">Страница мода</System:String>
  <System:String x:Key="KoFi">Линк на поддержку мода</System:String>
+    <System:String x:Key="GitHub">Сообщить о проблеме на GitHub</System:String> <!-- Machine translated -->
  <System:String x:Key="Fika">Дискорд Project Fika</System:String>
+    <System:String x:Key="WikiPage">Вики Таркова</System:String> <!-- Machine translated -->
  <!--Preset Notes Initial Text-->
  <System:String x:Key="PresetInitialText">Ваше полотно для заметок. Используйте как хотите. Оно будет сохранено в пресете</System:String>
  <!--Items Section-->
@@ -189,6 +191,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="WaterFilterTime">Время очистки воды (в минутах):</System:String>
     <System:String x:Key="MaxBitcoins">Максимальное количество биткоинов:</System:String>
     <System:String x:Key="BitcoinTime">Время требуемое для биткоина (в минутах):</System:String>
+    <System:String x:Key="MusclePainTime">Длительность мышечной боли (в минутах):</System:String> <!-- Machine translated -->
  <System:String x:Key="RemoveConstructionsRequirements">Строительство не требует не материалов</System:String>
  <System:String x:Key="RemoveConstructionsFIRRequirements">Не требуются "найдены в рейде" материалы</System:String>
  <System:String x:Key="RemoveSkillRequirements">Строительство не требует навыков</System:String>
@@ -199,16 +202,30 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="CultistTime">Время на цикл круга культистов:</System:String>
     <!--Prestige Section-->
     <System:String x:Key="Prestige">Престиж</System:String>
+    <System:String x:Key="FirstPrestige">Первый престиж</System:String>
+    <System:String x:Key="SecondPrestige">Второй престиж</System:String>
+    <System:String x:Key="ThirdPrestige">Третий престиж</System:String>
+    <System:String x:Key="FourthPrestige">Четвертый престиж</System:String>
+    <System:String x:Key="FifthPrestige">Пятый престиж</System:String>
+    <System:String x:Key="SixthPrestige">Шестой престиж</System:String>
     <System:String x:Key="Skill">Навыки</System:String>
     <System:String x:Key="Mastery">Маст-во</System:String>
     <System:String x:Key="PrestigeLevel">Необходимый уровень для престижа:</System:String>
-    <System:String x:Key="PrestigeStrength">Требуемый навык силы:</System:String>
-    <System:String x:Key="PrestigeCharisma">Требуемый навык харизмы:</System:String>
-    <System:String x:Key="PrestigeEndurance">Требуемый навык выносливости:</System:String>
+    <System:String x:Key="PrestigeStats">Требуемые характеристики:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeStrength">Сила:</System:String>
+    <System:String x:Key="PrestigeCharisma">Харизма:</System:String>
+    <System:String x:Key="PrestigeEndurance">Выносливость:</System:String>
     <System:String x:Key="PrestigeCurrency">Кол-во необходимых рублей:</System:String>
     <System:String x:Key="PrestigeAreas">Отключить требование о зонах убежища</System:String>
-    <System:String x:Key="PrestigeCollector">Убрать квест 'Коллектор' с требований</System:String>
-    <System:String x:Key="PrestigeNewBeginnings">Убрать квест 'Новое начало' с требований</System:String>
+    <System:String x:Key="PrestigeQuests">Требуемые квесты:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeCollector">Коллектор</System:String>
+    <System:String x:Key="PrestigeStory">Сюжетные квесты</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeNewBeginnings">Новое начало</System:String>
+    <System:String x:Key="PrestigeInheritance">Наследование:</System:String> <!-- Machine translated -->
+    <System:String x:Key="IntelligenceCenter">Разведцентр</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutritionUnit">Пищеблок</System:String> <!-- Machine translated -->
+    <System:String x:Key="RestSpace">Зона отдыха</System:String> <!-- Machine translated -->
+    <System:String x:Key="Security">Безопасность</System:String> <!-- Machine translated -->
     <!--Hideout Multipliers-->
  <System:String x:Key="HideoutProdMult">Время продукции:</System:String>
  <System:String x:Key="HideoutConstMult">Время строительства:</System:String>
@@ -238,9 +255,13 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="FIRTrade">Купленные предметы с галкой "найдены в рейде"</System:String>
  <System:String x:Key="AllQuestsAvailable">Все квесты доступны</System:String>
  <System:String x:Key="RemoveTimeCondition">Убирает время между новыми квестами</System:String>
+    <System:String x:Key="TradersLevel">Отключить требование уровня торговца</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersStanding">Отключить требование репутации у торговца</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersCurrency">Отключить требование по валюте у торговца</System:String> <!-- Machine translated -->
  <System:String x:Key="TradersLvl4">Все торговцы с короной</System:String>
  <System:String x:Key="FIRRestrictsQuests">Нету требований "Найдено в рейде" для квестов</System:String>
  <System:String x:Key="RandomizeAssort">Случайное кол-во предложений у торговца</System:String>
+    <System:String x:Key="RemoveTradeLimits">Убрать лимиты предметов у торговцев</System:String> <!-- Machine translated -->
     <!--<System:String x:Key="RemoveTradeLimits">Убрать лимиты предметов у торговцев</System:String>
  <System:String x:Key="IncreaseAssort">Очень много предметов за завоз</System:String>-->
 
@@ -377,10 +398,15 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="LayingDown">Лежа</System:String>
  <System:String x:Key="Crouching">Присяди</System:String>
  <System:String x:Key="JumpConsumption">Потребление за прыжок:</System:String>
+    <System:String x:Key="SprintConsumption">Расход выносливости при спринте:</System:String> <!-- Machine translated -->
  <System:String x:Key="StanceSwitchConsumption">Потребление выносливости за смену позы</System:String>
+    <System:String x:Key="Stamina">Выносливость</System:String> <!-- Machine translated -->
 
  <System:String x:Key="UnlimitedStamina">Включить бесконечную выносливость</System:String>
  <System:String x:Key="FallDamage">Отключить урон от падения</System:String>
+    <System:String x:Key="MapAccess">Убрать требование предметов доступа:</System:String> <!-- Machine translated -->
+    <System:String x:Key="MapInsurance">Включить страховку:</System:String> <!-- Machine translated -->
+    <System:String x:Key="DirectLabyrinth">Открыть доступ в Лабиринт через меню рейда</System:String> <!-- Machine translated -->
 
  <!--Raid Settings Section-->
  <System:String x:Key="Removelabkey">Бесплатный проход в Лабораторию</System:String>
@@ -520,6 +546,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="MoneyCase">Денежный кейс:</System:String>
  <System:String x:Key="SimpleWallet">Простой бумажник:</System:String>
  <System:String x:Key="WZWallet">WZ Бумажник:</System:String>
+    <System:String x:Key="LPWallet">LP Бумажник:</System:String> <!-- Machine translated -->
  <System:String x:Key="GrenadeCase">Кейс для гранат:</System:String>
  <System:String x:Key="ItemsCase">Кейс для вещей:</System:String>
  <System:String x:Key="WeaponCase">Оружейный кейс:</System:String>
@@ -540,16 +567,25 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="GKeychain">Ключница Gingy:</System:String>
  <System:String x:Key="StreamerCase">Cтримерский кейс:</System:String>
  <System:String x:Key="ArmorPlateCase">Кейс для бронеплит:</System:String>
+    <System:String x:Key="PosterTube">Тубус для постеров:</System:String> <!-- Machine translated -->
+    <System:String x:Key="ToolBox">Ящик для инструментов:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PiggyBank">Копилка SheefGG:</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutsAndBolts">Банка под болты</System:String>
     <System:String x:Key="KeysCase">Кейс для ключей:</System:String>
     <!--Secure case Section-->
  <System:String x:Key="SecureContainers">Защищенные контейнеры</System:String>
  <System:String x:Key="Alpha">Альфа:</System:String>
  <System:String x:Key="Beta">Бета:</System:String>
  <System:String x:Key="Gamma">Гамма:</System:String>
+    <System:String x:Key="GammaDamaged">Повреждённая Гамма:</System:String> <!-- Machine translated -->
  <System:String x:Key="GammaTUE">TUE Гамма:</System:String>
+    <System:String x:Key="GammaLP">Loui Peeton Гамма:</System:String> <!-- Machine translated -->
+    <System:String x:Key="GammaBal">Balesaiga Гамма:</System:String> <!-- Machine translated -->
  <System:String x:Key="Epsilon">Эпсилон:</System:String>
  <System:String x:Key="Kappa">Каппа:</System:String>
+    <System:String x:Key="DesecratedKappa">Осквернённая Каппа:</System:String> <!-- Machine translated -->
  <System:String x:Key="WaistPouch">Поясная сумка:</System:String>
+    <System:String x:Key="WaistPouchLP">Пояс. сумка Loui Peeton:</System:String> <!-- Machine translated -->
  <System:String x:Key="Dev">Кейс Разработчика:</System:String>
  <!--PMC Pockets Section-->
  <System:String x:Key="Pockets">Карманы ЧВК:</System:String>
@@ -599,6 +635,9 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="Reputation">Репутация:</System:String>
  <System:String x:Key="SkillPoint">Кол-во очков навыка:</System:String>
  <System:String x:Key="SkillChance">Шанс получения очков навыков:</System:String>
+    <System:String x:Key="SpecExtractsAmountLvl1">Требуемые определенные выходы [Уровень 1-15]:</System:String> <!-- Machine translated -->
+    <System:String x:Key="SpecExtractsAmountLvl2">Требуемые определенные выходы [Уровень 16-40]:</System:String> <!-- Machine translated -->
+    <System:String x:Key="SpecExtractsAmountLvl3">Требуемые определенные выходы [Уровень 41-100]:</System:String> <!-- Machine translated -->
  <System:String x:Key="Elimination">Устранение</System:String>
  <System:String x:Key="Exploration">Выйти с локации</System:String>
  <System:String x:Key="Completion">Найти и передать</System:String>
@@ -616,7 +655,9 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="FriendlyBosses">Все боссы всегда враждебны</System:String>
  <System:String x:Key="HostileBosses">Все боссы всегда дружелюбны</System:String>
  <System:String x:Key="ScavTimer">Время отката дикого (в секундах):</System:String>
+    <System:String x:Key="ScavStats">Характеристики Дикого</System:String> <!-- Machine translated -->
  <System:String x:Key="CarBaseStanding">Репутация за совместный/машины выход:</System:String>
+    <System:String x:Key="EqualHealth">Уравнять здоровье ИИ до стандартных 440</System:String> <!-- Machine translated -->
  <!--Bots Section-->
  <System:String x:Key="BotsSpawnChance">Шансы спавна боссов и спец типов ИИ</System:String>
  <System:String x:Key="BotsArmorDurab">Прочность снаряжения ИИ</System:String>
@@ -656,6 +697,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
     <System:String x:Key="IDDefault">Стандартный IIC:</System:String>
     <System:String x:Key="IDParent">Изменить всё по Parent ID:</System:String>
     <System:String x:Key="IDPrice">Добавить/Изменить цену предмета:</System:String>
+    <System:String x:Key="GlobalEditor">Глобальный редактор:</System:String> <!-- Machine translated -->
     <System:String x:Key="IDFilter">Добавить ID в его Фильтр:</System:String>
     <System:String x:Key="FleaMultID">Добавить множитель цены на предмет:</System:String>
     <!--Counting-->
@@ -698,6 +740,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="StreetsShort">Улицы:</System:String>
  <System:String x:Key="Lab">Лаборатория:</System:String>
     <System:String x:Key="Labyrinth">Лабиринт:</System:String>
+    <System:String x:Key="Icebreaker">Ледокол:</System:String> <!-- Machine translated -->
     <System:String x:Key="Interchange">Развязка:</System:String>
     <System:String x:Key="GroundZero">Эпицентр:</System:String>
  <System:String x:Key="GroundZeroHard">Эпицентр - Сложно:</System:String>
@@ -738,6 +781,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="Bosses">Боссы:</System:String>
  <System:String x:Key="Followers">Свита:</System:String>
  <System:String x:Key="Zombies">Зомби</System:String>
+    <System:String x:Key="BlackDivision">Black Division</System:String> <!-- Machine translated -->
     <!--Tooltips-->
  <System:String  xml:space="preserve" x:Key="Types_TT">Ежедневные миссии делятся на 3 типа: Убийство, Доставка и Исследование
  Убийство(Extermination) - убить ЧВК, Диких или боссов. Иногда в определенные части тела или из определенной дальности
@@ -797,17 +841,16 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
 Меньше число - быстрее строительство</System:String>
  <System:String xml:space="preserve" x:Key="ScavCaseTime_TT">Умножает требуемое время для каждого предложения ящика диких.
 Меньше число - быстрее результат</System:String>
- <System:String xml:space="preserve" x:Key="ScavCasePrice_TT">Умножает требуемое количество валюты для ящика диких.
+    <System:String xml:space="preserve" x:Key="ScavCasePrice_TT">Умножает требуемое количество валюты для ящика диких.
 Меньше число - дешевле предложения
 Влияет только на предложения за валюту</System:String>
-    <System:String xml:space="preserve" x:Key="Prestige_TT">ВНИМАНИЕ: Секция по умолчанию отличается от SPT
-На 3 и 4 уровне требование к уровню харизмы: 20 уровень, вместо 15, но для удобства использования секции - SVM переписывает это до одного значения (15)
-Всё остальное по стандарту, имейте в виду.</System:String>
     <System:String xml:space="preserve" x:Key="PrestigeAreas_TT">По умолчанию престиж требует что бы у вас было:
 Разведцентр Lvl 2
 Безопасность Lvl 3
 Зона отдыха Lvl 3
 Эта опция отключает эту необходимость</System:String>
+    <System:String xml:space="preserve" x:Key="EqualHealth_TT">По умолчанию у разных типов ИИ очень разное количество здоровья (до 4 раз больше, чем у стандартного ЧВК игрока)
+Эта опция задаёт всем ИИ стандартное здоровье ЧВК, кроме некоторых событийных ИИ, таких как зомби и мстительный Зрячий</System:String> <!-- Machine translated -->
     <System:String xml:space="preserve" x:Key="PrestigeSkill_TT">% от навыков вашего персонажа будет унаследовано на момент престижа</System:String>
     <System:String xml:space="preserve" x:Key="PrestigeMastery_TT">% от оружейного мастерства будет унаследовано на момент престижа</System:String>
     <System:String xml:space="preserve" x:Key="PrestigeSize_TT">Вертикальний размер престижного схрона для передачи предметов в новую игру</System:String>
@@ -824,9 +867,15 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="IncreaseAssort_TT">Функция совсем без баланса: у торговцев будет по миллиону каждого предмета из их ассортимента</System:String>-->
     <System:String  xml:space="preserve" x:Key="RandomizeAssort_TT">Изменяет количество доступных предложений в случайном порядке до 1440</System:String>
     <System:String x:Key="RemoveCurrencyOffers_TT">Исключая Скупщика</System:String>
+    <System:String xml:space="preserve" x:Key="PriceAssort_TT">Влияет на цены предметов, которые продают торговцы.
+Чем больше значение, тем дороже будут предметы.</System:String> <!-- Machine translated -->
+    <System:String xml:space="preserve" x:Key="PriceMarkup_TT">Влияет на скидку торговцев.
+Значение 100 означает, что торговцы будут покупать предметы по полной цене; 1 — по минимально возможной.</System:String> <!-- Machine translated -->
  <System:String x:Key="ClothesAnySide_TT">Позволяет купить одежду обоих фракций ЧВК</System:String>
  <System:String x:Key="ClothesFree_TT">Убирает ценник с предложений на одежду</System:String>
  <System:String x:Key="ClothesLevelUnlock_TT">Убирает требования к квестам, уровню ЧВК или уровню Торговцев</System:String>
+    <System:String xml:space="preserve" x:Key="LightKeeperLeave_TT">Это значение всегда должно быть меньше времени визита
+Оно означает, сколько времени визита должно остаться, когда Смотритель скажет вам покинуть остров</System:String> <!-- Machine translated -->
  <System:String x:Key="AllQuestsAvailable_TT">Технически безопасно, Но как только ты возьмешь открытый таким образом квест - Он привяжется к профилю</System:String>
  <System:String xml:space="preserve" x:Key="InsuranceInterval_TT">Как часто сервер проверяет появилась ли страховка в секундах
 Слишком малые значения могу замедлить работу сервера</System:String>
@@ -865,7 +914,10 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  Список выходов:
   Маяк: Тропа через перевал
   Резерв: Спуск со скалы</System:String>
- <System:String xml:space="preserve" x:Key="PMCHealth_TT">Позволяет изменить максимальное здоровье вашего ЧВК.
+    <System:String xml:space="preserve" x:Key="FenceRep_TT">Эти поля меняют отношения между и вами и НеПиСями тем же образом как это делает репутация Скупщика
+        Это не отключает предательских диких и не изменяет поведение боссов что бы они не атаковали после предупреждения итд.
+        Эти поля существуют что-бы перезаписывать поведение независимо от вашей репутации дикого.</System:String>
+    <System:String xml:space="preserve" x:Key="PMCHealth_TT">Позволяет изменить максимальное здоровье вашего ЧВК.
 ВНИМАНИЕ: изменения идут в профиль и вступают в силу после запуска игры,
 при отключении функции значения будет таким же как в последнем его сохранении, 
 для сброса придется включить эту секцию, выставить по умолчанию и запустить игру.
@@ -905,4 +957,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="ScavTimer_TT">ВНИМАНИЕ: Это не изменит уже существующий таймер</System:String>
  <System:String xml:space="preserve" x:Key="ForcePartisan_TT">По умолчанию у Партизана есть определенный триггер который по идее может влиять на его спавн.
 Эта опция убирает этот триггер позволяя Партизану появлятся так же как и другие боссы.</System:String>
+    <System:String xml:space="preserve" x:Key="DisableHalloweenAIFriendly_TT">По умолчанию, когда включены зомби, Дикие не нападают на вас, а ЧВК тоже могут не открывать огонь.
+Эта опция отключает такое поведение, и ИИ действует как обычно.
+ВНИМАНИЕ: Это перезапишет поля враждебности ИИ ЧВК.</System:String> <!-- Machine translated -->
 </ResourceDictionary>

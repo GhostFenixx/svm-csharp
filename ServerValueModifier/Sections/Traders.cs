@@ -72,6 +72,10 @@ namespace ServerValueModifier.Sections
             int i = 0;//Horrible solution, simple enumerator to avoid using dictionary, will change later, aka TODO.
             foreach (var trader in traderArray)
             {
+                if (trader != TraderID.REF && trader != TraderID.JAEGER && svmcfg.Traders.UnlockBaseTraders) //5.0 quick and dirty hijack, i was lazy :D
+                {
+                    traders[trader].Base.UnlockedByDefault = true;
+                }
                 if (traderArray[i] != TraderID.FENCE.ToString())//Bandaid, added it to fit markup yet there is no assort to edit for fence
                 {
                     foreach (var assort in traders[trader].Assort.BarterScheme)
@@ -226,7 +230,7 @@ namespace ServerValueModifier.Sections
                                     if (elem.Id == scheme.Key)
                                     {
                                         elem.Upd.StackObjectsCount *= svmcfg.Traders.BarterOffers;
-                                        if (elem.Upd.StackObjectsCount >= 999999 && elem.Upd.UnlimitedCount is not null)
+                                        if (elem.Upd.StackObjectsCount >= 999999 && elem.Upd.UnlimitedCount is not null && !svmcfg.Traders.RandomizeAssort)
                                         {
                                             elem.Upd.StackObjectsCount = 999999;
                                             elem.Upd.UnlimitedCount = true;

@@ -7,9 +7,16 @@
         public bool SaveQuestItems { get; set; }
         public Exfils Exfils { get; set; }
         public bool NoRunThrough { get; set; }
+        public bool UnlockAllMaps { get; set; }
         public int Timeacceleration { get; set; } = 7;
         public RaidEvents RaidEvents { get; set; }
         public bool LabInsurance { get; set; }
+        public bool IcebreakerAccess { get; set; }
+        public bool LabyrinthAccess { get; set; }
+        public bool IcebreakerInsurance { get; set; }
+        public bool DirectLabyrinth { get; set; }
+        public bool LabyrinthInsurance { get; set; }
+        
         public bool EnableRaids { get; set; }
         public bool Removelabkey { get; set; }
 

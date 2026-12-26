@@ -190,6 +190,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
     <!--Ammo Stack Section-->
  <System:String x:Key="AmmoStack">Pilas de munición</System:String>
  <System:String x:Key="MarksmanRound">Munición de Tirador:</System:String>
+    <System:String x:Key="LargeCaliberRound">Munición de gran calibre:</System:String> <!-- Machine translated -->
  <System:String x:Key="RifleRound">Munición de Asalto:</System:String>
  <System:String x:Key="ShotgunRound">Cartuchos de Escopeta:</System:String>
  <System:String x:Key="PistolRound">Munición de Pistola:</System:String>
@@ -206,9 +207,10 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="AirFilterRate">Tasa de consumo de filtros de aire:</System:String>
  <System:String x:Key="GPUBoostRate">Tasa de potenciación de GPU en deficiencia por unidad:</System:String>
  <System:String x:Key="WaterFilterRate">% de filtro de agua gastado por cada agua purificada:</System:String>
- <System:String x:Key="WaterFilterTime">Tiempo por defecto de fabricación de agua purificada:</System:String>
+    <System:String x:Key="WaterFilterTime">Tiempo por defecto de fabricación de agua purificada(en minutos):</System:String>
  <System:String x:Key="MaxBitcoins">Máximo de almacenamiento de Bitcoins:</System:String>
  <System:String x:Key="BitcoinTime">Tiempo en minutos para minar una Bitcoin:</System:String>
+    <System:String x:Key="MusclePainTime">Duración del dolor muscular en minutos:</System:String> <!-- Machine translated -->
  <System:String x:Key="RemoveConstructionsRequirements">Eliminar requisitos de materiales para la construcción</System:String>
  <System:String x:Key="RemoveConstructionsFIRRequirements">Sin req. de "EER" para materiales de construcción</System:String>
  <System:String x:Key="RemoveSkillRequirements">Eliminar requisitos de habilidad para la construcción</System:String>
@@ -222,13 +224,21 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
     <System:String x:Key="Skill">Habilidad</System:String>
     <System:String x:Key="Mastery">Maestría</System:String>
     <System:String x:Key="PrestigeLevel">Nivel necesario para prestigiar:</System:String>
+    <System:String x:Key="PrestigeStats">Atributos necesarios:</System:String> <!-- Machine translated -->
     <System:String x:Key="PrestigeStrength">Fuerza necesaria para prestigiar:</System:String>
     <System:String x:Key="PrestigeCharisma">Carisma necesario para prestigiar:</System:String>
     <System:String x:Key="PrestigeEndurance">Resistencia necesaria para prestigiar:</System:String>
     <System:String x:Key="PrestigeCurrency">Rublos necesarios para prestigiar:</System:String>
-    <System:String x:Key="PrestigeAreas">Desactiva los requisitos de zonas de escondite</System:String>
-    <System:String x:Key="PrestigeCollector">Elimina el requisito de "Coleccionista" para prestigiar</System:String>
-    <System:String x:Key="PrestigeNewBeginnings">Elimina el requisito de "Nuevos Comienzos" para prestigiar</System:String>
+    <System:String x:Key="PrestigeAreas">Niveles de zonas del escondite necesarios:</System:String>
+    <System:String x:Key="PrestigeQuests">Quests necesarias:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeCollector">Coleccionista</System:String>
+    <System:String x:Key="PrestigeStory">Quests de historia</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeNewBeginnings">Nuevos Comienzos</System:String>
+    <System:String x:Key="PrestigeInheritance">Herencia:</System:String> <!-- Machine translated -->
+    <System:String x:Key="IntelligenceCenter">Centro de Inteligencia</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutritionUnit">Unidad de nutrición</System:String> <!-- Machine translated -->
+    <System:String x:Key="RestSpace">Zona de descanso</System:String> <!-- Machine translated -->
+    <System:String x:Key="Security">Seguridad</System:String> <!-- Machine translated -->
  <!--Hideout Multipliers-->
  <System:String x:Key="HideoutProdMult">Tiempo de producción en el Hideout:</System:String>
  <System:String x:Key="HideoutConstMult">Tiempo de construcción del Hideout:</System:String>
@@ -259,6 +269,9 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="FIRTrade">Los objetos comprados figuran como "EER"</System:String>
  <System:String x:Key="AllQuestsAvailable">Todas las quests disponibles</System:String>
  <System:String x:Key="RemoveTimeCondition">Eliminar la condición temporal para las quests </System:String>
+    <System:String x:Key="TradersLevel">Desactivar el requisito de nivel del comerciante</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersStanding">Desactivar el requisito de reputación con el comerciante</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersCurrency">Desactivar el requisito de dinero del comerciante</System:String> <!-- Machine translated -->
  <System:String x:Key="TradersLvl4">Todos los comerciantes a nivel 4</System:String>
  <System:String x:Key="FIRRestrictsQuests">Sin requisito de "EER" para las quests</System:String>
     <System:String x:Key="RandomizeAssort">Aleatoriza el inventario del comerciante</System:String>
@@ -402,11 +415,15 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="LayingDown">Tumbado</System:String>
  <System:String x:Key="Crouching">Agachado</System:String>
  <System:String x:Key="JumpConsumption">Consumo por salto:</System:String>
+    <System:String x:Key="SprintConsumption">Tasa de consumo al esprintar:</System:String> <!-- Machine translated -->
  <System:String x:Key="StanceSwitchConsumption">Consumo al cambiar de posición</System:String>
 
  <System:String x:Key="Stamina">Estamina</System:String>
  <System:String x:Key="UnlimitedStamina">Estamina ilimitada</System:String>
  <System:String x:Key="FallDamage">Deshabilitar daño por caídas</System:String>
+    <System:String x:Key="MapAccess">Eliminar el requisito de objetos de acceso:</System:String> <!-- Machine translated -->
+    <System:String x:Key="MapInsurance">Activar el seguro:</System:String> <!-- Machine translated -->
+    <System:String x:Key="DirectLabyrinth">Permitir el acceso a Labyrinth desde el menú de raid</System:String> <!-- Machine translated -->
  <!--Raid Settings Section-->
  <System:String x:Key="Removelabkey">Eliminar el requisito de tarjetas de acceso para entrar a Labs</System:String>
  <System:String x:Key="LabInsurance">Seguro funcional dentro de Labs</System:String>
@@ -422,7 +439,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="ExtendedExtracts">Todas las extracciones por defecto activas</System:String>
  <System:String x:Key="GearExtract">Eliminar el requisito de RR y Paracord de las extracciones</System:String>
  <System:String x:Key="ArmorExtract">Permitir armadura con las extracciones de escalada</System:String>
- <System:String x:Key="NoBackpack">Permitir mochilas de las extracciones relacionadas</System:String>
+    <System:String x:Key="NoBackpack">Quitar restricciones de mochila en extracciones</System:String>
  <System:String x:Key="ForceTransitStash">Forzar tamaño del inventario de las transiciones</System:String>
     <System:String x:Key="DisableTransits">Deshabilita las transiciones</System:String>
     <!--Coop/Car Section-->
@@ -545,6 +562,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="MoneyCase">Maletín de dinero:</System:String>
  <System:String x:Key="SimpleWallet">Cartera:</System:String>
  <System:String x:Key="WZWallet">Cartera WillerZ:</System:String>
+    <System:String x:Key="LPWallet">Cartera LP:</System:String> <!-- Machine translated -->
  <System:String x:Key="GrenadeCase">Maletín de granadas:</System:String>
  <System:String x:Key="ItemsCase">Contenedor de objetos:</System:String>
  <System:String x:Key="WeaponCase">Maletín de armas:</System:String>
@@ -566,17 +584,25 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="KeysCase">Maletín de llaves:</System:String>
  <System:String x:Key="StreamerCase">Contenedor Streamer:</System:String>
  <System:String x:Key="ArmorPlateCase">Contenedor de armadura:</System:String>
+    <System:String x:Key="PosterTube">Tubo para pósteres:</System:String> <!-- Machine translated -->
+    <System:String x:Key="ToolBox">Caja de herramientas:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PiggyBank">Hucha SheefGG:</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutsAndBolts">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
 
  <!--Secure case Section-->
  <System:String x:Key="SecureContainers">Contenedores Seguros</System:String>
  <System:String x:Key="Alpha">Alpha:</System:String>
  <System:String x:Key="Beta">Beta:</System:String>
  <System:String x:Key="Gamma">Gamma:</System:String>
+    <System:String x:Key="GammaDamaged">Gamma dañado:</System:String> <!-- Machine translated -->
  <System:String x:Key="GammaTUE">Gamma Unheard:</System:String>
+    <System:String x:Key="GammaLP">Gamma Loui Peeton:</System:String> <!-- Machine translated -->
+    <System:String x:Key="GammaBal">Gamma Balesaiga:</System:String> <!-- Machine translated -->
  <System:String x:Key="Epsilon">Epsilon:</System:String>
  <System:String x:Key="Kappa">Kappa:</System:String>
  <System:String x:Key="DesecratedKappa">Kappa profanado:</System:String>
  <System:String x:Key="WaistPouch">Riñonera:</System:String>
+    <System:String x:Key="WaistPouchLP">Riñonera Loui Peeton:</System:String> <!-- Machine translated -->
  <System:String x:Key="Dev">Desarrollador:</System:String>
  <!--PMC Pockets Section-->
  <System:String x:Key="Pockets">Bolsillos de PMC:</System:String>
@@ -627,6 +653,9 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="Reputation">Reputación:</System:String>
  <System:String x:Key="SkillPoint">Cantidad de puntos de habilidad:</System:String>
  <System:String x:Key="SkillChance">Probabilidad de obtener puntos de habilidad:</System:String>
+    <System:String x:Key="SpecExtractsAmountLvl1">Extracciones específicas requeridas [Niveles 1-15]:</System:String> <!-- Machine translated -->
+    <System:String x:Key="SpecExtractsAmountLvl2">Extracciones específicas requeridas [Niveles 16-40]:</System:String> <!-- Machine translated -->
+    <System:String x:Key="SpecExtractsAmountLvl3">Extracciones específicas requeridas [Niveles 41-100]:</System:String> <!-- Machine translated -->
  <System:String x:Key="RequiredItems">Cantidad de objetos requeridos:</System:String>
  <System:String x:Key="MaxExtracts">Extracciones máximas requeridas:</System:String>
  <System:String x:Key="SpecExtracts">Máximo de extracciones específicas requeridas:</System:String>
@@ -643,6 +672,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="ScavTimer">Tiempo de recarga entre raids de SCAV en segundos:</System:String>
  <System:String x:Key="ScavStats">Estadísticas de SCAV</System:String>
  <System:String x:Key="CarBaseStanding">Reputación por extracción de SCAV en V-Ex/Cooperativo:</System:String>
+    <System:String x:Key="EqualHealth">Igualar la salud de la IA al valor por defecto de 440</System:String> <!-- Machine translated -->
 
  <!--<System:String x:Key="Levels">Alpha:</System:String>
  <System:String x:Key="Levels">Alpha:</System:String>
@@ -656,7 +686,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="DisableWeeklyBoss">Deshabilitar Boss semanal</System:String>
     <!--PMC Section-->
  <System:String x:Key="AIToPMC">Convertidor de IA general a PMC en %</System:String>
- <System:String x:Key="PMCRatio">Reparto de BEAR/USEC en raid:</System:String>
+    <System:String x:Key="PMCRatio">Reparto de USEC/BEAR en raid:</System:String>
  <System:String x:Key="LootMelee">Armas de cuerpo a cuerpo looteables</System:String>
  <System:String x:Key="DisableLowLevelPMC">Deshabilitar PMC de bajo nivel</System:String>
  <System:String x:Key="ForcePMC">Reemplazar la probabilidad por defecto de las oleadas de PMC de SPT</System:String>
@@ -676,6 +706,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="AItoPMC">Probabilidad de convertir oleada de SCAVs a PMCs:</System:String>
     <!--Advanced Features Section-->
     <System:String x:Key="Debug">Herramientas de depuración</System:String>
+    <System:String x:Key="CustomFields">Campos de usuario</System:String> <!-- Machine translated -->
     <System:String x:Key="Mailbox">Correo</System:String>
  <System:String x:Key="LoggerIntoServer">Registrar el preset en el servidor</System:String>
  <System:String x:Key="DisableSPTFriend">Deshabilitar el "Amigo de SPT"</System:String>
@@ -688,6 +719,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
     <System:String x:Key="IDDefault">IIC por defecto:</System:String>
     <System:String x:Key="IDParent">Cambiar todo por "Parent ID":</System:String>
     <System:String x:Key="IDPrice">Cambiar/Añadir precio a "handbook":</System:String>
+    <System:String x:Key="GlobalEditor">Editor global:</System:String> <!-- Machine translated -->
     <System:String x:Key="IDFilter">Enviar ID a Filtro:</System:String>
     
     <!--Unified name of Game objects-->
@@ -725,6 +757,8 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="Streets">Streets of Tarkov:</System:String>
  <System:String x:Key="StreetsShort">Streets:</System:String>
  <System:String x:Key="Lab">Laboratory:</System:String>
+    <System:String x:Key="Labyrinth">Labyrinth:</System:String> <!-- Machine translated -->
+    <System:String x:Key="Icebreaker">Icebreaker:</System:String> <!-- Machine translated -->
  <System:String x:Key="Interchange">Interchange:</System:String>
  <System:String x:Key="GroundZero">Ground Zero:</System:String>
  <System:String x:Key="GroundZeroHard">Ground Zero - Difícil:</System:String>
@@ -763,6 +797,8 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="PMCAI">PMCs:</System:String>
  <System:String x:Key="Bosses">Bosses:</System:String>
  <System:String x:Key="Followers">Guardias de Boss:</System:String>
+    <System:String x:Key="Zombies">Zombies</System:String> <!-- Machine translated -->
+    <System:String x:Key="BlackDivision">Black Division</System:String> <!-- Machine translated -->
 
  <!--Tooltips-->
  <System:String x:Key="EquipRigsWithArmors_TT">Permite el uso de portaplacas como el A18 Skanda o el ANA M2, con una armadura como la Zhuk o la Slick</System:String>
@@ -831,6 +867,8 @@ Centro de Inteligencia Nivel 2
 Seguridad Nivel 3
 Zona de descanso Nivel 3
 Este apartado elimina dichos requisitos.</System:String>
+    <System:String xml:space="preserve" x:Key="EqualHealth_TT">Por defecto, los distintos tipos de IA tienen valores de salud muy diferentes (hasta 4 veces los de un PMC de jugador por defecto)
+Este apartado hace que todas las IA tengan la salud por defecto de un PMC, salvo algunas IA de eventos, como los tipos de zombie y el Zryachiy vengativo</System:String> <!-- Machine translated -->
     <System:String xml:space="preserve" x:Key="PrestigeSkill_TT">El % de habilidad que tu personaje "heredará" al prestigiar.</System:String>
     <System:String xml:space="preserve" x:Key="PrestigeMastery_TT">El % de maestría de arma que tu personaje "heredará" al terminar.</System:String>
     <System:String xml:space="preserve" x:Key="PrestigeSize_TT">El tamaño vertical de la ventana de inventario de prestigio disponible para transferir los objetos.</System:String>
@@ -852,6 +890,7 @@ Rompe el balance y genera más carga de uso en la CPU.</System:String>
 Mayor el valor, más caro te venderán el objeto</System:String>
  <System:String xml:space="preserve" x:Key="PriceMarkup_TT">Afecta a los descuentos de los comerciantes. 100 es el valor completo del objeto.
 1 significaría el valor mínimo.</System:String>
+    <System:String xml:space="preserve" x:Key="RandomizeAssort_TT">Modifica aleatoriamente el tamaño del stock disponible hasta 1440</System:String> <!-- Machine translated -->
  <System:String x:Key="ClothesAnySide_TT">Permite la compra de atuendos de ambos bandos</System:String>
  <System:String x:Key="ClothesFree_TT">Elimina el requisito de dinero para comprar los atuendos</System:String>
  <System:String x:Key="ClothesLevelUnlock_TT">Elimina los requisitos de nivel, quests y reputación con los comerciantes</System:String>
@@ -895,6 +934,7 @@ Extracciones de ejemplo:
   Lighthouse: Paso de montaña
   Reserve: Descenso de la colina
  </System:String>
+    <System:String xml:space="preserve" x:Key="FenceRep_TT">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
 
     <System:String xml:space="preserve" x:Key="AITypeOverride_TT">Reemplazo de IA</System:String>
     <System:String xml:space="preserve" x:Key="HealthResortIncludeGuards_TT">No recomendado, es más una prueba de estrés para el PC que otra cosa

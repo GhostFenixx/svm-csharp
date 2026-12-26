@@ -21,69 +21,608 @@
             <Expander>
                 <Expander.Header>
                     <DockPanel>
-                        <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource Prestige_TT}" Style="{StaticResource TabText}" Text="{DynamicResource Prestige}" VerticalAlignment="Center" FontSize="20"/>
-                        <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Hideout.EnablePrestige}"/>
+                        <Image Source="/Resources/Icons/icon_firstprestige.png"/>
+                        <TextBlock Foreground="White" Style="{StaticResource TabText}" Text="{DynamicResource FirstPrestige}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Prestige.FirstPrestige.Enable}"/>
                     </DockPanel>
                 </Expander.Header>
-                <StackPanel Margin="5" x:Name="PrestigeSection" IsEnabled="{Binding Hideout.EnablePrestige}">
-                    <DockPanel>
-                        <ui:NumberBox Value="{Binding Hideout.PrestigeLevel}" Width="440" Margin="0,0,20,0" Minimum="0" Maximum="100" Style="{StaticResource FlatsSmall}">
+                <StackPanel Margin="5" x:Name="PrestigeSection" IsEnabled="{Binding Prestige.FirstPrestige.Enable}">
+                    <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Level}" Width="300" Margin="0,0,20,0" Minimum="0" Maximum="100" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
                         <ui:NumberBox.Header>
                             <TextBlock Text="{DynamicResource PrestigeLevel}"/>
                         </ui:NumberBox.Header>
                     </ui:NumberBox>
-                    <ui:NumberBox Value="{Binding Hideout.PrestigeStrength}" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
-                        <ui:NumberBox.Header>
-                            <TextBlock Text="{DynamicResource PrestigeStrength}"/>
-                        </ui:NumberBox.Header>
-                    </ui:NumberBox>
-                    </DockPanel>
                     <DockPanel>
-                        <ui:NumberBox Value="{Binding Hideout.PrestigeEndurance}" Width="440" Margin="0,0,20,0" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
-                        <ui:NumberBox.Header>
-                            <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
-                        </ui:NumberBox.Header>
-                    </ui:NumberBox>
-                    <ui:NumberBox Value="{Binding Hideout.PrestigeCharisma}" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
-                        <ui:NumberBox.Header>
-                            <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
-                        </ui:NumberBox.Header>
-                    </ui:NumberBox>
-                    </DockPanel>
-                    <ui:NumberBox Value="{Binding Hideout.PrestigeCurrency}" Minimum="0" Maximum="500000000" Style="{StaticResource FlatsBig}">
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Currency}" Width="300" Minimum="0" Maximum="500000000" Style="{StaticResource FlatsBig}" HorizontalAlignment="Left">
                         <ui:NumberBox.Header>
                             <TextBlock Text="{DynamicResource PrestigeCurrency}"/>
                         </ui:NumberBox.Header>
-                    </ui:NumberBox>
-                    <DockPanel>
-                        <CheckBox Content="{DynamicResource PrestigeCollector}" Width="300" IsChecked="{Binding Hideout.PrestigeCollector}"/>
-                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Width="300" IsChecked="{Binding Hideout.PrestigeNewBeginnings}"/>
-                        <CheckBox Content="{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" IsChecked="{Binding Hideout.PrestigeAreas}"/>
+                        </ui:NumberBox>
+                        <StackPanel VerticalAlignment="Bottom" Margin="50,0,0,0">
+                            <TextBlock Text="{DynamicResource PrestigeCurrencyType}"/>
+                        <ComboBox  Foreground ="White" Width="250" SelectedIndex="{Binding Prestige.FirstPrestige.CurrencyType, Mode=TwoWay}" SelectedValuePath="Content">
+                            <ComboBoxItem Content="{DynamicResource RoublesOrDefault}"/>
+                        <ComboBoxItem Content="{DynamicResource Dollars}"/>
+                        <ComboBoxItem Content="{DynamicResource Euros}"/>
+                        </ComboBox>
+                        </StackPanel>
                     </DockPanel>
-
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeStats}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Endurance}" Width="150" Margin="0,0,15,0" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Charisma}" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Strength}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeStrength}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeQuests}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <CheckBox Content="{DynamicResource PrestigeCollector}" Foreground="RoyalBlue" Width="200" ToolTip="{DynamicResource PrestigeQuests_TT}" IsChecked="{Binding Prestige.FirstPrestige.Collector}"/>
+                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Foreground="RoyalBlue" Margin="20,0,20,0" Width="200" ToolTip="{DynamicResource PrestigeQuests_TT}" IsChecked="{Binding Prestige.FirstPrestige.NewBeginning}"/>
+                        <CheckBox Content="{DynamicResource PrestigeStory}" Foreground="RoyalBlue" Width="200" HorizontalAlignment="Left" ToolTip="{DynamicResource PrestigeQuests_TT}" IsChecked="{Binding Prestige.FirstPrestige.StoryQuests}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,20,0,0">
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.NutritionUnit}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource NutritionUnit}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.RestSpace}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource RestSpace}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Security}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource Security}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                    </DockPanel>
                     <DockPanel Margin="0,5,0,5" >
-                        <TextBlock Text="{DynamicResource First}" Width="150" VerticalAlignment="Center" Padding="5,30,0,0"/>
-                        <ui:NumberBox Value="{Binding Hideout.FirstPrestige.Skills}"  Margin="0,0,10,0" Width="90" Style="{StaticResource MinMax}">
+                        <TextBlock Text="{DynamicResource PrestigeInheritance}" Width="230" VerticalAlignment="Top" Padding="5,30,0,0"/>
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Skills}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Skill}"  ToolTip="{DynamicResource PrestigeSkill_TT}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Skill}"  ToolTip="{DynamicResource PrestigeSkill_TT}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Hideout.FirstPrestige.Mastery}"  Margin="0,0,10,0" Width="90" Style="{StaticResource MinMax}">
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Mastery}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip="{DynamicResource PrestigeMastery_TT}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip="{DynamicResource PrestigeMastery_TT}" />
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Hideout.FirstPrestige.Height}"  Margin="0,0,10,0" Width="90" Style="{StaticResource SizesHeight}">
+                        <ui:NumberBox Value="{Binding Prestige.FirstPrestige.Height}"  Margin="10,0,0,0" Width="150" Style="{StaticResource SizesHeight}">
                             <ui:NumberBox.Header>
-                                <TextBlock Text="{DynamicResource Size}" ToolTip="{DynamicResource PrestigeSize_TT}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Size}" ToolTip="{DynamicResource PrestigeSize_TT}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <StackPanel>
-                            <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Left"/>
-                            <CheckBox IsChecked="{Binding Hideout.FirstPrestige.Filter}" Margin="30,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                        <StackPanel Margin="0,0,20,0">
+                            <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Center"/>
+                            <CheckBox IsChecked="{Binding Prestige.FirstPrestige.Filter}"  HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                         </StackPanel>
                     </DockPanel>
                 </StackPanel>
+                
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <Image Source="/Resources/Icons/icon_secondprestige.png"/>
+                        <TextBlock Foreground="White" Style="{StaticResource TabText}" Text="{DynamicResource SecondPrestige}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Prestige.SecondPrestige.Enable}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="5"  IsEnabled="{Binding Prestige.SecondPrestige.Enable}">
+                    <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Level}" Width="300" Margin="0,0,20,0" Minimum="0" Maximum="100" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeLevel}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Currency}" Width="300" Minimum="0" Maximum="500000000" Style="{StaticResource FlatsBig}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCurrency}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel VerticalAlignment="Bottom" Margin="50,0,0,0">
+                            <TextBlock Text="{DynamicResource PrestigeCurrencyType}"/>
+                            <ComboBox  Foreground ="White" Width="250" SelectedIndex="{Binding Prestige.SecondPrestige.CurrencyType, Mode=TwoWay}" SelectedValuePath="Content">
+                                <ComboBoxItem Content="{DynamicResource RoublesOrDefault}"/>
+                                <ComboBoxItem Content="{DynamicResource Dollars}"/>
+                                <ComboBoxItem Content="{DynamicResource Euros}"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeStats}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Endurance}" Width="150" Margin="0,0,15,0" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Charisma}" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Strength}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeStrength}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeQuests}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <CheckBox Content="{DynamicResource PrestigeCollector}" Foreground="RoyalBlue" ToolTip="{DynamicResource PrestigeQuests_TT}" Width="200" IsChecked="{Binding Prestige.SecondPrestige.Collector}"/>
+                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Margin="20,0,20,0" Width="200" IsChecked="{Binding Prestige.SecondPrestige.NewBeginning}"/>
+                        <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.SecondPrestige.StoryQuests}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,20,0,0">
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.NutritionUnit}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource NutritionUnit}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.RestSpace}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource RestSpace}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Security}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Security}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="0,5,0,5" >
+                        <TextBlock Text="{DynamicResource PrestigeInheritance}" Width="230" VerticalAlignment="Top" Padding="5,30,0,0"/>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Skills}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Skill}"  ToolTip="{DynamicResource PrestigeSkill_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Mastery}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip="{DynamicResource PrestigeMastery_TT}" />
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SecondPrestige.Height}"  Margin="10,0,0,0" Width="150" Style="{StaticResource SizesHeight}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Size}" ToolTip="{DynamicResource PrestigeSize_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel Margin="0,0,20,0">
+                            <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Center"/>
+                            <CheckBox IsChecked="{Binding Prestige.SecondPrestige.Filter}"  HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <Image Source="/Resources/Icons/icon_thirdprestige.png"/>
+                        <TextBlock Foreground="White" Style="{StaticResource TabText}" Text="{DynamicResource ThirdPrestige}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Prestige.ThirdPrestige.Enable}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="5"  IsEnabled="{Binding Prestige.ThirdPrestige.Enable}">
+                    <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Level}" Width="300" Margin="0,0,20,0" Minimum="0" Maximum="100" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeLevel}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Currency}" Width="300" Minimum="0" Maximum="500000000" Style="{StaticResource FlatsBig}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCurrency}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel VerticalAlignment="Bottom" Margin="50,0,0,0">
+                            <TextBlock Text="{DynamicResource PrestigeCurrencyType}"/>
+                            <ComboBox  Foreground ="White" Width="250" SelectedIndex="{Binding Prestige.ThirdPrestige.CurrencyType, Mode=TwoWay}" SelectedValuePath="Content">
+                                <ComboBoxItem Content="{DynamicResource RoublesOrDefault}"/>
+                                <ComboBoxItem Content="{DynamicResource Dollars}"/>
+                                <ComboBoxItem Content="{DynamicResource Euros}"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeStats}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Endurance}" Width="150" Margin="0,0,15,0" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Charisma}" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Strength}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeStrength}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeQuests}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <CheckBox Content="{DynamicResource PrestigeCollector}" Foreground="RoyalBlue" ToolTip="{DynamicResource PrestigeQuests_TT}" Width="200" IsChecked="{Binding Prestige.ThirdPrestige.Collector}"/>
+                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Margin="20,0,20,0" Width="200" IsChecked="{Binding Prestige.ThirdPrestige.NewBeginning}"/>
+                        <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.ThirdPrestige.StoryQuests}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,20,0,0">
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.NutritionUnit}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource NutritionUnit}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.RestSpace}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource RestSpace}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Security}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Security}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="0,5,0,5" >
+                        <TextBlock Text="{DynamicResource PrestigeInheritance}" Width="230" VerticalAlignment="Top" Padding="5,30,0,0"/>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Skills}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Skill}"  ToolTip="{DynamicResource PrestigeSkill_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Mastery}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip="{DynamicResource PrestigeMastery_TT}" />
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.Height}"  Margin="10,0,0,0" Width="150" Style="{StaticResource SizesHeight}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Size}" ToolTip="{DynamicResource PrestigeSize_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel Margin="0,0,20,0">
+                            <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Center"/>
+                            <CheckBox IsChecked="{Binding Prestige.ThirdPrestige.Filter}"  HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <Image Source="/Resources/Icons/icon_fourthprestige.png"/>
+                        <TextBlock Foreground="White" Style="{StaticResource TabText}" Text="{DynamicResource FourthPrestige}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Prestige.FourthPrestige.Enable}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="5"  IsEnabled="{Binding Prestige.FourthPrestige.Enable}">
+                    <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Level}" Width="300" Margin="0,0,20,0" Minimum="0" Maximum="100" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeLevel}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Currency}" Width="300" Minimum="0" Maximum="500000000" Style="{StaticResource FlatsBig}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCurrency}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel VerticalAlignment="Bottom" Margin="50,0,0,0">
+                            <TextBlock Text="{DynamicResource PrestigeCurrencyType}"/>
+                            <ComboBox  Foreground ="White" Width="250" SelectedIndex="{Binding Prestige.FourthPrestige.CurrencyType, Mode=TwoWay}" SelectedValuePath="Content">
+                                <ComboBoxItem Content="{DynamicResource RoublesOrDefault}"/>
+                                <ComboBoxItem Content="{DynamicResource Dollars}"/>
+                                <ComboBoxItem Content="{DynamicResource Euros}"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeStats}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Endurance}" Width="150" Margin="0,0,15,0" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Charisma}" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Strength}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeStrength}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeQuests}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <CheckBox Content="{DynamicResource PrestigeCollector}" Foreground="RoyalBlue" ToolTip="{DynamicResource PrestigeQuests_TT}" Width="200" IsChecked="{Binding Prestige.FourthPrestige.Collector}"/>
+                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Margin="20,0,20,0" Width="200" IsChecked="{Binding Prestige.FourthPrestige.NewBeginning}"/>
+                        <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.FourthPrestige.StoryQuests}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,20,0,0">
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.NutritionUnit}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource NutritionUnit}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.RestSpace}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource RestSpace}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Security}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Security}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="0,5,0,5" >
+                        <TextBlock Text="{DynamicResource PrestigeInheritance}" Width="230" VerticalAlignment="Top" Padding="5,30,0,0"/>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Skills}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Skill}"  ToolTip="{DynamicResource PrestigeSkill_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Mastery}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip="{DynamicResource PrestigeMastery_TT}" />
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FourthPrestige.Height}"  Margin="10,0,0,0" Width="150" Style="{StaticResource SizesHeight}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Size}" ToolTip="{DynamicResource PrestigeSize_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel Margin="0,0,20,0">
+                            <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Center"/>
+                            <CheckBox IsChecked="{Binding Prestige.FourthPrestige.Filter}"  HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <Image Source="/Resources/Icons/icon_fifthprestige.png"/>
+                        <TextBlock Foreground="White" Style="{StaticResource TabText}" Text="{DynamicResource FifthPrestige}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Prestige.FifthPrestige.Enable}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="5"  IsEnabled="{Binding Prestige.FifthPrestige.Enable}">
+                    <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Level}" Width="300" Margin="0,0,20,0" Minimum="0" Maximum="100" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeLevel}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Currency}" Width="300" Minimum="0" Maximum="500000000" Style="{StaticResource FlatsBig}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCurrency}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel VerticalAlignment="Bottom" Margin="50,0,0,0">
+                            <TextBlock Text="{DynamicResource PrestigeCurrencyType}"/>
+                            <ComboBox  Foreground ="White" Width="250" SelectedIndex="{Binding Prestige.FifthPrestige.CurrencyType, Mode=TwoWay}" SelectedValuePath="Content">
+                                <ComboBoxItem Content="{DynamicResource RoublesOrDefault}"/>
+                                <ComboBoxItem Content="{DynamicResource Dollars}"/>
+                                <ComboBoxItem Content="{DynamicResource Euros}"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeStats}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Endurance}" Width="150" Margin="0,0,15,0" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Charisma}" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Strength}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeStrength}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeQuests}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <CheckBox Content="{DynamicResource PrestigeCollector}" Width="200" IsChecked="{Binding Prestige.FifthPrestige.Collector}"/>
+                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Margin="20,0,20,0" Width="200" IsChecked="{Binding Prestige.FifthPrestige.NewBeginning}"/>
+                        <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.FifthPrestige.StoryQuests}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,20,0,0">
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.NutritionUnit}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource NutritionUnit}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.RestSpace}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource RestSpace}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Security}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Security}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="0,5,0,5" >
+                        <TextBlock Text="{DynamicResource PrestigeInheritance}" Width="230" VerticalAlignment="Top" Padding="5,30,0,0"/>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Skills}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Skill}"  ToolTip="{DynamicResource PrestigeSkill_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Mastery}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip="{DynamicResource PrestigeMastery_TT}" />
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.FifthPrestige.Height}"  Margin="10,0,0,0" Width="150" Style="{StaticResource SizesHeight}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Size}" ToolTip="{DynamicResource PrestigeSize_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel Margin="0,0,20,0">
+                            <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Center"/>
+                            <CheckBox IsChecked="{Binding Prestige.FifthPrestige.Filter}"  HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <DockPanel>
+                        <Image Source="/Resources/Icons/icon_sixthprestige.png"/>
+                        <TextBlock Foreground="White" Style="{StaticResource TabText}" Text="{DynamicResource SixthPrestige}" VerticalAlignment="Center" FontSize="20"/>
+                        <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Prestige.SixthPrestige.Enable}"/>
+                    </DockPanel>
+                </Expander.Header>
+                <StackPanel Margin="5"  IsEnabled="{Binding Prestige.SixthPrestige.Enable}">
+                    <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Level}" Width="300" Margin="0,0,20,0" Minimum="0" Maximum="100" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource PrestigeLevel}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Currency}" Width="300" Minimum="0" Maximum="500000000" Style="{StaticResource FlatsBig}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCurrency}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel VerticalAlignment="Bottom" Margin="50,0,0,0">
+                            <TextBlock Text="{DynamicResource PrestigeCurrencyType}"/>
+                            <ComboBox  Foreground ="White" Width="250" SelectedIndex="{Binding Prestige.SixthPrestige.CurrencyType, Mode=TwoWay}" SelectedValuePath="Content">
+                                <ComboBoxItem Content="{DynamicResource RoublesOrDefault}"/>
+                                <ComboBoxItem Content="{DynamicResource Dollars}"/>
+                                <ComboBoxItem Content="{DynamicResource Euros}"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeStats}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Endurance}" Width="150" Margin="0,0,15,0" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeEndurance}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Charisma}" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeCharisma}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Strength}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource PrestigeStrength}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text= "{DynamicResource PrestigeQuests}" HorizontalAlignment="Left" Width="230" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <CheckBox Content="{DynamicResource PrestigeCollector}" Width="200" IsChecked="{Binding Prestige.SixthPrestige.Collector}"/>
+                        <CheckBox Content="{DynamicResource PrestigeNewBeginnings}" Margin="20,0,20,0" Width="200" IsChecked="{Binding Prestige.SixthPrestige.NewBeginning}"/>
+                        <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.SixthPrestige.StoryQuests}"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,20,0,0">
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.NutritionUnit}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource NutritionUnit}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.RestSpace}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource RestSpace}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Security}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Security}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel Margin="0,5,0,5" >
+                        <TextBlock Text="{DynamicResource PrestigeInheritance}" Width="230" VerticalAlignment="Top" Padding="5,30,0,0"/>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Skills}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Skill}"  ToolTip="{DynamicResource PrestigeSkill_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Mastery}"  Margin="0,0,10,0" Width="150" Style="{StaticResource MinMax}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Mastery}"  ToolTip="{DynamicResource PrestigeMastery_TT}" />
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Prestige.SixthPrestige.Height}"  Margin="10,0,0,0" Width="150" Style="{StaticResource SizesHeight}">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Size}" ToolTip="{DynamicResource PrestigeSize_TT}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <StackPanel Margin="0,0,20,0">
+                            <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource PrestigeFilter_TT}" Text="{DynamicResource RemoveFilters}" HorizontalAlignment="Center"/>
+                            <CheckBox IsChecked="{Binding Prestige.SixthPrestige.Filter}"  HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+
             </Expander>
         </StackPanel>
     </Grid>

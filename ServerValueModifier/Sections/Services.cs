@@ -1,9 +1,11 @@
 ﻿using Greed.Models;
+using HarmonyLib;
 using SPTarkov.Common.Extensions;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
+using SPTarkov.Server.Core.Models.Eft.Hideout;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
@@ -24,11 +26,12 @@ namespace ServerValueModifier.Sections
             //Insurance section
             if (svmcfg.Services.EnableInsurance)
             {
-                insurance.ReturnChancePercent[TraderID.THERAPIST] = svmcfg.Services.ReturnChanceTherapist;
-                insurance.ReturnChancePercent[TraderID.PRAPOR] = svmcfg.Services.ReturnChancePrapor;
-                if (svmcfg.Services.ReturnChanceTherapist == 0 && svmcfg.Services.ReturnChancePrapor == 0)//Convoluted system, if no traders with insurance enabled - game acts wonky,
-                                                                                                          //inserting default_trader object, which by interacting with you cause server to hang.
-                                                                                                          //Therefore, solution is either disable insurance on items or disable one trader (or the other)
+                insurance.ReturnChancePercent[TraderID.THERAPIST] = svmcfg.Services.Therapist.ReturnChance;
+                insurance.ReturnChancePercent[TraderID.PRAPOR] = svmcfg.Services.Prapor.ReturnChance;
+                insurance.ReturnChancePercent[TraderID.JAEGER] = svmcfg.Services.Jaeger.ReturnChance;
+                if (svmcfg.Services.Therapist.ReturnChance == 0 && svmcfg.Services.Prapor.ReturnChance == 0 && svmcfg.Services.Jaeger.ReturnChance == 0)//Convoluted system, if no traders with insurance enabled - game acts wonky,
+                                                                                                                                                        //inserting default_trader object, which by interacting with you cause server to hang.
+                                                                                                                                                        //Therefore, solution is either disable insurance on items or disable one trader (or the other)
                 {
                     logger.Warning("[SVM] Insurance - both traders return chance are 0%, disabling insurance availability - it will affect other traders");
                     //var baseitem = templateTable.Items;
@@ -40,28 +43,40 @@ namespace ServerValueModifier.Sections
                         }
                     }
                 }
-                else if (svmcfg.Services.ReturnChanceTherapist == 0)
+                else
                 {
-                    traders[TraderID.THERAPIST].Base.Insurance.Availability = false;
-                }
-                else if (svmcfg.Services.ReturnChancePrapor == 0)
-                {
-                    traders[TraderID.PRAPOR].Base.Insurance.Availability = false;
+                    if (svmcfg.Services.Therapist.ReturnChance == 0)
+                    {
+                        traders[TraderID.THERAPIST].Base.Insurance.Availability = false;
+                    }
+                    if (svmcfg.Services.Prapor.ReturnChance == 0)
+                    {
+                        traders[TraderID.PRAPOR].Base.Insurance.Availability = false;
+                    }
+                    if (svmcfg.Services.Jaeger.ReturnChance == 0)
+                    {
+                        traders[TraderID.JAEGER].Base.Insurance.Availability = false;
+                    }
                 }
 
                 TraderInsurance? praporinsurance = traders[TraderID.PRAPOR].Base.Insurance;
                 TraderInsurance? therapistinsurance = traders[TraderID.THERAPIST].Base.Insurance;
-                praporinsurance.MaxStorageTime = svmcfg.Services.PraporStorageTime;
-                praporinsurance.MinReturnHour = svmcfg.Services.Prapor_Min;
-                praporinsurance.MaxReturnHour = svmcfg.Services.Prapor_Max;
-                therapistinsurance.MaxStorageTime = svmcfg.Services.TherapistStorageTime;
-                therapistinsurance.MinReturnHour = svmcfg.Services.Therapist_Min;
-                therapistinsurance.MaxReturnHour = svmcfg.Services.Therapist_Max;
+                TraderInsurance? jaegerinsurance = traders[TraderID.JAEGER].Base.Insurance;
+                praporinsurance.MaxStorageTime = svmcfg.Services.Prapor.StorageTime;
+                praporinsurance.MinReturnHour = svmcfg.Services.Prapor.ReturnTimeMin;
+                praporinsurance.MaxReturnHour = svmcfg.Services.Prapor.ReturnTimeMax;
+                therapistinsurance.MaxStorageTime = svmcfg.Services.Therapist.StorageTime;
+                therapistinsurance.MinReturnHour = svmcfg.Services.Therapist.ReturnTimeMin;
+                therapistinsurance.MaxReturnHour = svmcfg.Services.Therapist.ReturnTimeMax;
+                jaegerinsurance.MaxStorageTime = svmcfg.Services.Jaeger.StorageTime;
+                jaegerinsurance.MinReturnHour = svmcfg.Services.Jaeger.ReturnTimeMin;
+                jaegerinsurance.MaxReturnHour = svmcfg.Services.Jaeger.ReturnTimeMax;
 
                 insurance.ChanceNoAttachmentsTakenPercent = svmcfg.Services.InsuranceAttachmentChance;
                 insurance.RunIntervalSeconds = svmcfg.Services.InsuranceInterval;
-                double[] therapistlevels = [svmcfg.Services.InsuranceMultTherapistLvl1, svmcfg.Services.InsuranceMultTherapistLvl2, svmcfg.Services.InsuranceMultTherapistLvl3, svmcfg.Services.InsuranceMultTherapistLvl4];
-                double[] praporlevels = [svmcfg.Services.InsuranceMultPraporLvl1, svmcfg.Services.InsuranceMultPraporLvl2, svmcfg.Services.InsuranceMultPraporLvl3, svmcfg.Services.InsuranceMultPraporLvl4];
+                double[] therapistlevels = [svmcfg.Services.Therapist.Lv1, svmcfg.Services.Therapist.Lv2, svmcfg.Services.Therapist.Lv3, svmcfg.Services.Therapist.Lv4];
+                double[] praporlevels = [svmcfg.Services.Prapor.Lv1, svmcfg.Services.Prapor.Lv2, svmcfg.Services.Prapor.Lv3, svmcfg.Services.Prapor.Lv4];
+                double[] jaegerlevels = [svmcfg.Services.Jaeger.Lv1, svmcfg.Services.Jaeger.Lv2, svmcfg.Services.Jaeger.Lv3, svmcfg.Services.Jaeger.Lv4];
                 if (svmcfg.Services.EnableTimeOverride)
                 {
                     insurance.ReturnTimeOverrideSeconds = svmcfg.Services.InsuranceTimeOverride;
@@ -79,20 +94,41 @@ namespace ServerValueModifier.Sections
                     level.InsurancePriceCoefficient = praporlevels[i];
                     i++;
                 }
+                i = 0;
+                foreach (var level in traders[TraderID.JAEGER].Base.LoyaltyLevels)
+                {
+                    level.InsurancePriceCoefficient = jaegerlevels[i];
+                    i++;
+                }
             }
 
             //Clothing section
             if (svmcfg.Services.ClothesAnySide)
             {
+                globals.Configuration.Customization.ProfileVersionsBothFactionsSuitsInterface = globals.Configuration.PdtSettings.OperatorEligibleEditions; //Lazy shortcut, this field has all editions
+
                 foreach (var suit in suits)
                 {
-                    if (suit.Value.Parent == "5cd944ca1388ce03a44dc2a4" || suit.Value.Parent == "5cd944d01388ce000a659df9") //suit.Value.Parent == "5cc0868e14c02e000c6bea68"
+                    if (suit.Value.Parent == "5cd944ca1388ce03a44dc2a4" || suit.Value.Parent == "5cd944d01388ce000a659df9" || suit.Value.Parent == "5cc0868e14c02e000c6bea68" || suit.Value.Parent == "5cc0869814c02e000a4cad94") //suit.Value.Parent == "5cc0868e14c02e000c6bea68"
                     {
                         suit.Value.Properties.AvailableAsDefault = true;
-                        suit.Value.Properties.Game = ["eft"];
-                        suit.Value.Properties.Side = ["Bear", "Usec", "Savage"];
                         suit.Value.Properties.ProfileVersions = [];
+                        suit.Value.Properties.ProfileVersionsIgnoresSide = globals.Configuration.PdtSettings.OperatorEligibleEditions;
+                        suit.Value.Properties.Game = ["regular"];
+                        if (suit.Value.Properties.Side is not null) 
+                        {
+                            if (suit.Value.Properties.Side.Contains("Savage") && svmcfg.Services.ScavClothes)//Second thing is redundant, but in case i'd want to split battlepass and scav clothing - it would save me one edit in this section.
+                            {
+                                suit.Value.Properties.Side = ["Bear", "Usec", "Savage"];
+                            }
+                            else
+                            {
+                               suit.Value.Properties.Side = ["Bear", "Usec"];//5.0 useless atm, because another faction clothing will be completely missing even with 'IgnoresSide' and other doodads, so we just enforce it old fashioned way until fixed.
+                            }
+                        }
                     }
+                //        suit.Value.Properties.Game = ["eft"];
+                //        suit.Value.Properties.Side = ["Bear", "Usec", "Savage"];
                 }
             }
 

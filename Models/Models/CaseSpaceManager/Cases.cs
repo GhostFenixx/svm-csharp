@@ -21,6 +21,11 @@
         public Case GrenadeCase { get; set; }
         public Case WZWallet { get; set; }
         public Case SimpleWallet { get; set; }
+        public Case LPWallet { get; set; }
+        public Case NutsAndBolts { get; set; }
+        public Case PosterTube { get; set; }
+        public Case ToolBox { get; set; }
+        public Case PiggyBank { get; set; }
         public Case MoneyCase { get; set; }
         public Case LuckyScav { get; set; }
         public Case StreamerCase { get; set; }
@@ -152,6 +157,36 @@
             {
                 Height = 2,
                 Width = 2,
+                Filter = false
+            };
+            LPWallet = new Case()
+            {
+                Height = 3,
+                Width = 3,
+                Filter = false
+            };
+            NutsAndBolts = new Case()
+            {
+                Height = 3,
+                Width = 3,
+                Filter = false
+            };
+            PosterTube = new Case()
+            {
+                Height = 10,
+                Width = 8,
+                Filter = false
+            };
+            ToolBox = new Case()
+            {
+                Height = 6,
+                Width = 6,
+                Filter = false
+            };
+            PiggyBank = new Case()
+            {
+                Height = 4,
+                Width = 4,
                 Filter = false
             };
             MoneyCase = new Case()

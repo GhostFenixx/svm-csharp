@@ -6,16 +6,16 @@ using System.Threading.Tasks;
 
 namespace Greed.Models.Questing
 {
-    public class LevelRanges
+    public class LevelRanges : Clamper
     {
-        public int MinKills { get; set; }
-        public int MaxKills { get; set; }
-        public int MinItems { get; set; }
-        public int MaxItems { get; set; }
-        public int MinExtracts { get; set; }
-        public int MaxExtracts { get; set; }
-        public int MinSpecExits { get; set; }
-        public int MaxSpecExits { get; set; }
+        public int MinKills { get; set => SetClamped(ref field, value, 1, 10); }
+        public int MaxKills { get; set => SetClamped(ref field, value, 2, 100); }
+        public int MinItems { get; set => SetClamped(ref field, value, 1, 25); }
+        public int MaxItems { get; set => SetClamped(ref field, value, 2, 25); }
+        public int MinExtracts { get; set => SetClamped(ref field, value, 1, 25); }
+        public int MaxExtracts { get; set => SetClamped(ref field, value, 2, 25); }
+        public int MinSpecExits { get; set => SetClamped(ref field, value, 1, 25); }
+        public int MaxSpecExits { get; set => SetClamped(ref field, value, 2, 25); }
 
     }
 }

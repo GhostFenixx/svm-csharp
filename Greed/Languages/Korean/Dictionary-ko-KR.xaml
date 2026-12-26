@@ -193,6 +193,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="PistolRound">권총/기관단총(SMG) 탄창 탄 수 :</System:String>
  <!--Currency stack Section-->
  <System:String x:Key="CurrencyStack">칸 당 화폐 스택 수도</System:String>
+    <System:String x:Key="DisableDefaultCashStack">EFT 기본 현금 묶음 방식 따르기</System:String> <!-- Machine translated -->
  <System:String x:Key="Dollars">달러 :</System:String>
  <System:String x:Key="GPCoin">GP 코인:</System:String>
  <System:String x:Key="Euros">유로 :</System:String>
@@ -207,6 +208,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="WaterFilterTime">정제수 생성 시간 (단위:분) :</System:String>
  <System:String x:Key="MaxBitcoins">저장된 비트코인 최대 수량 :</System:String>
  <System:String x:Key="BitcoinTime">비트코인 생성 시간 (단위:분) :</System:String>
+    <System:String x:Key="MusclePainTime">근육통 지속 시간 (분):</System:String> <!-- Machine translated -->
  <System:String x:Key="RemoveConstructionsRequirements">시설 건설 재료 요구사항 제거</System:String>
  <System:String x:Key="RemoveConstructionsFIRRequirements">인레이드(FIR) 재료에 대한 요구 사항 제거</System:String>
  <System:String x:Key="RemoveSkillRequirements">시설 건설 스킬 요구사항 제거</System:String>
@@ -220,13 +222,21 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
     <System:String x:Key="Skill">스킬</System:String>
     <System:String x:Key="Mastery">숙련도 </System:String>
     <System:String x:Key="PrestigeLevel">명성에 필요한 레벨:</System:String>
-    <System:String x:Key="PrestigeStrength">명성에 필요한 힘 레벨:</System:String>
-    <System:String x:Key="PrestigeCharisma">명성에 필요한 카리스마 레벨:</System:String>
-    <System:String x:Key="PrestigeEndurance">명성에 필요한 지구력 레벨:</System:String>
+    <System:String x:Key="PrestigeStats">명성에 필요한 능력치:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeStrength">힘 레벨:</System:String>
+    <System:String x:Key="PrestigeCharisma">카리스마 레벨:</System:String>
+    <System:String x:Key="PrestigeEndurance">지구력 레벨:</System:String>
     <System:String x:Key="PrestigeCurrency">명성에 필요한 루블:</System:String>
-    <System:String x:Key="PrestigeAreas">은신처 구역 요구사항 비활성화</System:String>
-    <System:String x:Key="PrestigeCollector">'Collector' 퀘스트 요구사항 제거</System:String>
-    <System:String x:Key="PrestigeNewBeginnings">'New beginnings' 퀘스트 요구사항 제거</System:String>
+    <System:String x:Key="PrestigeAreas">필요한 은신처 구역 레벨:</System:String>
+    <System:String x:Key="PrestigeQuests">명성에 필요한 퀘스트:</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeCollector">Collector</System:String>
+    <System:String x:Key="PrestigeStory">스토리 퀘스트</System:String> <!-- Machine translated -->
+    <System:String x:Key="PrestigeNewBeginnings">New beginnings</System:String>
+    <System:String x:Key="PrestigeInheritance">승계:</System:String> <!-- Machine translated -->
+    <System:String x:Key="IntelligenceCenter">인텔리전스 센터</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutritionUnit">영양 공급 시설</System:String> <!-- Machine translated -->
+    <System:String x:Key="RestSpace">휴게실</System:String> <!-- Machine translated -->
+    <System:String x:Key="Security">보안</System:String> <!-- Machine translated -->
     <!--Hideout Multipliers-->
  <System:String x:Key="HideoutProdMult">은신처 제작 시간 :</System:String>
  <System:String x:Key="HideoutConstMult">은신처 건설 시간 :</System:String>
@@ -257,6 +267,9 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="UnlockRef">레프 잠금 해제</System:String>
  <System:String x:Key="AllQuestsAvailable">모든 퀘스트 활성화</System:String>
  <System:String x:Key="RemoveTimeCondition">신규 퀘스트 생성 시간 설정(24시간)제거</System:String>
+    <System:String x:Key="TradersLevel">상인 레벨 요구사항 비활성화</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersStanding">상인 우호도 요구사항 비활성화</System:String> <!-- Machine translated -->
+    <System:String x:Key="TradersCurrency">상인 화폐 요구사항 비활성화</System:String> <!-- Machine translated -->
  <System:String x:Key="TradersLvl4">모든 상인 레벨 4 등급</System:String>
  <System:String x:Key="FIRRestrictsQuests">퀘스트 "인 레이드" 조건 삭제</System:String>
     <System:String x:Key="RandomizeAssort">상점 재고 무작위화</System:String>
@@ -361,7 +374,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="SkillMinEffect">피로 상태 시 얻는 최소 스킬 경험치 :</System:String>
  <System:String x:Key="SkillFatiguePerPoint">피로 상태 시 얻는 스킬 경험치 :</System:String>
  <System:String x:Key="SkillFreshEffect">신규 스킬 경험치 획득 배율 :</System:String>
- <System:String x:Key="SkillFPoints">신규 스킬 경험치 획득량 :</System:String>
+    <System:String x:Key="SkillFPoints">신규 스킬 포인트 수:</System:String>
  <System:String x:Key="SkillPointsBeforeFatigue">피로 시작 전 스킬 경험치 획득량 :</System:String>
  <System:String x:Key="SkillFatigueReset">스킬 피로도 초기화 시간 (단위:초) :</System:String>
 
@@ -384,7 +397,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="PMCHMult">PMC 헤드샷 배율 :</System:String>
 
  <System:String x:Key="PMCHealth">PMC 체력 편집기</System:String>
- 
+
  <System:String x:Key="PMCStats">PMC 스탯 편집기</System:String>
  <System:String x:Key="MaxHydration">최대 수분량 :</System:String>
  <System:String x:Key="MaxEnergy">최대 에너지 :</System:String>
@@ -398,11 +411,15 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="LayingDown">엎드리기</System:String>
 <System:String x:Key="Crouching">앉기</System:String>
  <System:String x:Key="JumpConsumption">점프 시 소모량:</System:String>
+    <System:String x:Key="SprintConsumption">질주 시 지구력 소모율:</System:String> <!-- Machine translated -->
  <System:String x:Key="StanceSwitchConsumption">다른 자세에서 일어설 때 소모량</System:String>
 
  <System:String x:Key="Stamina">지구력(스테미나)</System:String>
  <System:String x:Key="UnlimitedStamina">무제한 지구력(스테미나) 활성화</System:String>
  <System:String x:Key="FallDamage">낙하 피해 비활성화</System:String>
+    <System:String x:Key="MapAccess">출입 아이템 요구사항 제거:</System:String> <!-- Machine translated -->
+    <System:String x:Key="MapInsurance">보험 활성화:</System:String> <!-- Machine translated -->
+    <System:String x:Key="DirectLabyrinth">레이드 메뉴에서 미궁 입장 활성화</System:String> <!-- Machine translated -->
  <!--Raid Settings Section-->
  <System:String x:Key="Removelabkey">랩(연구실) 레이드 시 키 카드 요구 사항 제거</System:String>
  <System:String x:Key="LabInsurance">랩(연구실) 보험 가능</System:String>
@@ -544,6 +561,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="MoneyCase">돈 가방(머니케이스) :</System:String>
  <System:String x:Key="SimpleWallet">지갑 :</System:String>
  <System:String x:Key="WZWallet">WZ 지갑 :</System:String>
+    <System:String x:Key="LPWallet">LP 지갑 :</System:String> <!-- Machine translated -->
  <System:String x:Key="GrenadeCase">수류탄 보관함 :</System:String>
  <System:String x:Key="ItemsCase">물품 보관함 :</System:String>
  <System:String x:Key="WeaponCase">무기 보관함 :</System:String>
@@ -565,17 +583,25 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="KeysCase">열쇠 보관함:</System:String>
  <System:String x:Key="StreamerCase">스트리머 아이템 케이스:</System:String>
  <System:String x:Key="ArmorPlateCase">방탄판 케이스:</System:String>
+    <System:String x:Key="PosterTube">포스터 통 :</System:String> <!-- Machine translated -->
+    <System:String x:Key="ToolBox">공구 상자 :</System:String> <!-- Machine translated -->
+    <System:String x:Key="PiggyBank">SheefGG 돼지 저금통 :</System:String> <!-- Machine translated -->
+    <System:String x:Key="NutsAndBolts">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
 
  <!--Secure case Section-->
  <System:String x:Key="SecureContainers">보안 컨테이너 크기 설정</System:String>
  <System:String x:Key="Alpha">알파 :</System:String>
  <System:String x:Key="Beta">베타 :</System:String>
  <System:String x:Key="Gamma">감마 :</System:String>
+    <System:String x:Key="GammaDamaged">손상된 감마 :</System:String> <!-- Machine translated -->
  <System:String x:Key="GammaTUE">TUE 감마 :</System:String>
+    <System:String x:Key="GammaLP">Loui Peeton 감마 :</System:String> <!-- Machine translated -->
+    <System:String x:Key="GammaBal">Balesaiga 감마 :</System:String> <!-- Machine translated -->
  <System:String x:Key="Epsilon">엡실론 :</System:String>
  <System:String x:Key="Kappa">카파 :</System:String>
  <System:String x:Key="DesecratedKappa">카파 (모독됨):</System:String>
  <System:String x:Key="WaistPouch">허리 주머니 :</System:String>
+    <System:String x:Key="WaistPouchLP">Loui Peeton 허리 가방 :</System:String> <!-- Machine translated -->
  <System:String x:Key="Dev">개발자용 :</System:String>
  <!--PMC Pockets Section-->
  <System:String x:Key="Pockets">PMC 주머니 크기 설정 :</System:String>
@@ -648,6 +674,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="ScavTimer">스캐브(Scav) 재사용 대기시간(단위:초) :</System:String>
  <System:String x:Key="ScavStats">스캐브(Scav) 스탯 편집기</System:String>
  <System:String x:Key="CarBaseStanding">택시 / 협동 탈출 시 펜스 우호도 :</System:String>
+    <System:String x:Key="EqualHealth">AI 체력을 기본값 440으로 통일</System:String> <!-- Machine translated -->
 
   <!--<System:String x:Key="Levels">Alpha:</System:String>
  <System:String x:Key="Levels">Alpha:</System:String>
@@ -660,7 +687,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="ForcePartisan">파르티잔의 스폰 행동 변경</System:String>
  <System:String x:Key="DisableWeeklyBoss">주간 보스 비활성화</System:String>
     <!--PMC Section-->
- <System:String x:Key="AIToPMC">AI PMC 생성 시 변경될 유형 설정 (단위:%)</System:String>
+    <System:String x:Key="AIToPMC">스캐브 웨이브를 PMC로 전환할 확률(%):</System:String>
  <System:String x:Key="PMCRatio">AI PMC USEC/BEAR 진영 생성 비율 :</System:String>
  <System:String x:Key="LootMelee">근접무기 획득 가능</System:String>
  <System:String x:Key="DisableLowLevelPMC">저레벨 장비 PMC 비활성화</System:String>
@@ -693,6 +720,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
 <System:String x:Key="IDDefault">기본 IIC:</System:String>
 <System:String x:Key="IDParent">부모 ID로 모든 항목 변경:</System:String>
 <System:String x:Key="IDPrice">핸드북에서 가격 변경/추가:</System:String>
+    <System:String x:Key="GlobalEditor">전역 편집기:</System:String> <!-- Machine translated -->
 <System:String x:Key="IDFilter">필터에 ID 추가:</System:String>
 <System:String x:Key="FleaMultID">아이템 가격에 배수를 추가:</System:String>
     <!--Unified name of Game objects-->
@@ -731,6 +759,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="StreetsShort">스오타 :</System:String>
  <System:String x:Key="Lab">랩 :</System:String>
  <System:String x:Key="Labyrinth">미궁 :</System:String>
+    <System:String x:Key="Icebreaker">쇄빙선 :</System:String> <!-- Machine translated -->
  <System:String x:Key="Interchange">인터체인지 :</System:String>
  <System:String x:Key="GroundZero">그라운드 제로 :</System:String>
  <System:String x:Key="GroundZeroHard">그라운드 제로 - 어려움 :</System:String>
@@ -770,6 +799,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="Bosses">보스</System:String>
  <System:String x:Key="Followers">보스 경비대</System:String>
  <System:String x:Key="Zombies">좀비</System:String>
+    <System:String x:Key="BlackDivision">Black Division</System:String> <!-- Machine translated -->
  <System:String x:Key="Usecs">USECs</System:String>
  <System:String x:Key="Bears">BEARs</System:String>
 
@@ -831,11 +861,11 @@ GPU당 약 1배 효율 증가를 달성하려면 24.26으로 설정하세요.</S
 값이 작을수록 건설이 빨라집니다.</System:String>
  <System:String xml:space="preserve" x:Key="ScavCaseTime_TT">스캐브 케이스 재사용 시간을 수정합니다.
 값이 작을수록 과정이 빨라집니다.</System:String>
- <System:String xml:space="preserve" x:Key="ScavCasePrice_TT">스캐브 케이스 사용 시 필요한 가격을 수정합니다.
+    <System:String xml:space="preserve" x:Key="ScavCasePrice_TT">스캐브 케이스 사용 시 필요한 가격을 수정합니다.
 값이 작을수록 과정이 저렴해집니다.
 통화가 필요한 제안에만 영향을 줍니다.</System:String>
-    <System:String xml:space="preserve" x:Key="Prestige_TT">주의: 이 섹션의 기본값은 SPT와 다릅니다. 레벨 3과 4는 편의를 위해 카리스마 요구사항이 15가 아닌 20으로 설정되어 있습니다. SVM은 이를 단일 값으로 덮어씁니다. 큰 변화는 아니지만 참고하시기 바랍니다.</System:String>
-	<System:String xml:space="preserve" x:Key="PrestigeAreas_TT">기본적으로 명성에는 인텔리전스 센터 레벨 2, 보안 레벨 3, 휴게실 레벨 3이 필요합니다. 이 기능은 해당 요구사항을 제거합니다.</System:String>
+    <System:String xml:space="preserve" x:Key="EqualHealth_TT">기본적으로 AI 유형마다 체력이 크게 다릅니다 (기본 플레이어 PMC의 최대 4배)
+이 설정은 모든 AI의 체력을 기본 PMC 체력으로 변경합니다. 단, 좀비 유형이나 복수심에 찬 지라치 같은 일부 이벤트 AI는 제외됩니다</System:String> <!-- Machine translated -->
 	<System:String xml:space="preserve" x:Key="PrestigeSkill_TT">명성 달성 시 캐릭터가 승계할 스킬의 백분율(%)</System:String>
 	<System:String xml:space="preserve" x:Key="PrestigeMastery_TT">명성 달성 시 캐릭터가 승계할 총기 숙련도의 백분율(%)</System:String>
 	<System:String xml:space="preserve" x:Key="PrestigeSize_TT">아이템을 옮기기 위해 제공되는 명성 인벤토리의 세로 크기</System:String>
@@ -901,6 +931,7 @@ GPU당 약 1배 효율 증가를 달성하려면 24.26으로 설정하세요.</S
   라이트하우스: Mountain Pass
   리저브: Cliff Descent
  </System:String>
+    <System:String xml:space="preserve" x:Key="FenceRep_TT">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
 
 <System:String xml:space="preserve" x:Key="AITypeOverride_TT">레이드 시작 시 스폰되는 모든 스캐브를 사용자가 선택한 AI 유형으로 변경합니다.</System:String>
 <System:String xml:space="preserve" x:Key="HealthResortIncludeGuards_TT">매우 권장하지 않습니다. 이는 기능이라기보다는 스트레스 테스트에 가깝습니다.

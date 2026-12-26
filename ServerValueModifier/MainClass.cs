@@ -12,6 +12,12 @@ using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Server;
 using SPTarkov.Server.Core.Utils.Cloners;
+using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Xml.Linq;
+using static ServerValueModifier.SVM;
 using TraderID = SPTarkov.Server.Core.Models.Enums.Traders;
 
 namespace ServerValueModifier
@@ -38,7 +44,10 @@ namespace ServerValueModifier
             {
                 //Load Preset
                 MainClass.MainConfig svmcfg = new SVMConfig(modhelper).CallConfig();
-
+                if (svmcfg.PresetVersion >= 50)
+                {
+                    throw new InvalidDataException();
+                }
                 //Creating Ragman offers for SCAV/BP apparels
                 DeclareModdedAssort(svmcfg);
                 //Predefining modded items to avoid profile "corruption" if certain fields were removed
@@ -62,6 +71,7 @@ namespace ServerValueModifier
                 //Sections Initialization
                 Sections.Items itemLoad = new(logger, templateTable, globals, svmcfg);
                 Sections.Hideout hideoutLoad = new(logger, globals, hideoutConfig, hideoutTable, templateTable, cloner, svmcfg);
+                Sections.Prestige prestige = new(logger,  templateTable, modhelper, cloner, svmcfg);
                 Sections.Traders tradersLoad = new(logger, globals, templateTable, traderConfig, tradersTable, questConfig, svmcfg);
                 Sections.Services servicesLoad = new(logger, globals, cloner, insurance, repair, templateTable, tradersTable, svmcfg);
                 Sections.Loot lootLoad = new(logger, airdropConfig, templateTable, locationConfig, locationTable, svmcfg);
@@ -74,9 +84,9 @@ namespace ServerValueModifier
                 Sections.Events eventsLoad = new(logger, templateTable, locationTable, botConfig, svmcfg, modhelper);
                 Sections.Scav scavload = new(logger, globals, templateTable, inRaidConfig, locationTable, svmcfg, cloner);
                 Sections.PMC pmcload = new(logger, templateTable, pmcConfig, botConfig, botTable, locationTable, svmcfg);
-
                 if (svmcfg.Items.EnableItems) itemLoad.ItemsSection();
                 if (svmcfg.Hideout.EnableHideout) hideoutLoad.HideoutSection();
+                if (svmcfg.Prestige.EnablePrestige) prestige.PrestigeSection();
                 if (svmcfg.Traders.EnableTraders) tradersLoad.TradersSection();
                 if (svmcfg.Services.EnableServices) servicesLoad.ServicesSection();
                 if (svmcfg.Loot.EnableLoot) lootLoad.LootSection();
@@ -145,82 +155,76 @@ namespace ServerValueModifier
             {
                 logger.Error("[SVM] Initialization cancelled: Preset or/and Loader is not found or null\nBe sure you clicked Save and Apply in Greed.exe\nMod is disabled");
             }
+            catch (InvalidDataException)
+            {
+                logger.Error("[SVM] Initialization cancelled: The preset you're trying to load either corrupted or outdated. Create a new one");
+            }
             catch (Exception ex)
             {
                 logger.Error("[SVM] Initialization failed. Check the error: " + ex);
             }
             return Task.CompletedTask;
         }
+        //Forming all the data to shove into
+        public record Upper(string UpperUid, string TraderKitUid, string SuiteUid, string Body, string Hands,
+        string Name, string Description);
+        public record Lower(string LowerUid, string TraderKitUid, string Feet,
+                            string Name, string Description);
+        public record Apparel(List<Upper> ApparelUpper, List<Lower> ApparelLower);
+        public class LocaleEntry
+        {
+            public required string Name { get; set; }
+            public required string Description { get; set; }
+        }
         public void DeclareModdedAssort(MainClass.MainConfig svmcfg)
         {
-            //Crudely added, TODO
-            MongoId[] bodies = { "66546f823b51a4d21e0d17d7", "5e4bb3ee86f77406975c934e", "5fd22d311add82653b5a704c", "618d1af10a5a59657e5f56f3", "5cc2e59214c02e000f16684e", "5e9da1d086f774054a667134", "619238266c614e6d15792bca", "5fd1eb3fbe3b7107d66cb645", "5cde9f337d6c8b0474535da8", //Scav apparel - Not finished, TODO
-                "67ac86f8a6749cd1690ae1dd","67ac870e5d717b44c00a0c94","67ac7eeba6749cd1690ae1d7", "67ac7f135f7251f49d0e9b0b","67ac7f295d717b44c00a0c8c","67ac7f3ca6749cd1690ae1d9","67ac7f52e4d14ccd6005de86"}; // BP outfits
-            MongoId[] feets = { "6193be546e5968395b260157", "61922589bb2cea6f7a22d964", "637df25a1e688345e1097bd4", "5f5e410c6bdad616ad46d60b", "5f5e41576760b4138443b344", "5f5e41366760b4138443b343", "5df8a15186f77412640e2e6a", "5cc2e5d014c02e15d53d9c03", "5cde9fb87d6c8b0474535da9",
-            "67ab1543755a9402da0011a2", "67ab1556508ee9b6440e9c62", "67ab1570fe82855dcc0f2aec","67ab0b06755a9402da001199", "67ab0b16755a9402da00119b", "67ab0b27755a9402da00119d" };
-            MongoId[] hands = { "6654957791883f6c9f0f1f50", "5e4bb49586f77406a313ec5a", "5fd7901bdd870108a754c0e6", "6197aca964ae5436d76c1f98", "5cc2e68f14c02e28b47de290", "5e9da2dd86f774054e7d0f63", "618cf9540a5a59657e5f5677", "5fd78fe9e3bfcf6cab4c9f54", "5cde9fff7d6c8b647a3769b1",
-                "67ac8728e4d14ccd6005de88" , "67ac873d5d717b44c00a0c96", "67ac81ab5f7251f49d0e9b0d", "67ac81fd5d717b44c00a0c8e", "67ac8233a6749cd1690ae1db", "67ac82465f7251f49d0e9b0f", "67ac825b5d717b44c00a0c90"}; // BP hands
-            string upuid = "66a259bc0080c7eb925db";
-            string lowuid = "66a259bc0080c7eb925dc";//Why this way? To keep it consistent between server restarts
-            int p = 100;//Somewhere defo crying one little lacy
-            for (int i = 0; i < bodies.Length; i++)
+            string apparelfile = modhelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
+            var apparel = JsonSerializer.Deserialize<Apparel>(
+            File.ReadAllText(System.IO.Path.Combine(apparelfile, "Misc", "Apparel.json")), // full path to apparel.json in your mod folder
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+            foreach (var u in apparel.ApparelUpper)
             {
-                CreateUpperSuitAndAddIntoAssort(upuid + (p + 1), bodies[i],
-                                    hands[i], upuid + (p + 2), upuid + (p + 3), svmcfg);
-                p = p + 3;
+                CreateUpperSuitAndAddIntoAssort(u.UpperUid, u.Body, u.Hands, u.TraderKitUid, u.Name, u.Description, svmcfg);// 5.0, no more doohickey
             }
-            for (int i = 0; i < feets.Length; i++)
+
+            foreach (var l in apparel.ApparelLower)
             {
-                CreateLowerSuitAndAddIntoAssort(lowuid + (p + 1), feets[i],
-                                    lowuid + (p + 2), svmcfg);
-                p = p + 3;
+                CreateLowerSuitAndAddIntoAssort(l.LowerUid, l.Feet, l.TraderKitUid, l.Name, l.Description, svmcfg);
             }
         }
 
-        public void CreateUpperSuitAndAddIntoAssort(MongoId upKitID, MongoId body, MongoId hands, MongoId lowKitID, MongoId tradeUpperUID, MainClass.MainConfig cfg)
+        public void CreateUpperSuitAndAddIntoAssort(MongoId upKitID, MongoId body, MongoId hands, MongoId tradeUpperUID, string name, string desc, MainClass.MainConfig cfg)
         {
             var suits = templateTable.Customization;//Maybe i shouldn't call them here, TODO
             var traders = tradersTable;
             var locales = localeTable.Global;  //databaseService.GetTables().Locales.Global;
-            if (traders[TraderID.FENCE].Suits is null) //Horrible temporary solution, will make it outside cycle. later, TODO
-            {
-                traders[TraderID.FENCE].Base.CustomizationSeller = true;
-                traders[TraderID.FENCE].Suits = new();
-            }
             Suit upperassort = cloner.Clone(traders[TraderID.RAGMAN].Suits[1]);//Example we're using - Contractor BEAR Upper
             CustomizationItem? uppercustom = cloner.Clone(suits["5d1f60ae86f7744bcc04998b"]);
-            uppercustom.Id = upKitID;
+            uppercustom.Id = upKitID; 
             uppercustom.Properties.Body = body;
             uppercustom.Properties.Hands = hands;
             upperassort.Id = tradeUpperUID;
             upperassort.SuiteId = upKitID;
+
             if (cfg.Services.ScavClothes)
             {
-                traders[TraderID.FENCE].Suits.Add(upperassort);
+                traders[TraderID.RAGMAN].Suits.Add(upperassort);
             }
             suits[upKitID] = uppercustom;
-            //MongoId originallocale = 
-            if (localeTable.Global.TryGetValue("en", out var lazyloadedValue))
+            foreach (var langs in localeTable.Global)
             {
-                lazyloadedValue.AddTransformer(lazyloadedLocaleData =>
+                if (localeTable.Global.TryGetValue(langs.Key, out var lazyloadedValue))
                 {
-                    if (ApparelNames.LOCALES.TryGetValue(upKitID, out var locale))
+                    lazyloadedValue.AddTransformer(lazyloadedLocaleData =>
                     {
-                        lazyloadedLocaleData.Add(upKitID + " Name", locale.Name);
-                        lazyloadedLocaleData.Add(upKitID + " ShortName", locale.ShortName);
-                        lazyloadedLocaleData.Add(upKitID + " Description", locale.Description);
-                    }
-                    else
-                    {
-                        lazyloadedLocaleData.Add(upKitID + " Name", "Scav Apparel");
-                        lazyloadedLocaleData.Add(upKitID + " ShortName", "Scav");
-                        lazyloadedLocaleData.Add(upKitID + " Description", "SVM's Special");
-                    }
-                    return lazyloadedLocaleData;
-                });
+                        lazyloadedLocaleData.Add(upKitID + " Name", name);
+                        lazyloadedLocaleData.Add(upKitID + " Description", desc);
+                        return lazyloadedLocaleData;
+                    });
+                }
             }
         }
-        public void CreateLowerSuitAndAddIntoAssort(MongoId lowKitID, MongoId feet, MongoId tradeLowerUID, MainClass.MainConfig cfg)
+        public void CreateLowerSuitAndAddIntoAssort(MongoId lowKitID, MongoId feet, MongoId tradeLowerUID, string name, string desc, MainClass.MainConfig cfg)
         {
             var suits = templateTable.Customization;//Maybe i shouldn't call them here, TODO
             var traders = tradersTable;
@@ -234,35 +238,26 @@ namespace ServerValueModifier
             lowerassort.SuiteId = lowKitID;
             if (cfg.Services.ScavClothes)
             {
-                traders[TraderID.FENCE].Suits.Add(lowerassort);
+                traders[TraderID.RAGMAN].Suits.Add(lowerassort);
             }
             suits[lowKitID] = lowercustom;
-
-            if (localeTable.Global.TryGetValue("en", out var lazyloadedValue))
+            foreach (var langs in localeTable.Global)
             {
-                lazyloadedValue.AddTransformer(lazyloadedLocaleData =>
+                if (localeTable.Global.TryGetValue(langs.Key, out var lazyloadedValue))
                 {
-                    if (ApparelNames.LOCALES.TryGetValue(lowKitID, out var locale))
+                    lazyloadedValue.AddTransformer(lazyloadedLocaleData =>
                     {
-                        lazyloadedLocaleData.Add(lowKitID + " Name", locale.Name);
-                        lazyloadedLocaleData.Add(lowKitID + " ShortName", locale.ShortName);
-                        lazyloadedLocaleData.Add(lowKitID + " Description", locale.Description);
-                    }
-                    else
-                    {
-                        lazyloadedLocaleData.Add(lowKitID + " Name", "Scav Apparel");
-                        lazyloadedLocaleData.Add(lowKitID + " ShortName", "Scav");
-                        lazyloadedLocaleData.Add(lowKitID + " Description", "SVM's Special");
-                    }
-
-                    return lazyloadedLocaleData;
-                });
+                        lazyloadedLocaleData.Add(lowKitID + " Name", name);
+                        lazyloadedLocaleData.Add(lowKitID + " Description", desc);
+                        return lazyloadedLocaleData;
+                    });
+                }
             }
         }
     }
 
     [Injectable(TypePriority = OnLoadOrder.Preload+1000)]
-    public class SVMPostLoad(ISptLogger<SVM> logger, TemplateTable templateTable, CoreConfig coreConfig, PmcChatResponseConfig chatConfig, RagfairConfig ragfairConfig, TraderConfig traderConfig, TradersTable traderstable, GlobalConfig globalConfig, ModHelper modhelper, ICloner _cloner) : IOnLoad
+    public class SVMPostLoad(ISptLogger<SVM> logger, TemplateTable templateTable, CoreConfig coreConfig, PmcChatResponseConfig chatConfig, RagfairConfig ragfairConfig, TraderConfig traderConfig, TradersTable traderstable, GlobalTable globaltable, ModHelper modhelper, ICloner _cloner) : IOnLoad
     {
         public Task OnLoadAsync(CancellationToken cancellationToken) //Separation of custom section for sake to load last in attempt to work with any possible values (including modded ones) after all changes.
         {
@@ -271,7 +266,11 @@ namespace ServerValueModifier
 
                 //Load Preset
                 MainClass.MainConfig svmcfg = new SVMConfig(modhelper).CallConfig();
-                Sections.Advanced advLoad = new(logger, templateTable, coreConfig, chatConfig, ragfairConfig, traderConfig, traderstable,globalConfig, svmcfg, _cloner);
+                if (svmcfg.PresetVersion >= 50)
+                {
+                    throw new InvalidDataException();
+                }
+                Sections.Advanced advLoad = new(logger, templateTable, coreConfig, chatConfig, ragfairConfig, traderConfig, traderstable, globaltable, svmcfg, _cloner);
                 if (svmcfg.Custom.EnableCustom)
                 {
                     logger.LogWithColor("[SVM] Advanced Section is enabled", Spectre.Console.Color.Magenta);

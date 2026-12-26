@@ -22,9 +22,37 @@
                 <Expander.Header>
                     <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource Misc}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
                 </Expander.Header>
-                <StackPanel Margin="10">
-                    <CheckBox Content="{DynamicResource Removelabkey}" IsChecked="{Binding Raids.Removelabkey}"/>
+                <StackPanel Margin="5">
+                    <DockPanel>
+                        <TextBlock Text="{DynamicResource MapAccess}" TextWrapping="Wrap" Width="180" VerticalAlignment="Top" Padding="0,15,0,0"/>
+                        <StackPanel HorizontalAlignment="Left" Width="100">
+                            <TextBlock  Text="{DynamicResource Lab}"  HorizontalAlignment="Center" />
+                            <CheckBox IsChecked="{Binding Raids.Removelabkey}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Width="100">
+                            <TextBlock Text="{DynamicResource Labyrinth}"  HorizontalAlignment="Center" />
+                            <CheckBox IsChecked="{Binding Raids.LabyrinthAccess}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Width="100">
+                            <TextBlock Text="{DynamicResource Icebreaker}"  HorizontalAlignment="Center" />
+                            <CheckBox IsChecked="{Binding Raids.IcebreakerAccess}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock Text="{DynamicResource MapInsurance}" TextWrapping="Wrap" Width="170" VerticalAlignment="Center" />
+                        <CheckBox IsChecked="{Binding Raids.LabInsurance}" Margin="45,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                        <CheckBox IsChecked="{Binding Raids.LabyrinthInsurance}" Margin="70,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                        <CheckBox IsChecked="{Binding Raids.IcebreakerInsurance}" Margin="70,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                    </DockPanel>
+                    <CheckBox Content="{DynamicResource DirectLabyrinth}" Margin="0,10,0,0" IsChecked="{Binding Raids.DirectLabyrinth}"/>
+                    <CheckBox Content="{DynamicResource UnlockAllMaps}" Margin="0,10,0,0" IsChecked="{Binding Raids.UnlockAllMaps}"/>
+                    <!--<CheckBox Content="{DynamicResource Removelabkey}" IsChecked="{Binding Raids.Removelabkey}"/>
                     <CheckBox Content="{DynamicResource LabInsurance}" IsChecked="{Binding Raids.LabInsurance}"/>
+
+                    <CheckBox Content="{DynamicResource LabyrinthInsurance}" IsChecked="{Binding Raids.LabyrinthInsurance}"/>
+                    <CheckBox Content="{DynamicResource IcebreakerAccess}" IsChecked="{Binding Raids.IcebreakerAccess}"/>
+                    <CheckBox Content="{DynamicResource LabyrinthAccess}" IsChecked="{Binding Raids.LabyrinthAccess}"/>
+                    <CheckBox Content="{DynamicResource IcebreakerInsurance}" IsChecked="{Binding Raids.IcebreakerInsurance}"/>-->
                     <CheckBox Content="{DynamicResource NoRunThrough}" ToolTip="{DynamicResource NoRunThrough_TT}" IsChecked="{Binding Raids.NoRunThrough}"/>
                     <CheckBox Content="{DynamicResource SaveQuestItems}" IsChecked="{Binding Raids.SaveQuestItems}"/>
                     
@@ -49,9 +77,9 @@
                 <Expander.Header>
                     <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource RaidStates}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
                 </Expander.Header>
-                <StackPanel Margin="10">
-                    <TextBlock Text="{DynamicResource OnSurvivedState}"/>
-                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnSurvivedState, Mode=TwoWay}" SelectedValuePath="Content">
+                <StackPanel Margin="5">
+                    <TextBlock Text="{DynamicResource OnSurvivedState}" Margin="5"/>
+                    <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.OnSurvivedState, Mode=TwoWay}" SelectedValuePath="Content">
                         <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
                         <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
                         <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
@@ -59,8 +87,8 @@
                         <ComboBoxItem Content="{DynamicResource MIARaid}"/>
                         <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
                     </ComboBox>
-                    <TextBlock Text="{DynamicResource OnKilledState}"/>
-                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnKilledState, Mode=TwoWay}" SelectedValuePath="Content">
+                    <TextBlock Text="{DynamicResource OnKilledState}" Margin="5"/>
+                    <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.OnKilledState, Mode=TwoWay}" SelectedValuePath="Content">
                         <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
                         <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
                         <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
@@ -68,8 +96,8 @@
                         <ComboBoxItem Content="{DynamicResource MIARaid}"/>
                         <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
                     </ComboBox>
-                    <TextBlock Text="{DynamicResource OnLeftState}"/>
-                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnLeftState, Mode=TwoWay}" SelectedValuePath="Content">
+                    <TextBlock Text="{DynamicResource OnLeftState}" Margin="5"/>
+                    <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.OnLeftState, Mode=TwoWay}" SelectedValuePath="Content">
                         <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
                         <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
                         <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
@@ -77,8 +105,8 @@
                         <ComboBoxItem Content="{DynamicResource MIARaid}"/>
                         <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
                     </ComboBox>
-                    <TextBlock Text="{DynamicResource OnRunnerState}"/>
-                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnRunnerState, Mode=TwoWay}" SelectedValuePath="Content">
+                    <TextBlock Text="{DynamicResource OnRunnerState}" Margin="5" />
+                    <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.OnRunnerState, Mode=TwoWay}" SelectedValuePath="Content">
                         <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
                         <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
                         <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
@@ -86,8 +114,8 @@
                         <ComboBoxItem Content="{DynamicResource MIARaid}"/>
                         <ComboBoxItem Content="{DynamicResource IgnoreRaid}"/>
                     </ComboBox>
-                    <TextBlock Text="{DynamicResource OnMIAState}"/>
-                    <ComboBox Foreground ="White" Width="400" SelectedIndex="{Binding Raids.OnMIAState, Mode=TwoWay}" SelectedValuePath="Content">
+                    <TextBlock Text="{DynamicResource OnMIAState}" Margin="5"/>
+                    <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.OnMIAState, Mode=TwoWay}" SelectedValuePath="Content">
                         <ComboBoxItem Content="{DynamicResource SurvivedRaid}"/>
                         <ComboBoxItem Content="{DynamicResource KilledRaid}"/>
                         <ComboBoxItem Content="{DynamicResource LeftRaid}"/>
@@ -101,7 +129,7 @@
                 <Expander.Header>
                     <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource ExtractsSettings}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
                 </Expander.Header>
-                <StackPanel Margin="10">
+                <StackPanel Margin="5">
                     <CheckBox Content="{DynamicResource DisableTransits}" IsChecked="{Binding Raids.Exfils.DisableTransits}"/>
                     <CheckBox Content="{DynamicResource ChanceExtracts}" ToolTip="{DynamicResource ChanceExtracts_TT}" IsChecked="{Binding Raids.Exfils.ChanceExtracts}"/>
                     <CheckBox Content="{DynamicResource ExtendedExtracts}"  ToolTip="{DynamicResource ExtendedExtracts_TT}" IsChecked="{Binding Raids.Exfils.ExtendedExtracts}"/>
@@ -132,7 +160,7 @@
                         <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Raids.EnableCarCoop}"/>
                     </DockPanel>
                 </Expander.Header>
-                <StackPanel IsEnabled="{Binding Raids.EnableCarCoop}" Margin="10">
+                <StackPanel IsEnabled="{Binding Raids.EnableCarCoop}" Margin="5">
                     <CheckBox Content="{DynamicResource FreeCoop}" IsChecked="{Binding Raids.Exfils.FreeCoop}"/>
                     <CheckBox Content="{DynamicResource CoopPaid}" IsChecked="{Binding Raids.Exfils.CoopPaid}"/>
                     <ui:NumberBox Value="{Binding Raids.Exfils.CarExtractTime}" Style="{StaticResource FlatsSmall}">
@@ -275,7 +303,7 @@
                 <Expander.Header>
                     <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource Events}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
                 </Expander.Header>
-                <StackPanel Margin="10">
+                <StackPanel Margin="5">
                     <CheckBox Content="{DynamicResource AITypeOverride}" Foreground="#FFFFA73B" ToolTip="{DynamicResource AITypeOverride_TT}" IsChecked="{Binding Raids.RaidEvents.AITypeOverride}"/>
                     <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.RaidEvents.AIType, Mode=TwoWay}" SelectedValuePath="Content">
                         <ComboBoxItem Content="{DynamicResource Raiders}"/>
@@ -284,6 +312,7 @@
                         <ComboBoxItem Foreground="Orange" Content="{DynamicResource Zombies}"/>
                         <ComboBoxItem Content="{DynamicResource Bosses}"/>
                         <ComboBoxItem Content="{DynamicResource PMCAI}"/>
+                        <ComboBoxItem Content="{DynamicResource BlackDivision}"/>
 
                     </ComboBox>
                     <CheckBox Content="{DynamicResource GlukharLabs}" IsChecked="{Binding Raids.RaidEvents.GlukharLabs}"/>
@@ -346,7 +375,7 @@
                         <CheckBox  Style="{StaticResource SectionSwitch}" IsChecked="{Binding Raids.RaidStartup.EnableRaidStartup}"/>
                     </DockPanel>
                 </Expander.Header>
-                <StackPanel IsEnabled="{Binding Raids.RaidStartup.EnableRaidStartup}" Margin="10">
+                <StackPanel IsEnabled="{Binding Raids.RaidStartup.EnableRaidStartup}" Margin="5">
                     <TextBlock Text="{DynamicResource AIDifficulty}"/>
                     <ComboBox Foreground ="White" Width="250" SelectedIndex="{Binding Raids.RaidStartup.AIDifficulty, Mode=TwoWay}" SelectedValuePath="Content">
                         <ComboBoxItem Content="{DynamicResource AsOnline}"/>
@@ -384,7 +413,7 @@
                         <CheckBox x:Name="WeatherCheck" Style="{StaticResource SectionSwitch}" IsChecked="{Binding Raids.ForceSeason}"/>
                     </DockPanel>
                 </Expander.Header>
-                <StackPanel IsEnabled="{Binding Raids.ForceSeason}" Margin="10">
+                <StackPanel IsEnabled="{Binding Raids.ForceSeason}" Margin="5">
                     <TextBlock Text="{DynamicResource Season}" VerticalAlignment="Center" Margin="0,0,10,0"/>
                     <ComboBox Foreground ="White" Width="200" x:Name="WeatherBox" SelectedIndex="{Binding Raids.Season, Mode=TwoWay}" SelectedValuePath="Content" Cursor="">
                         <ComboBoxItem Content="{DynamicResource Summer}"/>

@@ -1,5 +1,6 @@
 ﻿using Greed.Models;
 using SPTarkov.Common.Models.Logging;
+using SPTarkov.Server.Core.Constants;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
@@ -24,7 +25,7 @@ namespace ServerValueModifier.Sections
                 pmc.HostilitySettings["pmcusec"].UsecEnemyChance = svmcfg.PMC.PMCChance.HostileSamePMC;
                 pmc.HostilitySettings["pmcbear"].BearEnemyChance = svmcfg.PMC.PMCChance.HostileSamePMC;
                 pmc.HostilitySettings["pmcusec"].BearEnemyChance = svmcfg.PMC.PMCChance.HostilePMC;//hehe, palindromes
-                string[] applicabletypes = ["pmcusec", "pmcbear", "bear", "usec"];
+                string[] applicabletypes = [Roles.PmcBear, Roles.PmcUsec];
                 for (int i = 0 ; i < applicabletypes.Length; i++)
                 {
                     foreach (var item in bottypes.Types[applicabletypes[i]].BotDifficulty)

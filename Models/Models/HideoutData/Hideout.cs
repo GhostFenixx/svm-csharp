@@ -2,7 +2,7 @@
 {
     public class Hideout : Clamper
     {
-        public bool EnableStash { get; set; }
+        public bool EnableStash { get; set => SetProperty(ref field, value); }
         public Stash Stash { get; set; }
         public Regeneration Regeneration { get; set; }
         public int WaterFilterTime { get; set => SetClamped(ref field, value, 5, 975); } = 325;
@@ -32,7 +32,7 @@
         public bool RemoveArenaCrafts { get; set; }
         public bool RemoveSkillRequirements { get; set; }
         public bool RemoveTraderLevelRequirements { get; set; }
-        public bool EnableHideout { get; set; }
+        public bool EnableHideout { get; set => SetProperty(ref field, value); }
 
     }
 }

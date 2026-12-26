@@ -25,10 +25,7 @@ namespace ServerValueModifier.Sections
             // init
             string wavesfile = modhelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
             JsonNode loadName = JsonNode.Parse(File.ReadAllText( Path.Combine(wavesfile, "Misc", "Waves.json")));//This is for more complex setups with guards
-            BossLocationSpawn kaban = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kaban"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
-            BossLocationSpawn kolontay  = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kolontay"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
-            BossLocationSpawn goons = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Goons"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
-            BossLocationSpawn glukhar = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Glukhar"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
+
             if (svmconfig.Raids.RaidEvents.KillaFactory)//Easier to create a standalone wave than finding existing one and editing follower, also handy if we want it to be a chance
             {
                 locs.Factory4Day.Base.BossLocationSpawn.Add(CreateBasicBossWave("bossKilla", svmconfig.Raids.RaidEvents.KillaFactoryChance, locs.Factory4Day.Base.OpenZones, "followerBully", "0"));
@@ -57,18 +54,21 @@ namespace ServerValueModifier.Sections
                 //JsonNode loadName = JsonNode.Parse(File.ReadAllText("Waves.json"));//Hello Archangel, TODO full refactor so lacy's eyes won't burn seeing json usage. 
                 if (svmconfig.Raids.RaidEvents.IncludeStreetBosses)
                 {
-                    //BossLocationSpawn kolontay = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kolontay"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
-                    //BossLocationSpawn kaban = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kaban"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
+                    BossLocationSpawn kaban = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kaban"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
+                    BossLocationSpawn kolontay = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kolontay"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
                     kolontay.BossZone = locs.RezervBase.Base.OpenZones;
                     kaban.BossZone = locs.RezervBase.Base.OpenZones;
-                    locs.RezervBase.Base.BossLocationSpawn.Add(kolontay);
+                    locs.RezervBase.Base.BossLocationSpawn.Add(kolontay); 
                     locs.RezervBase.Base.BossLocationSpawn.Add(kaban);
                 }
             }
 
             if (svmconfig.Raids.RaidEvents.BossesOnHealthResort)
             {
-                //JsonNode loadName = JsonNode.Parse(File.ReadAllText("Waves.json"));//TODO as well
+                BossLocationSpawn glukhar = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Glukhar"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
+                BossLocationSpawn kaban = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kaban"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
+                BossLocationSpawn kolontay = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Kolontay"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
+                BossLocationSpawn goons = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Goons"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
                 goons.BossZone = "ZoneSanatorium1,ZoneSanatorium2";
                 kaban.BossZone = "ZoneSanatorium1,ZoneSanatorium2";
                 kolontay.BossZone = "ZoneSanatorium1,ZoneSanatorium2";
@@ -106,19 +106,17 @@ namespace ServerValueModifier.Sections
             }
                 if (svmconfig.Raids.RaidEvents.CultistBosses)
             {
-                BossLocationSpawn cultists = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Cultists"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
-                cultists.BossZone = locs.Bigmap.Base.OpenZones;
-                cultists.BossChance = svmconfig.Raids.RaidEvents.CultistBossesChance;
-                locs.Bigmap.Base.BossLocationSpawn.Add(cultists);
-                cultists.BossZone = locs.Shoreline.Base.OpenZones;
-                locs.Shoreline.Base.BossLocationSpawn.Add(cultists);
-                cultists.BossZone = locs.Woods.Base.OpenZones;
-                locs.Woods.Base.BossLocationSpawn.Add(cultists);
-                cultists.BossZone = locs.Lighthouse.Base.OpenZones;
-                locs.Lighthouse.Base.BossLocationSpawn.Add(cultists);
+                foreach (var map in new[] { locs.Bigmap, locs.Shoreline, locs.Woods, locs.Lighthouse }) // Made by abominable intellegence, turns out my older version was referencing open zones instead of replacing them even after adding them into each map.
+                {
+                    var cultists = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Cultists"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
+                    cultists.BossZone = map.Base.OpenZones;
+                    cultists.BossChance = svmconfig.Raids.RaidEvents.CultistBossesChance;
+                    map.Base.BossLocationSpawn.Add(cultists);
+                }
             }
             if (svmconfig.Raids.RaidEvents.GoonsFactory)
             {
+                BossLocationSpawn goons = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Goons"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
                 goons.BossZone = "BotZone";
                 goons.BossChance = svmconfig.Raids.RaidEvents.GoonsFactoryChance;
                 locs.Factory4Day.Base.BossLocationSpawn.Add(goons);
@@ -126,6 +124,7 @@ namespace ServerValueModifier.Sections
             }
             if (svmconfig.Raids.RaidEvents.GlukharLabs)
             {
+                BossLocationSpawn glukhar = JsonSerializer.Deserialize<BossLocationSpawn>(loadName!["Glukhar"]!.ToString(), JsonUtil.JsonSerializerOptionsIndented)!;
                 glukhar.BossZone = "BotZoneFloor1,BotZoneFloor2";
                 locs.Laboratory.Base.BossLocationSpawn.Add(glukhar);
             }
@@ -133,19 +132,19 @@ namespace ServerValueModifier.Sections
             {
                 foreach (var bosses in loc.Base.BossLocationSpawn)
                 {
-                    if (bosses.BossName == "arenaFighterEvent" && loc.Base.Name == "bigmap")
+                    if (bosses.BossName == "arenaFighterEvent" && loc.Base.Id == "bigmap")
                     {
                         bosses.BossChance = svmconfig.Raids.RaidEvents.HoundsCustoms;
                     }
-                    if (bosses.BossName == "arenaFighterEvent" && loc.Base.Name == "woods")
+                    if (bosses.BossName == "arenaFighterEvent" && loc.Base.Id == "Woods")
                     {
                         bosses.BossChance = svmconfig.Raids.RaidEvents.HoundsWoods;
                     }
-                    if (bosses.BossName == "peacemaker" && loc.Base.Name == "shoreline")
+                    if (bosses.BossName == "peacemaker" && loc.Base.Id == "Shoreline")
                     {
                         bosses.BossChance = svmconfig.Raids.RaidEvents.PeaceFighters;
                     }
-                    if (bosses.BossName == "skier" && loc.Base.Name == "bigmap")
+                    if (bosses.BossName == "skier" && loc.Base.Id == "bigmap")
                     {
                         bosses.BossChance = svmconfig.Raids.RaidEvents.SkierFighters;
                     }

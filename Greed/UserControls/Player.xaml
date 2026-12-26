@@ -115,6 +115,11 @@
                             <TextBlock Text="{DynamicResource JumpConsumption}"/>
                         </ui:NumberBox.Header>
                     </ui:NumberBox>
+                    <ui:NumberBox Value="{Binding Player.SprintConsumption}" Style="{StaticResource FlatsSmall}">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource SprintConsumption}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
                     <TextBlock TextWrapping="Wrap" Margin="10,5,10,5" Text="{DynamicResource StanceSwitchConsumption}" HorizontalAlignment="Center"/>
                     <DockPanel>
                         <ui:NumberBox Value="{Binding Player.LayToStand}" Margin="20,0,0,0"  Width="150"  Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
@@ -205,7 +210,7 @@
                                 <TextBlock Text="{DynamicResource Survived}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Player.RaidMult.MIA}" Style="{StaticResource Mults}">
+                        <ui:NumberBox Value="{Binding Player.RaidMult.MIA}" Style="{StaticResource Mults}" Width="200"  HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource MIA}"/>
                             </ui:NumberBox.Header>
@@ -217,7 +222,7 @@
                                 <TextBlock Text="{DynamicResource Killed}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox  Value="{Binding Player.RaidMult.Runner}" Style="{StaticResource Mults}">
+                        <ui:NumberBox  Value="{Binding Player.RaidMult.Runner}" Style="{StaticResource Mults}" Width="200"  HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource Runner}"/>
                             </ui:NumberBox.Header>
@@ -236,7 +241,7 @@
                                 <TextBlock Text="{DynamicResource ScavKill}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Player.CharXP.PMCKill}" Style="{StaticResource FlatsSmall}">
+                        <ui:NumberBox Value="{Binding Player.CharXP.PMCKill}" Style="{StaticResource FlatsSmall}" Width="200"  HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource PMCKill}"/>
                             </ui:NumberBox.Header>
@@ -248,12 +253,48 @@
                                 <TextBlock Text="{DynamicResource ScavHMult}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox  Value="{Binding Player.CharXP.PMCHMult}" Style="{StaticResource Mults}">
+                        <ui:NumberBox  Value="{Binding Player.CharXP.PMCHMult}" Style="{StaticResource Mults}" Width="200"  HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource PMCHMult}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                     </DockPanel>
+                </StackPanel>
+            </Expander>
+            <Expander>
+                <Expander.Header>
+                    <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource XPEditions}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                </Expander.Header>
+                <StackPanel Margin="10">
+                    <DockPanel>
+                        <ui:NumberBox Value="{Binding Player.XPEditions.Standard}" Style="{StaticResource FlatsSmall}" Width="200" Margin="0,0,5,0">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Standard}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox Value="{Binding Player.CharXP.PMCKill}" Style="{StaticResource FlatsSmall}" Width="200"  HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource lb}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <DockPanel>
+                        <ui:NumberBox  Value="{Binding Player.CharXP.ScavHMult}" Style="{StaticResource Mults}" Width="200" Margin="0,0,5,0">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource eod}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                        <ui:NumberBox  Value="{Binding Player.CharXP.PMCHMult}" Style="{StaticResource Mults}"  Width="200"  HorizontalAlignment="Left">
+                            <ui:NumberBox.Header>
+                                <TextBlock Text="{DynamicResource Unheard}"/>
+                            </ui:NumberBox.Header>
+                        </ui:NumberBox>
+                    </DockPanel>
+                    <ui:NumberBox  Value="{Binding Player.CharXP.PMCHMult}" Width="200" HorizontalAlignment="Left" Style="{StaticResource Mults}">
+                        <ui:NumberBox.Header>
+                            <TextBlock Text="{DynamicResource Unheard}"/>
+                        </ui:NumberBox.Header>
+                    </ui:NumberBox>
                 </StackPanel>
             </Expander>
             <Expander>
@@ -270,7 +311,7 @@
                                 <TextBlock Text="{DynamicResource MaxEnergy}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox  Value="{Binding Player.PMCStats.MaxHydration}" Style="{StaticResource FlatsSmall}">
+                        <ui:NumberBox  Value="{Binding Player.PMCStats.MaxHydration}" Style="{StaticResource FlatsSmall}" Width="200"  HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource MaxHydration}"/>
                             </ui:NumberBox.Header>

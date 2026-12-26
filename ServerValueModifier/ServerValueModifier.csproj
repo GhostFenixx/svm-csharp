@@ -1,18 +1,34 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-	  <LangVersion>14</LangVersion>
 	  <RootNamespace>ServerValueModifier</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 	  <OutputType>Library</OutputType>
-	  <Version>2.2.3</Version>
+	  <Version>2.3.0</Version>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Misc\ApparelNames.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Misc\ApparelNames.cs" />
+  </ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="SPTushonka.Common" Version="5.0.0-pre.202609141239" />
-		<PackageReference Include="SPTushonka.DI" Version="5.0.0-pre.202609141239" />
-		<PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.202609141239" />
-		<PackageReference Include="SPTushonka.Reflection" Version="5.0.0-pre.202609141239" />
+		<PackageReference Include="SPTushonka.Common" Version="5.0.0" />
+		<PackageReference Include="SPTushonka.DI" Version="5.0.0" />
+		<PackageReference Include="SPTushonka.Reflection" Version="5.0.0" />
+		<PackageReference Include="SPTushonka.Server.Core" Version="5.0.0" />
+	</ItemGroup>
+	<ItemGroup>
+	  <None Update="Misc\Apparel.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Misc\PrestigeData.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="Misc\Waves.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	</ItemGroup>
 	<Import Project="..\Models\Models.projitems" Label="Shared" />
 </Project>

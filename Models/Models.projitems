@@ -20,6 +20,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Models\Flea\FleaConditions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\Flea\Fleamarket.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\HideoutData\Hideout.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Models\PlayerData\XPEditions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\Prestige\Prestige.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\HideoutData\Regeneration.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\HideoutData\Stash.cs" />
@@ -55,6 +56,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Models\Raiding\RaidStartup.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\ScavData\Scav.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\ScavData\SCAVPockets.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Models\TraderServices\Insurance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\TraderServices\RepairBox.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\TraderServices\Services.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Models\Trading\Fence.cs" />

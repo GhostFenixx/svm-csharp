@@ -23,7 +23,7 @@
                     <Expander.Header>
                         <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource Clothing}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
                     </Expander.Header>
-                    <StackPanel Margin="10">
+                    <StackPanel Margin="5">
                         <CheckBox Content="{DynamicResource ClothesAnySide}" IsChecked="{Binding Services.ClothesAnySide}" ToolTip="{DynamicResource ClothesAnySide_TT}"/>
                         <CheckBox Content="{DynamicResource ScavClothes}" IsChecked="{Binding Services.ScavClothes}" ToolTip="{DynamicResource ClothesAnySide_TT}"/>
                         <CheckBox Content="{DynamicResource ClothesLevelUnlock}" IsChecked="{Binding Services.ClothesLevelUnlock}" ToolTip="{DynamicResource ClothesLevelUnlock_TT}"/>
@@ -37,58 +37,70 @@
                             <CheckBox Style="{StaticResource SectionSwitch}" IsChecked="{Binding Services.EnableInsurance}"/>
                         </DockPanel>
                     </Expander.Header>
-                    <StackPanel Margin="10" HorizontalAlignment="Left" IsEnabled="{Binding Services.EnableInsurance}">
+                    <StackPanel Margin="5" IsEnabled="{Binding Services.EnableInsurance}">
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource InsuranceMinimumTime}" Width="200" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
-                            <ui:NumberBox Value="{Binding Services.Therapist_Min}" Minimum="1" Maximum="{Binding Services.Therapist_Max}"  Margin="5,0,5,0" Width="100" Style="{StaticResource MinMaxOne}">
+                            <TextBlock TextWrapping="Wrap" Text="{DynamicResource InsuranceMinimumTime}" Width="160" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.ReturnTimeMin}" Minimum="1" Maximum="{Binding Services.Therapist_Max}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMaxOne}">
                                 <ui:NumberBox.Header>
                                     <TextBlock Text="{DynamicResource Therapist}" HorizontalAlignment="Center"/>
                                 </ui:NumberBox.Header>
                             </ui:NumberBox>
-                            <ui:NumberBox Value="{Binding Services.Prapor_Min}" Minimum="1" Maximum="{Binding Services.Prapor_Max}"   Margin="5,0,5,0" Width="100" Style="{StaticResource MinMaxOne}">
+                            <ui:NumberBox Value="{Binding Services.Prapor.ReturnTimeMin}" Minimum="1" Maximum="{Binding Services.Prapor_Max}"   Margin="5,0,0,0" Width="80" Style="{StaticResource MinMaxOne}">
                                 <ui:NumberBox.Header>
                                     <TextBlock Text="{DynamicResource Prapor}" HorizontalAlignment="Center"/>
+                                </ui:NumberBox.Header>
+                            </ui:NumberBox>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.ReturnTimeMin}" Minimum="1" Maximum="{Binding Services.Prapor_Max}"   Margin="5,0,0,0" Width="80" Style="{StaticResource MinMaxOne}">
+                                <ui:NumberBox.Header>
+                                    <TextBlock Text="{DynamicResource Jaeger}" HorizontalAlignment="Center"/>
                                 </ui:NumberBox.Header>
                             </ui:NumberBox>
 
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource InsuranceMaximumTime}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.Therapist_Max}"  Minimum="{Binding Services.Therapist_Min}"   Margin="5,0,5,0" Width="100" Style="{StaticResource MinMaxOne}" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.Prapor_Max}" Minimum="{Binding Services.Prapor_Min}"  Margin="5,0,5,0" Width="100" Style="{StaticResource MinMaxOne}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource InsuranceMaximumTime}" TextWrapping="Wrap" Width="160" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.ReturnTimeMax}"  Minimum="{Binding Services.Therapist_Min}"   Margin="5,0,5,0" Width="80" Style="{StaticResource MinMaxOne}" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Prapor.ReturnTimeMax}" Minimum="{Binding Services.Prapor_Min}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMaxOne}" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.ReturnTimeMax}" Minimum="{Binding Services.Prapor_Min}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMaxOne}" VerticalAlignment="Center"/>
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource InsuranceStorageTime}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.TherapistStorageTime}" Minimum="1" Maximum="14400"  Margin="5,0,5,0" Width="100" Style="{StaticResource FlatsSmall}"/>
-                            <ui:NumberBox Value="{Binding Services.PraporStorageTime}" Minimum="1"  Maximum="14400" Margin="5,0,5,0" Width="100" Style="{StaticResource FlatsSmall}"/>
+                            <TextBlock Text="{DynamicResource InsuranceStorageTime}" TextWrapping="Wrap" Width="160" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.StorageTime}"  Margin="5,0,5,0" Width="80" Style="{StaticResource FlatsSmall}"/>
+                            <ui:NumberBox Value="{Binding Services.Prapor.StorageTime}" Margin="5,0,5,0" Width="80" Style="{StaticResource FlatsSmall}"/>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.StorageTime}" Margin="5,0,5,0" Width="80" Style="{StaticResource FlatsSmall}"/>
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource InsuranceTradersChance}" Width="200" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.ReturnChanceTherapist}"  Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
-                            <ui:NumberBox Value="{Binding Services.ReturnChancePrapor}" Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
+                            <TextBlock Text="{DynamicResource InsuranceTradersChance}" Width="160" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.ReturnChance}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Prapor.ReturnChance}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.ReturnChance}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource InsuranceTradersPriceMult}" ToolTip="{DynamicResource InsuranceTradersPriceMult_TT}" TextWrapping="Wrap" Width="250" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource InsuranceTradersPriceMult}" TextWrapping="Wrap" Width="250" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource Lvl1}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultTherapistLvl1}"  Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultPraporLvl1}" Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
+                            <TextBlock Text="{DynamicResource Lvl1}" TextWrapping="Wrap" Width="160" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.Lv1}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Prapor.Lv1}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.Lv1}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource Lvl2}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultTherapistLvl2}"  Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultPraporLvl2}" Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
+                            <TextBlock Text="{DynamicResource Lvl2}" TextWrapping="Wrap" Width="160" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.Lv2}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Prapor.Lv2}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.Lv2}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource Lvl3}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultTherapistLvl3}"  Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultPraporLvl3}" Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
+                            <TextBlock Text="{DynamicResource Lvl3}" TextWrapping="Wrap" Width="160" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.Lv3}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Prapor.Lv3}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.Lv3}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
                         </DockPanel>
                         <DockPanel Margin="5,5,0,5">
-                            <TextBlock Text="{DynamicResource Lvl4}" TextWrapping="Wrap" Width="200" VerticalAlignment="Center"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultTherapistLvl4}"  Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
-                            <ui:NumberBox Value="{Binding Services.InsuranceMultPraporLvl4}" Margin="5,0,5,0" Width="100" Style="{StaticResource MinMax}"/>
+                            <TextBlock Text="{DynamicResource Lvl4}" TextWrapping="Wrap" Width="160" VerticalAlignment="Center"/>
+                            <ui:NumberBox Value="{Binding Services.Therapist.Lv4}"  Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Prapor.Lv4}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
+                            <ui:NumberBox Value="{Binding Services.Jaeger.Lv4}" Margin="5,0,5,0" Width="80" Style="{StaticResource MinMax}"/>
                         </DockPanel>
                         <ui:NumberBox Value="{Binding Services.InsuranceAttachmentChance}" Style="{StaticResource MinMax}">
                             <ui:NumberBox.Header>

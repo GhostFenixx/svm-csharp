@@ -1,4 +1,4 @@
-﻿using Greed.Models;
+using Greed.Models;
 using HarmonyLib;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.Extensions.Configuration.EnvironmentVariables;
@@ -17,261 +17,312 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Reflection;
 
 namespace ServerValueModifier.Sections
 {
-    internal class Advanced(ISptLogger<SVM> logger, TemplateTable templateTable, CoreConfig coreConfig, PmcChatResponseConfig chatConfig, RagfairConfig fleaconfig, TraderConfig traderConfig, TradersTable traders, GlobalConfig globalConfig, MainClass.MainConfig svmconfig, ICloner _cloner)
+    //Threw it at Claude to refactor it, since it's one of the method-heavy sections, apparently had so me extreme case-errors it fixed, neat.
+    internal class Advanced(ISptLogger<SVM> logger, TemplateTable templateTable, CoreConfig coreConfig, PmcChatResponseConfig chatConfig, RagfairConfig fleaconfig, TraderConfig traderConfig, TradersTable traders, GlobalTable globalConfig, MainClass.MainConfig svmconfig, ICloner _cloner)
     {
+        private static readonly Dictionary<string, string> TraderIds = new()
+        {
+            ["Therapist"] = "54cb57776803fa99248b456e",
+            ["Prapor"] = "54cb50c76803fa8b248b4571",
+            ["Mechanic"] = "5a7c2eca46aef81a7ca2145d",
+            ["Ragman"] = "5ac3b934156ae10c4430e83c",
+            ["Jaeger"] = "5c0647fdd443bc2504c2d371",
+            ["Peacekeeper"] = "5935c25fb3acc3127c3d8cd9",
+            ["Ref"] = "6617beeaa9cfa777ca915b7c",
+            ["Skier"] = "58330581ace78e27b8b10cee",
+        };
 
         public void ItemChangerSection()
         {
-            CultureInfo customCulture = (CultureInfo)Thread.CurrentThread.CurrentCulture.Clone();
-            customCulture.NumberFormat.NumberDecimalSeparator = ".";
-            Thread.CurrentThread.CurrentCulture = customCulture;
-            Dictionary<MongoId, TemplateItem> items = templateTable.Items;
-                //Mailbox related
-            if (svmconfig.Custom.DisableCommando) // Made it this way in case other mods will override these fields, like Fika
-            {
+            ApplyMailSettings();
+            ApplyFleaMultipliers();
+            ApplyFenceBlacklist();
+            ApplyCustomProperties();
+            ApplyTraderAssort();
+        }
+
+        // Trimmed, non-empty, non-comment lines. Handles both \n and \r\n.
+        private static IEnumerable<string> ConfigLines(string? text) =>
+            (text ?? "")
+                .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Where(line => !line.StartsWith('#') && !line.StartsWith("//"));
+
+        private static double ParseDouble(string value) =>
+            Convert.ToDouble(value, CultureInfo.InvariantCulture);
+
+        private void ApplyMailSettings()
+        {
+            // Set individually so other mods (e.g. Fika) can override these fields
+            if (svmconfig.Custom.DisableCommando)
                 coreConfig.Features.ChatbotFeatures.EnabledBots["6723fd51c5924c57ce0ca01e"] = false;
-            }
+
             if (svmconfig.Custom.DisableSPTFriend)
-            {
                 coreConfig.Features.ChatbotFeatures.EnabledBots["6723fd51c5924c57ce0ca01f"] = false;
-            }
+
             if (svmconfig.Custom.DisablePMCMessages)
             {
                 chatConfig.Victim.ResponseChancePercent = 0;
                 chatConfig.Killer.ResponseChancePercent = 0;
             }
-            //Flea options
-            if (svmconfig.Custom.FleaMultID != "" && svmconfig.Custom.FleaMultID.Length > 1)
-            {
-                try
-                {
-                    string[] IDlist = svmconfig.Custom.FleaMultID.Split("\r\n");
-                    fleaconfig.Dynamic.GenerateBaseFleaPrices.ItemTplMultiplierOverride = [];
-                    foreach (string line in IDlist)
-                    {
-                        if (!line.StartsWith("#") && !line.StartsWith("//") && line.Contains(':'))
-                        {
-                            string[] variables = line.Split(":");
-                            if (variables[1].Contains(','))
-                            {
-                                variables[1] = variables[1].Replace(',', '.');
-                            }
-                            fleaconfig.Dynamic.GenerateBaseFleaPrices.ItemTplMultiplierOverride.Add(variables[0], Convert.ToDouble(variables[1]));
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    logger.Error("[SVM] Advanced Features - Flea Market - Item's multipliers: Syntax error? read about the error below \n\n" + ex);
-                }
-            }
+        }
 
-            //Blacklist, will rewrite it later
-            if (svmconfig.Custom.Blacklist != "" && svmconfig.Custom.Blacklist.Length > 1)
-            {
-                foreach (string line in svmconfig.Custom.Blacklist.Split("\r\n"))
-                {
-                    if (!line.StartsWith("#") && !line.StartsWith("//") && line.Length > 1)
-                    {
-                        traderConfig.Fence.Blacklist.Add(line);
-                    }
-                }
-            }
-                //IIC
-                if (svmconfig.Custom.IDChanger)
-            {
-                logger.Info("[SVM] Custom Properties is loading");
-                //IIC Parent - goes first, even tho in UI it is lower, so you could edit specific item after changing en-masse.
-                if (svmconfig.Custom.IDParent.Length > 0 && svmconfig.Custom.IDParent != "")
-                {
-                    string[] parentlist = svmconfig.Custom.IDParent.Split("\r\n");
-                    foreach (string line in parentlist)
-                    {
-                        List<string> idarray = [];
-                        if (!line.StartsWith("#") && !line.StartsWith("//") && line.Contains(':') && line.Length > 1)
-                        {
-                            var variables = line.Split(":");
-                            Fixfields(variables);
-                            logger.Info("[SVM] Parent IIC: " + line.ToString());
-                            logger.Debug("[SVM] Affected by parent: ");
-                            foreach (var ids in items)
-                            {
-                                if (ids.Value.Parent == variables[0])
-                                {
-                                    logger.Debug(ids.Value.Name.ToString());
-                                    idarray.Add(ids.Value.Id.ToString());
-                                }
-                            }
-                            foreach (var result in idarray)
-                            {
-                                variables[0] = result;
-                                IDChanger(variables, items);
-                            }
-                        }
-                    }
-                }
-                //IIC Default
-                if (svmconfig.Custom.IDDefault.Length > 0 && svmconfig.Custom.IDDefault != "")
-                {
-                    string[] defaultList = svmconfig.Custom.IDDefault.Split("\r\n");
-                    foreach (string line in defaultList)
-                    {
-                        if (!line.StartsWith("#") && !line.StartsWith("//") && line.Contains(':'))
-                        {
-                            string[] variables = line.Split(":");
-                            Fixfields(variables);
-                            logger.Info("[SVM] Default IIC: " + line);
-                            IDChanger(variables, items);
-                        }
-                    }
-                }
-                //GlobalEditor
-                if (svmconfig.Custom.GlobalEditor.Length > 0 && svmconfig.Custom.GlobalEditor != "")
-                {
-                    string[] defaultList = svmconfig.Custom.IDDefault.Split("\r\n");
-                    foreach (string line in defaultList)
-                    {
-                        if (!line.StartsWith("#") && !line.StartsWith("//") && line.Contains(':'))
-                        {
-                            string[] variables = line.Split(":");
-                            Fixfields(variables);
-                            logger.Info("[SVM] Global Editor: " + line);
-                            GlobalChanger(variables, globalConfig);
-                        }
-                    }
-                }
-                //Handbook Editor
-                if (svmconfig.Custom.IDPrice.Length > 0 && svmconfig.Custom.IDPrice != "")
-                {
-                    string[] prices = svmconfig.Custom.IDPrice.Split("\r\n");
-                    foreach (string line in prices)
-                    {
-                        if (!line.StartsWith("#") && !line.StartsWith("//"))
-                        {
-                            string[] variables = line.Split(":");
-                            logger.Info("[SVM] Handbook Price: " + line);
-                            PriceChange(variables);
-                        }
-                    }
-                }
-                logger.Success("[SVM] Custom properties successfully loaded");
-            }
-            string[] offers = svmconfig.Custom.AddTraderAssort.Split("\r\n");
-            foreach (string line in offers)
+        private void ApplyFleaMultipliers()
+        {
+            if ((svmconfig.Custom.FleaMultID?.Length ?? 0) <= 1) return;
+
+            fleaconfig.Dynamic.GenerateBaseFleaPrices.ItemTplMultiplierOverride = [];
+            foreach (string line in ConfigLines(svmconfig.Custom.FleaMultID).Where(l => l.Contains(':')))
             {
                 try
                 {
-                    if (!line.StartsWith("#") && !line.StartsWith("//") && line.Contains(':') && svmconfig.Custom.AddTraderAssort != "")
-                    {
-                        string[] variables = line.Split(":");
-                        variables[0] = variables[0] switch
-                        {
-                            "Therapist" => "54cb57776803fa99248b456e",
-                            "Prapor" => "54cb50c76803fa8b248b4571",
-                            "Mechanic" => "5a7c2eca46aef81a7ca2145d",
-                            "Ragman" => "5ac3b934156ae10c4430e83c",
-                            "Jaeger" => "5c0647fdd443bc2504c2d371",
-                            "Peacekeeper" => "5935c25fb3acc3127c3d8cd9",
-                            "Ref" => "6617beeaa9cfa777ca915b7c",
-                            "Skier" => "58330581ace78e27b8b10cee",
-                            _ => variables[0]
-                        };
-                        if (variables[1] == "CLEAR")
-                        {
-                            traders[variables[0]].Assort.Items.Clear();
-                            traders[variables[0]].Assort.BarterScheme.Clear();
-                            traders[variables[0]].Assort.LoyalLevelItems.Clear();
-                        }
-                        if (variables[1] == "REMOVE")
-                        {
-                            var templist = _cloner.Clone(traders[variables[0]].Assort); //Clone, remove, apply, classic cycle
-                            List<string> toremove = new();
-                            int i = 0;
-                            foreach (var offer in traders[variables[0]].Assort.Items)
-                            {
-                                if (offer.Template == variables[2])
-                                {
-                                    templist.BarterScheme.Remove(offer.Id);
-                                    templist.LoyalLevelItems.Remove(offer.Id);
-                                    templist.Items.Remove(offer);
-                                    i++;
-                                }
-                            }
-                            if (i == 0)
-                            {
-                                logger.Warning("[SVM] REMOVE: No offers fitting the ID: " + variables[2] + " Were found on trader: " + variables[0] + ". User error?");
-                            }
-                            traders[variables[0]].Assort = templist;
-                        }
-                        else
-                        {
-                            Item item = AddAssortItem(variables[3]);
-                            List<List<BarterScheme>> barterScheme = new() // Holy shit BSG.
-                            {new List<BarterScheme>{}};
-                            if (variables[1].StartsWith("["))
-                            {
-                                string[] reqs = variables[1].Trim('[', ']').Split(",");
-                                string[] count = variables[2].Trim('[', ']').Split(",");
-                                for (int i = 0; i < reqs.Length; i++)
-                                {
-                                    barterScheme[0].Add(AddAssortBarter(reqs[i], count[i]));
-                                }
-                                traders[variables[0]].Assort.BarterScheme.Add(item.Id, barterScheme);
-                            }
-                            else
-                            {
-                                barterScheme[0].Add(AddAssortBarter(variables[1], variables[2]));
-                                traders[variables[0]].Assort.BarterScheme.Add(item.Id, barterScheme);
-                            }
-                            traders[variables[0]].Assort.Items.Add(item);
-                            //Additional conditions check, Ammo stack check, Integrated armor check
-                            if (items[variables[3]].Properties.Slots != null && (items[variables[3]].Parent == "5448e54d4bdc2dcc718b4568" || items[variables[3]].Parent == "5448e5284bdc2dcb718b4567"))
-                            {
-                                foreach (var slot in items[variables[3]].Properties.Slots)
-                                {
-                                    if (slot.Name != "Left_side_plate" && slot.Name != "Right_side_plate" && slot.Name != "Front_plate" && slot.Name != "Back_plate" && slot.Properties.Filters.First().Plate.Value != "")
-                                    {//This might be modified in future to make an option
-                                        Item subitem = new()
-                                        {
-                                            Id = new MongoId(),
-                                            Template = slot.Properties.Filters.First().Plate.Value,
-                                            ParentId = item.Id,
-                                            SlotId = slot.Name,
-                                        };
-                                        traders[variables[0]].Assort.Items.Add(subitem);
-                                    }
-                                }
-                            }
-                            else if (items[variables[3]].Properties.StackSlots != null)
-                            {
-                                Item subitem = new()
-                                {
-                                    Id = new MongoId(),
-                                    ParentId = item.Id,
-                                    Template = items[variables[3]].Properties.StackSlots.First().Properties.Filters.First().Filter.First(),
-                                    SlotId = "cartridges",
-                                    Location = 0,
-                                    Upd = new Upd
-                                    {
-                                        StackObjectsCount = items[variables[3]].Properties.StackSlots.First().MaxCount.Value,
-                                    },
-                                };
-                                traders[variables[0]].Assort.Items.Add(subitem);
-                            }
-                            traders[variables[0]].Assort.LoyalLevelItems.Add(item.Id, Convert.ToInt32(variables[4]));
-                        }
-                    }
+                    string[] parts = line.Split(':');
+                    fleaconfig.Dynamic.GenerateBaseFleaPrices.ItemTplMultiplierOverride.Add(
+                        parts[0], ParseDouble(parts[1].Replace(',', '.')));
                 }
                 catch (Exception ex)
                 {
-                    logger.Error("[SVM] Advanced Features - Add trader assort: Syntax error? read about the error below \n\n" + ex);
+                    logger.Error($"[SVM] Advanced Features - Flea Market - Item's multipliers: bad line '{line}'\n{ex}");
                 }
             }
         }
+
+        private void ApplyFenceBlacklist()
+        {
+            foreach (string line in ConfigLines(svmconfig.Custom.Blacklist).Where(l => l.Length > 1))
+                traderConfig.Fence.Blacklist.Add(line);
+        }
+
+        private void ApplyCustomProperties()
+        {
+            if (!svmconfig.Custom.IDChanger) return;
+
+            logger.Info("[SVM] Custom Properties is loading");
+            // Parent edits go first, so single items can be adjusted after en-masse changes
+            ApplyParentEdits();
+            ApplyItemEdits();
+            ApplyGlobalEdits();
+            ApplyHandbookPrices();
+            logger.Success("[SVM] Custom properties successfully loaded");
+        }
+
+        private void ApplyParentEdits()
+        {
+            Dictionary<MongoId, TemplateItem> items = templateTable.Items;
+            // Safe to build once: IIC only edits Properties, never Parent
+            var byParent = items.Values.ToLookup(item => item.Parent.ToString());
+
+            foreach (string line in ConfigLines(svmconfig.Custom.IDParent).Where(l => l.Contains(':')))
+            {
+                string[] variables = line.Split(':');
+                Fixfields(variables, 1); // leave the ID as typed
+                logger.Info("[SVM] Parent IIC: " + line);
+                logger.Debug("[SVM] Affected by parent: ");
+                foreach (var item in byParent[variables[0]])
+                {
+                    logger.Debug(item.Name.ToString());
+                    variables[0] = item.Id.ToString();
+                    IDChanger(variables, items);
+                }
+            }
+        }
+
+        private void ApplyItemEdits()
+        {
+            foreach (string line in ConfigLines(svmconfig.Custom.IDDefault).Where(l => l.Contains(':')))
+            {
+                string[] variables = line.Split(':');
+                Fixfields(variables, 1); // leave the ID as typed
+                logger.Info("[SVM] Default IIC: " + line);
+                IDChanger(variables, templateTable.Items);
+            }
+        }
+
+        private void ApplyGlobalEdits()
+        {
+            foreach (string line in ConfigLines(svmconfig.Custom.GlobalEditor).Where(l => l.Contains(':')))
+            {
+                string[] variables = line.Split(':');
+                Fixfields(variables);
+                logger.Info("[SVM] Global Editor: " + line);
+                GlobalChanger(variables, globalConfig.Configuration);
+            }
+        }
+
+        private void ApplyHandbookPrices()
+        {
+            var handbook = templateTable.Handbook.Items.ToLookup(item => item.Id.ToString());
+
+            foreach (string line in ConfigLines(svmconfig.Custom.IDPrice))
+            {
+                try
+                {
+                    logger.Info("[SVM] Handbook Price: " + line);
+                    string[] parts = line.Split(':');
+                    double value = ParseDouble(parts[2]);
+
+                    if (!handbook.Contains(parts[0]))
+                        logger.Warning("[SVM] Handbook Price: ID not found: " + parts[0]);
+
+                    foreach (var item in handbook[parts[0]])
+                    {
+                        item.Price = parts[1] switch
+                        {
+                            "+" => item.Price + value,
+                            "-" => item.Price - value,
+                            "*" => item.Price * value,
+                            "/" => item.Price / value,
+                            "=" => value,
+                            _ => throw new NotSupportedException($"Operand '{parts[1]}' not supported")
+                        };
+                    }
+                }
+                catch (Exception ex)
+                {
+                    logger.Error($"[SVM] Advanced Features - Handbook price: bad line '{line}'\n{ex}");
+                }
+            }
+        }
+
+        private void ApplyTraderAssort()
+        {
+            foreach (string line in ConfigLines(svmconfig.Custom.AddTraderAssort).Where(l => l.Contains(':')))
+            {
+                try
+                {
+                    string[] parts = line.Split(':');
+                    string traderId = TraderIds.GetValueOrDefault(parts[0], parts[0]);
+
+                    switch (parts[1])
+                    {
+                        case "CLEAR":
+                            ClearAssort(traderId);
+                            break;
+                        case "REMOVE":
+                            RemoveOffers(traderId, parts[2]);
+                            break;
+                        default:
+                            AddOffer(traderId, parts);
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    logger.Error($"[SVM] Advanced Features - Add trader assort: bad line '{line}'\n{ex}");
+                }
+            }
+        }
+
+        private void ClearAssort(string traderId)
+        {
+            var assort = traders[traderId].Assort;
+            assort.Items.Clear();
+            assort.BarterScheme.Clear();
+            assort.LoyalLevelItems.Clear();
+        }
+
+        private void RemoveOffers(string traderId, string tpl)
+        {
+            var assort = traders[traderId].Assort;
+            var removed = assort.Items
+                .Where(item => item.Template == tpl)
+                .Select(item => item.Id.ToString())
+                .ToHashSet();
+
+            if (removed.Count == 0)
+            {
+                logger.Warning($"[SVM] REMOVE: No offers fitting the ID: {tpl} were found on trader: {traderId}. User error?");
+                return;
+            }
+
+            // Collect children, grandchildren and so on
+            bool added;
+            do
+            {
+                added = false;
+                foreach (var item in assort.Items)
+                {
+                    if (item.ParentId != null && removed.Contains(item.ParentId) && removed.Add(item.Id.ToString()))
+                        added = true;
+                }
+            } while (added);
+
+            foreach (var item in assort.Items.Where(i => removed.Contains(i.Id.ToString())))
+            {
+                assort.BarterScheme.Remove(item.Id);
+                assort.LoyalLevelItems.Remove(item.Id);
+            }
+            assort.Items.RemoveAll(item => removed.Contains(item.Id.ToString()));
+        }
+
+        // Format: Trader:Currency:Count:ItemTpl:LoyaltyLevel
+        // Everything is parsed and built before the trader is touched.
+        private void AddOffer(string traderId, string[] parts)
+        {
+            if (parts.Length < 5)
+                throw new FormatException("Expected Trader:Currency:Count:ItemID:LoyaltyLevel");
+
+            var assort = traders[traderId].Assort;
+            string tpl = parts[3];
+            var template = templateTable.Items[tpl];
+            int loyaltyLevel = Convert.ToInt32(parts[4], CultureInfo.InvariantCulture);
+
+            string[] currencies = parts[1].Trim('[', ']').Split(',', StringSplitOptions.TrimEntries);
+            string[] counts = parts[2].Trim('[', ']').Split(',', StringSplitOptions.TrimEntries);
+            if (currencies.Length != counts.Length)
+                throw new FormatException("Barter items and counts differ in length.");
+
+            List<List<BarterScheme>> barterScheme = new()
+            {
+                currencies.Select((currency, i) => AddAssortBarter(currency, counts[i])).ToList()
+            };
+
+            Item item = AddAssortItem(tpl);
+            List<Item> newItems = new() { item };
+            AddChildItems(item, template, newItems);
+
+            assort.Items.AddRange(newItems);
+            assort.BarterScheme.Add(item.Id, barterScheme);
+            assort.LoyalLevelItems.Add(item.Id, loyaltyLevel);
+        }
+
+        // Integrated armor plates and ammo pack contents
+        private static void AddChildItems(Item parent, TemplateItem template, List<Item> output)
+        {
+            if (template.Properties.Slots != null && (template.Parent == "5448e54d4bdc2dcc718b4568" || template.Parent == "5448e5284bdc2dcb718b4567"))
+            {
+                foreach (var slot in template.Properties.Slots)
+                {
+                    if (slot.Name != "Left_side_plate" && slot.Name != "Right_side_plate" && slot.Name != "Front_plate" && slot.Name != "Back_plate" && slot.Properties.Filters.First().Plate.Value != "")
+                    {
+                        output.Add(new Item
+                        {
+                            Id = new MongoId(),
+                            Template = slot.Properties.Filters.First().Plate.Value,
+                            ParentId = parent.Id,
+                            SlotId = slot.Name,
+                        });
+                    }
+                }
+            }
+            else if (template.Properties.StackSlots != null)
+            {
+                var stack = template.Properties.StackSlots.First();
+                output.Add(new Item
+                {
+                    Id = new MongoId(),
+                    ParentId = parent.Id,
+                    Template = stack.Properties.Filters.First().Filter.First(),
+                    SlotId = "cartridges",
+                    Upd = new Upd { StackObjectsCount = stack.MaxCount.Value },
+                });
+            }
+        }
+
         public BarterScheme AddAssortBarter(string id, string value)
         {
             id = id switch
@@ -284,7 +335,7 @@ namespace ServerValueModifier.Sections
             };
              BarterScheme barterScheme = new()
             {
-                Count = Convert.ToDouble(value),
+                Count = ParseDouble(value),
                 Template = id
             };
             return barterScheme;
@@ -307,9 +358,9 @@ namespace ServerValueModifier.Sections
         }
 
 
-        public void Fixfields(string[] variables)
+        public void Fixfields(string[] variables, int start = 0)
         {
-            for (int i = 0; i < variables.Length; i++)
+            for (int i = start; i < variables.Length; i++)
             {
                 variables[i] = variables[i] switch
                 {
@@ -328,27 +379,6 @@ namespace ServerValueModifier.Sections
                 }
             }
         }
-        public void PriceChange(string[] variables)
-        {
-            var handbook = templateTable.Handbook;
-            handbook.Items.ForEach(item =>
-            {
-                if (item.Id == variables[0])
-                {
-                    double value = Convert.ToDouble(variables[2]);
-                    double? result = variables[1] switch
-                    {
-                        "+" => item.Price + value,
-                        "-" => item.Price - value,
-                        "*" => item.Price * value,
-                        "/" => item.Price / value,
-                        "=" => item.Price = value,
-                        _ => throw new NotSupportedException($"Operand '{variables[1]}' not supported") //Should i even have these checks?
-                    };
-                    item.Price = result;
-                }
-            });
-        }
         // Individual Item Changer, IIC - all the magic goes here, it cycles through lists, makes lines, splits lines into variables, read through them, applies whether directly or after basic math option.
         // Basically home cooked interpreter with own syntax that utilises reflection to apply changes to Items.json
         public void IDChanger(string[] variables, Dictionary<MongoId, TemplateItem> items)
@@ -357,8 +387,20 @@ namespace ServerValueModifier.Sections
             {
                 //Stripping last number as field we replace/expression with
                 string last = variables.Last();
-                //Removing first because we define ID in method
+                // Also accept compact syntax: ID:Path:Object[1,2,3]
                 string[] path = variables.Skip(1).Take(variables.Length - 2).ToArray();
+                int literalStart = last.IndexOf('[');
+                if (literalStart > 0 && last.EndsWith("]"))
+                {
+                    // Compact form: ID:Path:Member[1,2,3]
+                    path = path.Append(last.Substring(0, literalStart)).ToArray();
+                    last = last.Substring(literalStart);
+                }
+                else if (literalStart == 0 && last.EndsWith("]") && path.Length == 0 && variables.Length >= 3)
+                {
+                    // Colon-separated root-member form: ID:Member:[1,2,3]
+                    path = new[] { variables[1] };
+                }
                 SetNestedValue(items[variables[0]].Properties, path, last);
             }
             catch (Exception e)
@@ -371,10 +413,23 @@ namespace ServerValueModifier.Sections
         {
             try
             {
-                //Stripping last number as field we replace/expression with
-                string last = variables.Last();
-                //Removing first because we define ID in method
-                string[] path = variables.Skip(1).Take(variables.Length - 2).ToArray();
+                if (variables.Length < 2)
+                    throw new ArgumentException("Expected path and value.");
+
+                string last = variables[^1];
+
+                // Global editor has no leading ID.
+                string[] path = variables.Take(variables.Length - 1).ToArray();
+
+                // Compact syntax: Member[1,2,3]
+                int literalStart = last.IndexOf('[');
+
+                if (literalStart > 0 && last.EndsWith("]"))
+                {
+                    path = path.Append(last.Substring(0, literalStart)).ToArray();
+                    last = last.Substring(literalStart);
+                }
+
                 SetNestedValue(globals, path, last);
             }
             catch (Exception e)
@@ -386,9 +441,10 @@ namespace ServerValueModifier.Sections
         //What is does is cycle through layers, checking whether it's operand, property or dataset/collection/dictionary/hashset, then adds stringValue on last member of Path and applies it to root which is our items
         public static void SetNestedValue(object obj, string[] path, string stringValue)
         {
-            object current = obj;
+            if (obj == null) throw new ArgumentNullException(nameof(obj));
+            if (path == null || path.Length == 0)
+                throw new ArgumentException("Path cannot be empty.", nameof(path));
 
-            // Detect operator at last element
             string? operation = null;
             if (path.Length > 1 && new[] { "+", "-", "*", "/", "=" }.Contains(path[^1]))
             {
@@ -396,116 +452,94 @@ namespace ServerValueModifier.Sections
                 path = path.Take(path.Length - 1).ToArray();
             }
 
-            for (int i = 0; i < path.Length; i++)
+            SetNestedValueRecursive(obj, path, 0, stringValue, operation);
+        }
+
+        // Returns the updated value so value types (structs) can be written back
+        // through every parent in the path.
+        private static object SetNestedValueRecursive(
+            object current, string[] path, int depth, string stringValue, string? operation)
+        {
+            string part = path[depth];
+            bool isLast = depth == path.Length - 1;
+            Type currentType = current.GetType();
+
+            if (current is IDictionary dictionary)
             {
-                string part = path[i];
-                bool isLast = i == path.Length - 1;
-                Type currentType = current.GetType();
+                Type[] args = currentType.GetGenericArguments();
+                Type keyType = args.Length > 0 ? args[0] : typeof(string);
+                Type valueType = args.Length > 1 ? args[1] : typeof(object);
+                object key = keyType.IsEnum
+                    ? Enum.Parse(keyType, part, true)
+                    : ConvertStringToType(part, keyType);
 
-                // --- Dictionaries ---
-                if (current is IDictionary dict)
-                {
-                    Type keyType = currentType.GetGenericArguments()[0];
-                    Type valType = currentType.GetGenericArguments()[1];
-                    object key = keyType.IsEnum ? Enum.Parse(keyType, part, true) : Convert.ChangeType(part, keyType);
+                object? oldValue = dictionary[key];
+                object newValue = isLast
+                    ? ConvertStringToTypeOrCollection(stringValue, valueType, oldValue, operation)
+                    : SetNestedValueRecursive(oldValue!, path, depth + 1, stringValue, operation);
 
-                    if (isLast)
-                    {
-                        object oldValue = dict[key]!;
-                        object newValue = ConvertStringToTypeOrCollection(stringValue, valType, oldValue, operation);
-                        dict[key] = newValue;
-                        return;
-                    }
-
-                    current = dict[key];
-                    continue;
-                }
-
-                // --- IEnumerable / Array / List / HashSet ---
-                if (typeof(IEnumerable).IsAssignableFrom(currentType) && currentType != typeof(string))
-                {
-                    Type elementType = currentType.IsArray
-                        ? currentType.GetElementType()!
-                        : currentType.GetGenericArguments().FirstOrDefault() ?? typeof(object);
-
-                    if (!int.TryParse(part, out int index))
-                        throw new InvalidOperationException($"'{part}' is not a valid index for IEnumerable.");
-
-                    var items = ((IEnumerable)current).Cast<object>().ToList();
-                    if (index < 0 || index >= items.Count)
-                        throw new IndexOutOfRangeException($"Index {index} out of range.");
-
-                    if (isLast)
-                    {
-                        object oldValue = items[index];
-                        object newValue = ConvertStringToTypeOrCollection(stringValue, elementType, oldValue, operation);
-
-                        // Append/remove/replace properly for HashSet, IList, Array
-                        if (IsHashSet(oldValue))
-                        {
-                            var addMethod = oldValue.GetType().GetMethod("Add")!;
-                            if (newValue is IEnumerable enumerable)
-                            {
-                                foreach (var e in enumerable) addMethod.Invoke(oldValue, new[] { e });
-                            }
-                            else
-                            {
-                                addMethod.Invoke(oldValue, new[] { newValue });
-                            }
-                        }
-                        else if (oldValue is IList list)
-                        {
-                            if (operation == "+")
-                            {
-                                if (newValue is IEnumerable enumerable)
-                                    foreach (var e in enumerable) list.Add(e);
-                                else list.Add(newValue);
-                            }
-                            else if (operation == "-")//Added but did not test it
-                            {
-                                if (newValue is IEnumerable enumerable)
-                                    foreach (var e in enumerable) list.Remove(e);
-                                else list.Remove(newValue);
-                            }
-                            else
-                            {
-                                list.Clear();
-                                if (newValue is IEnumerable enumerable)
-                                    foreach (var e in enumerable) list.Add(e);
-                                else list.Add(newValue);
-                            }
-                        }
-                        else if (currentType.IsArray)
-                        {
-                            ((Array)current).SetValue(newValue, index);
-                        }
-                        else
-                        {
-                            SetMemberValue(current, GetMember(current, part), newValue);
-                        }
-
-                        return;
-                    }
-
-                    current = items[index];
-                    continue;
-                }
-
-                // --- Property / Field ---
-                var memberInfo = GetMember(current, part);
-
-                if (isLast)
-                {
-                    Type targetType = memberInfo is PropertyInfo pi ? pi.PropertyType : ((FieldInfo)memberInfo).FieldType;
-                    object oldValue = memberInfo is PropertyInfo pi2 ? pi2.GetValue(current)! : ((FieldInfo)memberInfo).GetValue(current)!;
-
-                    object newValue = ConvertStringToTypeOrCollection(stringValue, targetType, oldValue, operation);
-                    SetMemberValue(current, memberInfo, newValue);
-                    return;
-                }
-
-                current = memberInfo is PropertyInfo pi3 ? pi3.GetValue(current)! : ((FieldInfo)memberInfo).GetValue(current)!;
+                dictionary[key] = newValue;
+                return current;
             }
+
+            if (current is IEnumerable enumerable && current is not string)
+            {
+                Type elementType = currentType.IsArray
+                    ? currentType.GetElementType()!
+                    : currentType.GetGenericArguments().FirstOrDefault() ?? typeof(object);
+
+                if (!int.TryParse(part, out int index))
+                    throw new InvalidOperationException($"'{part}' is not a valid index for IEnumerable.");
+
+                var values = enumerable.Cast<object?>().ToList();
+                if (index < 0 || index >= values.Count)
+                    throw new IndexOutOfRangeException($"Index {index} out of range.");
+
+                object? oldValue = values[index];
+                object? newValue = isLast
+                    ? ConvertStringToTypeOrCollection(stringValue, elementType, oldValue, operation)
+                    : SetNestedValueRecursive(oldValue!, path, depth + 1, stringValue, operation);
+
+                if (currentType.IsArray)
+                {
+                    ((Array)current).SetValue(newValue, index);
+                }
+                else if (current is IList list)
+                {
+                    list[index] = newValue;
+                }
+                else if (IsHashSet(current))
+                {
+                    // HashSet has no indexer. Rebuild it when an indexed element is changed.
+                    Type setType = currentType;
+                    object replacement = Activator.CreateInstance(setType)!;
+                    MethodInfo add = setType.GetMethod("Add")!;
+                    for (int i = 0; i < values.Count; i++)
+                        add.Invoke(replacement, new[] { i == index ? newValue : values[i] });
+                    current = replacement;
+                }
+                else
+                {
+                    throw new NotSupportedException($"Indexed updates are not supported for {currentType.FullName}.");
+                }
+
+                return current;
+            }
+
+            MemberInfo member = GetMember(current, part);
+            Type memberType = member is PropertyInfo property
+                ? property.PropertyType
+                : ((FieldInfo)member).FieldType;
+            object? oldMemberValue = member is PropertyInfo propertyInfo
+                ? propertyInfo.GetValue(current)
+                : ((FieldInfo)member).GetValue(current);
+
+            object updatedValue = isLast
+                ? ConvertStringToTypeOrCollection(stringValue, memberType, oldMemberValue, operation)
+                : SetNestedValueRecursive(oldMemberValue!, path, depth + 1, stringValue, operation);
+
+            SetMemberValue(current, member, updatedValue);
+            return current;
         }
 
         private static bool IsHashSet(object value)
@@ -517,6 +551,18 @@ namespace ServerValueModifier.Sections
 
         private static object ConvertStringToTypeOrCollection(string strValue, Type targetType, object? existingValue = null, string? operation = null)
         {
+            string trimmed = strValue.Trim();
+
+            // Struct/object literals:
+            // [1,2,3]          -> public members in declaration order
+            // [X,1,Y,2,Z,3]    -> explicit member/value pairs -
+            if (targetType.IsValueType && !targetType.IsPrimitive && !targetType.IsEnum
+                && targetType != typeof(decimal) && targetType != typeof(DateTime)
+                && trimmed.StartsWith("[") && trimmed.EndsWith("]"))
+            {
+                return CreateStructFromLiteral(trimmed, targetType, existingValue);
+            }
+
             // Collection handling
             if (typeof(IEnumerable).IsAssignableFrom(targetType) && targetType != typeof(string)
                 && strValue.Trim().StartsWith("[") && strValue.Trim().EndsWith("]"))
@@ -526,8 +572,8 @@ namespace ServerValueModifier.Sections
                     : targetType.GetGenericArguments().FirstOrDefault() ?? typeof(object);
 
                 var newElements = strValue.Trim('[', ']')
-                                          .Split(',')
-                                          .Select(s => ConvertStringToType(s.Trim(), elementType))
+                                          .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                                          .Select(s => ConvertStringToType(s, elementType))
                                           .ToList();
 
                 if (operation == "+")
@@ -541,7 +587,7 @@ namespace ServerValueModifier.Sections
                         foreach (var e in newElements) addMethod.Invoke(existingValue, new[] { e });
                         return existingValue;
                     }
-                    else if (existingValue is IList list)
+                    else if (existingValue is IList list && !list.IsFixedSize)
                     {
                         foreach (var e in newElements) list.Add(e);
                         return existingValue;
@@ -566,18 +612,17 @@ namespace ServerValueModifier.Sections
                         foreach (var e in newElements) addMethod.Invoke(existingValue, new[] { e });
                         return existingValue;
                     }
-                    else if (existingValue is IList list)
+                    else if (existingValue is IList list && !list.IsFixedSize)
                     {
                         foreach (var e in newElements) list.Remove(e);
                         return existingValue;
                     }
                     else
                     {
-                        var arr = (Array)existingValue;
-                        var newArr = Array.CreateInstance(elementType, arr.Length + newElements.Count);
-                        arr.CopyTo(newArr, 0);
-                        for (int j = 0; j < newElements.Count; j++) newArr.SetValue(newElements[j], arr.Length + j);
-                        return newArr;
+                        var kept = ((Array)existingValue).Cast<object>()
+                            .Where(x => !newElements.Contains(x))
+                            .ToList();
+                        return CreateCollectionFromElements(targetType, elementType, kept);
                     }
                 }
                 else // "=" or null operation => replace
@@ -587,12 +632,97 @@ namespace ServerValueModifier.Sections
             }
 
             // Primitive / Enum / string
+            if (operation != null && operation != "=" && IsNumericType(targetType))
+            {
+                Type underlying = Nullable.GetUnderlyingType(targetType) ?? targetType;
+
+                object operand = underlying == typeof(float) || underlying == typeof(double)
+                    ? Convert.ToDouble(strValue, CultureInfo.InvariantCulture)
+                    : Convert.ToDecimal(strValue, CultureInfo.InvariantCulture);
+
+                object result = ApplyOperation(existingValue!, operand, operation);
+
+                return Convert.ChangeType(result, underlying, CultureInfo.InvariantCulture);
+            }
+
             object converted = ConvertStringToType(strValue, targetType);
+
             if (operation != null && operation != "=")
             {
                 converted = ApplyOperation(existingValue!, converted, operation);
             }
+
             return converted;
+        }
+
+        private static bool IsNumericType(Type type)
+        {
+            type = Nullable.GetUnderlyingType(type) ?? type;
+
+            // Enums report an integer TypeCode, so exclude them
+            if (type.IsEnum) return false;
+
+            return Type.GetTypeCode(type) is >= TypeCode.SByte and <= TypeCode.Decimal;
+        }
+        private static object CreateStructFromLiteral(string literal, Type targetType, object? existingValue)
+        {
+            string inner = literal.Substring(1, literal.Length - 2).Trim();
+            string[] tokens = inner.Length == 0
+                ? Array.Empty<string>()
+                : inner.Split(',').Select(x => x.Trim()).ToArray();
+
+            object instance = existingValue ?? Activator.CreateInstance(targetType)!;
+
+            // Even token count is interpreted as explicit name/value pairs.
+            bool named = tokens.Length > 0 && tokens.Length % 2 == 0
+                && tokens.Where((_, i) => i % 2 == 0)
+                         .All(name => targetType.GetProperty(name,
+                             BindingFlags.Instance | BindingFlags.Public | BindingFlags.IgnoreCase) != null
+                             || targetType.GetField(name,
+                             BindingFlags.Instance | BindingFlags.Public | BindingFlags.IgnoreCase) != null);
+
+            if (named)
+            {
+                for (int i = 0; i < tokens.Length; i += 2)
+                {
+                    MemberInfo member = GetMemberIgnoreCase(targetType, tokens[i]);
+                    Type memberType = member is PropertyInfo p ? p.PropertyType : ((FieldInfo)member).FieldType;
+                    object value = ConvertStringToTypeOrCollection(tokens[i + 1], memberType);
+                    SetMemberValue(instance, member, value);
+                }
+                return instance;
+            }
+
+            MemberInfo[] members = targetType
+                .GetMembers(BindingFlags.Instance | BindingFlags.Public)
+                .Where(m => (m is PropertyInfo p && p.GetIndexParameters().Length == 0 && p.SetMethod != null)
+                         || (m is FieldInfo f && !f.IsInitOnly && !f.IsStatic))
+                .OrderBy(m => m.MetadataToken)
+                .ToArray();
+
+            if (tokens.Length != members.Length)
+                throw new FormatException(
+                    $"Struct literal for {targetType.Name} has {tokens.Length} values; expected {members.Length}.");
+
+            for (int i = 0; i < members.Length; i++)
+            {
+                Type memberType = members[i] is PropertyInfo p
+                    ? p.PropertyType
+                    : ((FieldInfo)members[i]).FieldType;
+                object value = ConvertStringToTypeOrCollection(tokens[i], memberType);
+                SetMemberValue(instance, members[i], value);
+            }
+
+            return instance;
+        }
+
+        private static MemberInfo GetMemberIgnoreCase(Type type, string name)
+        {
+            MemberInfo? member = type.GetProperty(name,
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.IgnoreCase);
+            member ??= type.GetField(name,
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.IgnoreCase);
+            return member ?? throw new MissingMemberException($"Member '{name}' not found in {type.Name}.");
         }
 
         private static object CreateEmptyCollection(Type targetType, Type elementType)
@@ -676,7 +806,7 @@ namespace ServerValueModifier.Sections
                 return Guid.Parse(strValue);
 
             if (typeof(IConvertible).IsAssignableFrom(underlying))
-                return Convert.ChangeType(strValue, underlying);
+                return Convert.ChangeType(strValue, underlying, CultureInfo.InvariantCulture);
 
             var ctor = underlying.GetConstructor(new[] { typeof(string) });
             if (ctor != null)

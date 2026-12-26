@@ -41,7 +41,7 @@ namespace ServerValueModifier.HarmonyOverrides
                 if (svmcfg.Raids.RaidEvents.AITypeOverride && svmcfg.Raids.EnableRaids) //Not sure we need to check for this but for sanity and possible mod compat? maybe?
                 {
                     WildSpawnType[] zombies = { WildSpawnType.infectedAssault, WildSpawnType.infectedPmc, WildSpawnType.infectedCivil, WildSpawnType.infectedLaborant };
-                    WildSpawnType[] bosses = { WildSpawnType.bossTagilla, WildSpawnType.bossKilla, WildSpawnType.bossKolontay, WildSpawnType.bossSanitar, WildSpawnType.bossKojaniy, WildSpawnType.bossGluhar, WildSpawnType.bossBoar, WildSpawnType.bossKnight, WildSpawnType.followerBirdEye, WildSpawnType.followerBigPipe, WildSpawnType.bossZryachiy, WildSpawnType.bossBully };
+                    WildSpawnType[] bosses = { WildSpawnType.bossTagilla, WildSpawnType.bossKilla, WildSpawnType.bossKolontay, WildSpawnType.bossSanitar, WildSpawnType.bossKojaniy, WildSpawnType.bossGluhar, WildSpawnType.bossBoar, WildSpawnType.bossKnight, WildSpawnType.followerBirdEye, WildSpawnType.followerBigPipe, WildSpawnType.bossZryachiy, WildSpawnType.bossBully, WildSpawnType.bossWedge };
                     WildSpawnType[] pmcs = { WildSpawnType.pmcBEAR, WildSpawnType.pmcUSEC };
                     Random rnd = new Random();
                     foreach (var location in _locationTable.GetDictionary().Values)
@@ -61,6 +61,7 @@ namespace ServerValueModifier.HarmonyOverrides
                                 case 3: wave.WildSpawnType = zombies[rnd.Next(zombies.Length)]; break;
                                 case 4: wave.WildSpawnType = bosses[rnd.Next(bosses.Length)]; break;
                                 case 5: wave.WildSpawnType = pmcs[rnd.Next(pmcs.Length)]; break;
+                                case 6: wave.WildSpawnType = WildSpawnType.blackDivision; break; //WIP 5.0
                             }
                         }
                     }

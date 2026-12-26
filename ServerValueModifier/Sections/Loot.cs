@@ -15,7 +15,7 @@ namespace ServerValueModifier.Sections
         public void LootSection()
         {
 
-            Locations lootlc = svmconfig.Loot.Locations; // lc = local config, aka greed class
+            Locations lootlc = svmconfig.Loot.Locations; // lc = local config, aka greed/svm model
             Airdrops airlc = svmconfig.Loot.Airdrops;
             //Parsing config, mapname, loose loot and container from config and apply them.
             LootValues(locsloot, "labyrinth", lootlc.Labyrinth.Loose, lootlc.Labyrinth.Container);
@@ -31,11 +31,12 @@ namespace ServerValueModifier.Sections
             LootValues(locsloot, "tarkovstreets", lootlc.Streets.Loose, lootlc.Streets.Container);
             LootValues(locsloot, "sandbox", lootlc.Sandbox.Loose, lootlc.Sandbox.Container);
             LootValues(locsloot, "sandbox_high", lootlc.SandboxHard.Loose, lootlc.SandboxHard.Container);
+            LootValues(locsloot, "icebreaker", lootlc.Icebreaker.Loose, lootlc.Icebreaker.Container);
             //Randomisation of boxes, IIRC if disabled all containers possible would spawn
             locsloot.ContainerRandomisationSettings.Enabled = !svmconfig.Loot.Locations.AllContainers;
             if (svmconfig.Loot.EnableAirdrops)
             {
-                //Certain data we need is stored in location's DB instead of config, thererefore we parse location data and greed config.
+                //Certain data needed is stored in location's DB instead of config
                 AirdropsValues(locsdatabase.Bigmap.Base.AirdropParameters[0], airlc.Bigmap_air, airlc.AirtimeMin, airlc.AirtimeMax, svmconfig.Raids.RaidTime, svmconfig.Raids.EnableRaids);
                 AirdropsValues(locsdatabase.Shoreline.Base.AirdropParameters[0], airlc.Shoreline_air, airlc.AirtimeMin, airlc.AirtimeMax, svmconfig.Raids.RaidTime, svmconfig.Raids.EnableRaids);
                 AirdropsValues(locsdatabase.RezervBase.Base.AirdropParameters[0], airlc.Reserve_air, airlc.AirtimeMin, airlc.AirtimeMax, svmconfig.Raids.RaidTime, svmconfig.Raids.EnableRaids);
@@ -45,7 +46,7 @@ namespace ServerValueModifier.Sections
                 AirdropsValues(locsdatabase.Sandbox.Base.AirdropParameters[0], airlc.Sandbox_air, airlc.AirtimeMin, airlc.AirtimeMax, svmconfig.Raids.RaidTime, svmconfig.Raids.EnableRaids);
                 AirdropsValues(locsdatabase.SandboxHigh.Base.AirdropParameters[0], airlc.Sandbox_air, airlc.AirtimeMin, airlc.AirtimeMax, svmconfig.Raids.RaidTime, svmconfig.Raids.EnableRaids);
                 AirdropsValues(locsdatabase.Woods.Base.AirdropParameters[0], airlc.Woods_air, airlc.AirtimeMin, airlc.AirtimeMax, svmconfig.Raids.RaidTime, svmconfig.Raids.EnableRaids);
-                //This is from the config, we just parse string with container type and it's values from greed config.
+                //This is from the config
                 AirdropContents("mixed", airlc.Mixed);
                 AirdropContents("weaponArmor", airlc.Weapon);
                 AirdropContents("barter", airlc.Barter);

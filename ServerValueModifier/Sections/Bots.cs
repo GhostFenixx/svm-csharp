@@ -31,6 +31,8 @@ namespace ServerValueModifier.Sections
                     }
                 }
             }
+            //Disables goons map rotation if true.
+            bots.GoonSpawnSystem.Enabled = !svmconfig.Bots.AIChance.ForceGoons;
             //Double cycle to go through every location and every boss wave,
             //using switch to sort through boss names to adjust their spawn chances accordingly
             foreach (var loc in locs.GetDictionary().Values)
@@ -53,7 +55,7 @@ namespace ServerValueModifier.Sections
                             }
                             break;
                         case "bossPartisan":
-                            if (loc.Base.Id == "bigmap")
+                            if (loc.Base.Id == "bigmap")//Need to do switch here at this point, TODO
                             {
                                 chances.BossChance = svmconfig.Bots.AIChance.PartisanCustoms;
                                 if (svmconfig.Bots.AIChance.ForcePartisan) //Partisan has some quirky triggers i can't really work with,
@@ -110,6 +112,10 @@ namespace ServerValueModifier.Sections
                             {
                                 chances.BossChance = svmconfig.Bots.AIChance.Tagilla;
                             }
+                            if (loc.Base.Id == "Interchange")
+                            {
+                                chances.BossChance = svmconfig.Bots.AIChance.TagillaInterchange;
+                            }
                             break;
                         case "bossGluhar":
                             chances.BossChance = svmconfig.Bots.AIChance.Glukhar;
@@ -120,13 +126,14 @@ namespace ServerValueModifier.Sections
                         case "bossZryachiy":
                             chances.BossChance = svmconfig.Bots.AIChance.Zryachiy;
                             break;
-                        case "exUsec":
+                        case "exUsecFree":
                             chances.BossChance = svmconfig.Bots.AIChance.Rogue;
                             break;
                         case "bossKnight":
                             if (loc.Base.Id == "bigmap")
                             {
                                 chances.BossChance = svmconfig.Bots.AIChance.Trio;
+                                bots.GoonSpawnSystem.SpawnChance = svmconfig.Bots.AIChance.Trio;
                             }
                             if (loc.Base.Id == "Shoreline")
                             {
@@ -168,7 +175,7 @@ namespace ServerValueModifier.Sections
                             {
                                 chances.BossChance = svmconfig.Bots.AIChance.CultistShoreline;
                             }
-                            if (loc.Base.Id == "Sandbox_High")
+                            if (loc.Base.Id == "Sandbox_high")
                             {
                                 chances.BossChance = svmconfig.Bots.AIChance.CultistGroundZero;
                             }

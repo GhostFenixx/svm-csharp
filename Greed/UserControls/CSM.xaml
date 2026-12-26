@@ -26,9 +26,9 @@
                             </DockPanel>
                         </Expander.Header>
                 <StackPanel Margin="5" IsEnabled="{Binding CSM.EnableCases}">
-                            <DockPanel Margin="5,5,0,5">
+                            <DockPanel>
                                 <TextBlock Text="{DynamicResource MoneyCase}" Width="195" VerticalAlignment="Center" Padding="0,30,0,0"/>
-                                <ui:NumberBox Value="{Binding CSM.Cases.MoneyCase.Width}"  Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}">
+                                <ui:NumberBox Value="{Binding CSM.Cases.MoneyCase.Width}"  Margin="0,0,10,10" Width="80" Style="{StaticResource SizesWidth}">
                                     <ui:NumberBox.Header>
                                         <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
                                     </ui:NumberBox.Header>
@@ -43,139 +43,169 @@
                                     <CheckBox IsChecked="{Binding CSM.Cases.MoneyCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                                 </StackPanel>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource SimpleWallet}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.SimpleWallet.Width}"  Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.SimpleWallet.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.SimpleWallet.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource WZWallet}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.WZWallet.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.WZWallet.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.WZWallet.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel>
+                                <TextBlock Text="{DynamicResource LPWallet}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <ui:NumberBox Value="{Binding CSM.Cases.LPWallet.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
+                                <ui:NumberBox Value="{Binding CSM.Cases.LPWallet.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
+                                <CheckBox IsChecked="{Binding CSM.Cases.LPWallet.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBlock Text="{DynamicResource NutsAndBolts}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.NutsAndBolts.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.NutsAndBolts.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
+                        <CheckBox IsChecked="{Binding CSM.Cases.NutsAndBolts.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBlock Text="{DynamicResource PosterTube}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.PosterTube.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.PosterTube.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
+                        <CheckBox IsChecked="{Binding CSM.Cases.PosterTube.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBlock Text="{DynamicResource PiggyBank}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.PiggyBank.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.PiggyBank.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
+                        <CheckBox IsChecked="{Binding CSM.Cases.PiggyBank.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBlock Text="{DynamicResource ToolBox}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.ToolBox.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.ToolBox.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
+                        <CheckBox IsChecked="{Binding CSM.Cases.ToolBox.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                            </DockPanel>
+                    <DockPanel>
                                 <TextBlock Text="{DynamicResource GrenadeCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.GrenadeCase.Width}"  Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.GrenadeCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.GrenadeCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource ItemsCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ItemsCase.Width}"  Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ItemsCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.ItemsCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource WeaponCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.WeaponCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.WeaponCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.WeaponCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource LuckyScav}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.LuckyScav.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.LuckyScav.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.LuckyScav.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource AmmunitionCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.AmmunitionCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.AmmunitionCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.AmmunitionCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource MagazineCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.MagazineCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.MagazineCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.MagazineCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource DogtagCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.DogtagCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.DogtagCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.DogtagCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource MedicineCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.MedicineCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.MedicineCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.MedicineCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource ThiccItemsCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ThiccItemsCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ThiccItemsCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.ThiccItemsCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource ThiccWeaponCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ThiccWeaponCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ThiccWeaponCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.ThiccWeaponCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource SiccCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.SiccCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.SiccCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.SiccCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource Keytool}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.Keytool.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.Keytool.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.Keytool.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource DocumentsCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.DocumentsCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.DocumentsCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.DocumentsCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource PistolCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.PistolCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.PistolCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.PistolCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource Holodilnick}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.Holodilnick.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.Holodilnick.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.Holodilnick.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource InjectorCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.InjectorCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.InjectorCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.InjectorCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource KeycardHolderCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.KeycardHolderCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.KeycardHolderCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.KeycardHolderCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource GKeychain}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.GKeychain.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.GKeychain.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.GKeychain.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource StreamerCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.StreamerCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
-                                <ui:NumberBox Value="{Binding CSM.Cases.StreamerCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
-                                <CheckBox IsChecked="{Binding CSM.Cases.StreamerCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                        <ui:NumberBox Value="{Binding CSM.Cases.StreamerCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
+                        <CheckBox IsChecked="{Binding CSM.Cases.StreamerCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource ArmorPlateCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ArmorPlateCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.ArmorPlateCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
                                 <CheckBox IsChecked="{Binding CSM.Cases.ArmorPlateCase.Filter}" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
                             </DockPanel>
-                            <DockPanel Margin="5,0,0,5">
+                            <DockPanel >
                                 <TextBlock Text="{DynamicResource KeysCase}" Width="190" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.KeysCase.Width}" Margin="0,0,10,0" Width="80" Style="{StaticResource SizesWidth}"/>
                                 <ui:NumberBox Value="{Binding CSM.Cases.KeysCase.Height}" Width="80" Style="{StaticResource SizesHeight}"/>
@@ -193,7 +223,7 @@
                         <CheckBox  Style="{StaticResource SectionSwitch}" IsChecked="{Binding CSM.EnableSecureCases}"/>
                     </DockPanel>
                 </Expander.Header>
-                <StackPanel IsEnabled="{Binding CSM.EnableSecureCases}" Margin="5">
+                <StackPanel IsEnabled="{Binding CSM.EnableSecureCases}" Margin="10">
                     <DockPanel Margin="5,5,0,5" Height="60">
                         <TextBlock Text="{DynamicResource Alpha}" Width="200" VerticalAlignment="Center" Padding="0,20,0,0"/>
                         <ui:NumberBox Value="{Binding CSM.SecureContainers.Alpha.Width}" Style="{StaticResource SizesWidth}" Width="80" Height="60">
@@ -223,6 +253,21 @@
                         <ui:NumberBox Value="{Binding CSM.SecureContainers.GammaTUE.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
                     </DockPanel>
                     <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource GammaDamaged}" Width="200" VerticalAlignment="Center"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.GammaDamaged.Width}" Style="{StaticResource SizesWidth}" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.GammaDamaged.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource GammaLP}" Width="200" VerticalAlignment="Center"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.GammaLP.Width}" Style="{StaticResource SizesWidth}" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.GammaLP.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource GammaBal}" Width="200" VerticalAlignment="Center"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.GammaBal.Width}" Style="{StaticResource SizesWidth}" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.GammaBal.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
                         <TextBlock Text="{DynamicResource Epsilon}" Width="200" VerticalAlignment="Center"/>
                         <ui:NumberBox Value="{Binding CSM.SecureContainers.Epsilon.Width}" Style="{StaticResource SizesWidth}" Width="80"/>
                         <ui:NumberBox Value="{Binding CSM.SecureContainers.Epsilon.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
@@ -243,10 +288,16 @@
                         <ui:NumberBox Value="{Binding CSM.SecureContainers.WaistPouch.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
                     </DockPanel>
                     <DockPanel Margin="5,0,0,5" Height="35">
+                        <TextBlock Text="{DynamicResource WaistPouchLP}" Width="200" VerticalAlignment="Center"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.WaistPouchLP.Width}" Style="{StaticResource SizesWidth}" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.SecureContainers.WaistPouchLP.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
+                    </DockPanel>
+                    <DockPanel Margin="5,0,0,5" Height="35">
                         <TextBlock Text="{DynamicResource Dev}" Width="200" VerticalAlignment="Center"/>
                         <ui:NumberBox Value="{Binding CSM.SecureContainers.Dev.Width}" Style="{StaticResource SizesWidth}" Width="80"/>
                         <ui:NumberBox Value="{Binding CSM.SecureContainers.Dev.Height}" Style="{StaticResource SizesHeight}" Width="80"/>
                     </DockPanel>
+                    
                 </StackPanel>
             </Expander>
             <Expander>

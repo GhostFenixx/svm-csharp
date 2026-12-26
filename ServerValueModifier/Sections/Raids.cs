@@ -82,7 +82,6 @@ namespace ServerValueModifier.Sections
             //Save quest items on death
             midcore.QuestItems = !svmconfig.Raids.SaveQuestItems;
             locationsdb.Sandbox.Base.RequiredPlayerLevelMax = svmconfig.Raids.SandboxAccessLevel;
-
             if (svmconfig.Raids.NoRunThrough)
             {
                 globals.Configuration.Exp.MatchEnd.SurvivedExpRequirement = 0;
@@ -90,9 +89,32 @@ namespace ServerValueModifier.Sections
             }
             if (svmconfig.Raids.Removelabkey)
             {
-                locationsdb.Laboratory.Base.AccessKeys = [];
+                locationsdb.Laboratory.Base.AccessKeysPvE = [];
+                locationsdb.Laboratory.Base.Access = new(); //5.0 yet another field doing the same? no clue, nuking it.
             }
-                locationsdb.Laboratory.Base.Insurance = svmconfig.Raids.LabInsurance;
+            if (svmconfig.Raids.LabyrinthAccess)
+            {
+                locationsdb.Labyrinth.Base.AccessKeysPvE = [];
+                locationsdb.Labyrinth.Base.Access = new();
+            }
+            if (svmconfig.Raids.DirectLabyrinth)
+            {
+                locationsdb.Labyrinth.Base.Enabled = svmconfig.Raids.DirectLabyrinth;
+                locationsdb.Labyrinth.Base.EnableCoop = svmconfig.Raids.DirectLabyrinth;//Redundant maybe?
+                locationsdb.Labyrinth.Base.IconX = 240;
+                locationsdb.Labyrinth.Base.IconY = 350;
+                locationsdb.Labyrinth.Base.DisabledForScav = true;
+            }
+            if (svmconfig.Raids.IcebreakerAccess)
+            {
+                locationsdb.Icebreaker.Base.AccessKeysPvE = [];
+                locationsdb.Icebreaker.Base.Access = new();
+            }
+            locationsdb.Laboratory.Base.Insurance = svmconfig.Raids.LabInsurance;
+            locationsdb.LaboratoryDark.Base.Insurance = svmconfig.Raids.LabInsurance;
+            locationsdb.LaboratoryEvent.Base.Insurance = svmconfig.Raids.LabInsurance;
+            locationsdb.Labyrinth.Base.Insurance = svmconfig.Raids.LabyrinthInsurance;
+            locationsdb.Icebreaker.Base.Insurance = svmconfig.Raids.IcebreakerInsurance;
             if (svmconfig.Raids.ForceTransitStash)
             {
                 foreach (var level in globals.Configuration.FenceSettings.Levels)
@@ -123,7 +145,7 @@ namespace ServerValueModifier.Sections
                 Vector3 vectorstreets = new Vector3
                 {
                     X = (float)svmconfig.Raids.BTRStreetsTimeMin * 60,
-                    Y = (float)svmconfig.Raids.BTRStreetsTimeMin * 60
+                    Y = (float)svmconfig.Raids.BTRStreetsTimeMax * 60
                 };
                 templateTable.LocationServices.BtrServerSettings.ServerMapBTRSettings["TarkovStreets"].ChanceSpawn = (double)svmconfig.Raids.BTRStreetsChance;
                 templateTable.LocationServices.BtrServerSettings.ServerMapBTRSettings["TarkovStreets"].SpawnPeriod = vectorstreets;
@@ -160,6 +182,11 @@ namespace ServerValueModifier.Sections
             }
             foreach (Location names in locationsdb.GetDictionary().Values)
             {
+                if (svmconfig.Raids.UnlockAllMaps && names.Base.Name != "Icebreaker" && names.Base.Name != "Terminal" && names.Base.Name != "Labyrinth")
+                {
+                    names.Base.LockedByQuest = false;
+                    names.Base.HiddenWhenLockedByQuest = false;
+                }
                 if (svmconfig.Raids.Exfils.DisableTransits)
                 {
                     names.Base.Transits = [];

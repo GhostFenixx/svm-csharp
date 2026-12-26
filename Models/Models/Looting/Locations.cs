@@ -15,72 +15,73 @@
         public LootOnLocations Woods { get; set; }
         public LootOnLocations Labyrinth { get; set; }
         public LootOnLocations FactoryNight { get; set; }
+        public LootOnLocations Icebreaker { get; set; }
         public bool AllContainers { get; set; }
         public Locations()
         {
             Streets = new LootOnLocations()
             {
-                Loose = 3,
+                Loose = 1,
                 Container = 1
             };
             Sandbox = new LootOnLocations()
             {
-                Loose = 2.8,
+                Loose = 1,
                 Container = 1
             };
             SandboxHard = new LootOnLocations()
             {
-                Loose = 2.8,
+                Loose = 1,
                 Container = 1
             };
             Lighthouse = new LootOnLocations()
             {
-                Loose = 2.8,
+                Loose = 1,
                 Container = 1
             };
             Bigmap = new LootOnLocations()
             {
-                Loose = 2.5,
+                Loose = 1,
                 Container = 1
             };
             Interchange = new LootOnLocations()
             {
-                Loose = 2.8,
+                Loose = 1,
                 Container = 1
             };
             FactoryDay = new LootOnLocations()
             {
-                Loose = 3.5,
+                Loose = 1,
                 Container = 1
             };
             Laboratory = new LootOnLocations()
             {
-                Loose = 2.8,
+                Loose = 1,
                 Container = 1
             };
             Shoreline = new LootOnLocations()
             {
-                Loose = 3.7,
+                Loose = 1,
                 Container = 1
             };
             Reserve = new LootOnLocations()
             {
-                Loose = 2.9,
+                Loose = 1,
                 Container = 1
             };
             Woods = new LootOnLocations()
             {
-                Loose = 1.9,
+                Loose = 1,
                 Container = 1
             };
             FactoryNight = new LootOnLocations()
             {
-                Loose = 3.5,
+                Loose = 1,
                 Container = 1
             };
             Labyrinth = new LootOnLocations()
             {
-                Loose = 3,
+                Loose = 1,
                 Container = 1
             };
         }

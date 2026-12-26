@@ -2,8 +2,8 @@
 {
     public class Fleamarket : Clamper
     {
-        public bool EnableFleaConditions { get; set; }
-        public bool EnablePlayerOffers { get; set; }
+        public bool EnableFleaConditions { get; set => SetProperty(ref field, value); }
+        public bool EnablePlayerOffers { get; set => SetProperty(ref field, value); }
         public bool FleaFIR { get; set; }
         public bool FleaNoFIRSell { get; set; }
         public bool EventOffers { get; set; }
@@ -12,7 +12,7 @@
         public bool OverrideOffers { get; set; }
         public int FleaMarketLevel { get; set => SetClamped(ref field, value, 0, 100); } = 15;
         public bool DisableBSGList { get; set; }
-        public bool EnableFleamarket { get; set; }
+        public bool EnableFleamarket { get; set => SetProperty(ref field, value); }
         public double Sell_mult { get; set => SetClamped(ref field, value, 0.01, 100); } = 1.24;
         public int Tradeoffer_max { get; set => SetClamped(ref field, value, 0, 60); } = 1;
         public double Rep_loss { get; set => SetClamped(ref field, value, 0, 10); } = 0.03;

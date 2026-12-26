@@ -23,7 +23,7 @@ namespace ServerValueModifier.Sections
         public void HideoutSection()
         {
             // Init
-            Prestige prestige = templateTable.Prestige;
+            //Prestige prestige = templateTable.Prestige;
             //
             hideoutTable.Qte[0].Results[0].RewardEffects[0].Time = svmconfig.Hideout.MusclePainTime * 60;    //.Results[0].RewardEffects[0].Time = svmconfig.Hideout.MusclePainTime * 60;
             hideoutTable.Settings.GeneratorFuelFlowRate *= svmconfig.Hideout.FuelConsumptionRate;
@@ -140,7 +140,7 @@ namespace ServerValueModifier.Sections
                     production.ProductionTime = 2;
                 }
                 //Hideout's Scav case 'crafts' price multiplier
-                if (production.Requirements[0].TemplateId == "5449016a4bdc2d6f028b456f" || production.Requirements[0].TemplateId == "5449016a4bdc2d6f028b456f" || production.Requirements[0].TemplateId == "5449016a4bdc2d6f028b456f")
+                if (production.Requirements[0].TemplateId == ItemTpl.MONEY_ROUBLES || production.Requirements[0].TemplateId == ItemTpl.MONEY_DOLLARS || production.Requirements[0].TemplateId == ItemTpl.MONEY_EUROS)
                 {
                     production.Requirements[0].Count = (int)(production.Requirements[0].Count * svmconfig.Hideout.ScavCasePrice);
                 }
@@ -212,80 +212,8 @@ namespace ServerValueModifier.Sections
             globals.Configuration.Health.Effects.Regeneration.Energy = svmconfig.Hideout.Regeneration.EnergyRegen;
             globals.Configuration.Health.Effects.Regeneration.Hydration = svmconfig.Hideout.Regeneration.HydrationRegen;
 
-            //Prestige
-            //if (svmconfig.Prestige.EnablePrestige)
-            //{
-            //    PrestigeElement Rewriter = new();
-            //    foreach (PrestigeElement elem in prestige.Elements)
-            //    {
-            //        Rewriter = _cloner.Clone(elem);
-            //        Rewriter.Conditions.Clear();
-            //        foreach (var condition in elem.Conditions)
-            //        {
-            //            if (condition.ConditionType.Equals("Level"))
-            //            {
-            //                condition.Value = svmconfig.Prestige.PrestigeLevel;
-            //                Rewriter.Conditions.Add(condition);
-            //            }
-            //            if (svmconfig.Hideout.Prestige && condition.ConditionType.Equals("HideoutArea"))
-            //            {
-            //                condition.Value = 0;
-            //            }
-            //            if (condition.Target != null)//Love them null checks
-            //            {
-            //                if (condition.Target.Item == "Strength" && svmconfig.Hideout.PrestigeStrength != 0)
-            //                {
-            //                    condition.Value = svmconfig.Hideout.PrestigeStrength;
-            //                    Rewriter.Conditions.Add(condition);
-            //                }
-            //                if (condition.Target.Item == "Endurance" && svmconfig.Hideout.PrestigeEndurance != 0)
-            //                {
-            //                    condition.Value = svmconfig.Hideout.PrestigeEndurance;
-            //                    Rewriter.Conditions.Add(condition);
-            //                }
-            //                if (condition.Target.Item == "Charisma" && svmconfig.Hideout.PrestigeCharisma != 0)
-            //                {
-            //                    condition.Value = svmconfig.Hideout.PrestigeCharisma;
-            //                    Rewriter.Conditions.Add(condition);
-            //                }
-            //                if (condition.ConditionType == "HasItem" && svmconfig.Hideout.PrestigeCurrency != 0) //(condition.Target.Item == "5449016a4bdc2d6f028b456f") By weird circumstance i can't select it this way, so the only solution would be using "conditionType": "HasItem" in hopes no other mod touches prestige.
-            //                {
-            //                    condition.Value = svmconfig.Hideout.PrestigeCurrency;
-            //                    Rewriter.Conditions.Add(condition);
-            //                }
-            //                if (!svmconfig.Hideout.PrestigeCollector && condition.Target.Item == "5c51aac186f77432ea65c552")
-            //                {
-            //                    Rewriter.Conditions.Add(condition);
-
-            //                }
-            //                if (!svmconfig.Hideout.PrestigeNewBeginnings && condition.Target.Item == "6842f121c033d3512e2682d2")
-            //                {
-            //                    Rewriter.Conditions.Add(condition);
-            //                }
-            //            }
-
-            //        }
-            //        elem.Conditions = Rewriter.Conditions;
-
-            //        //if (condstoremove != null)
-            //        //{
-            //        //    logger.Warning("Quest Deletion");
-            //        //    foreach (var item in condstoremove)
-            //        //    {
-            //        //        elem.Conditions.Remove(item);
-            //        //    }
-            //        //    condstoremove = [];
-            //        //    // You know, this is pretty dumb, could be completely avoided doing, just makes so nano-optimisation for checking extra IDs that will never happen to encounter thru the list it's laughable
-            //        //    // it would make sense IF i separated prestige levels and changes inbetween them, but i did not, but hey, something for you - random reader - to peek in.
-            //        //}
-            //    }
-                PrestigeTransferEdit(prestige.Elements[0].TransferConfigs, svmconfig.Prestige.FirstPrestige.Height, svmconfig.Prestige.FirstPrestige.Skills, svmconfig.Prestige.FirstPrestige.Mastery, svmconfig.Prestige.FirstPrestige.Filter);
-                PrestigeTransferEdit(prestige.Elements[1].TransferConfigs, svmconfig.Prestige.SecondPrestige.Height, svmconfig.Prestige.SecondPrestige.Skills, svmconfig.Prestige.SecondPrestige.Mastery, svmconfig.Prestige.SecondPrestige.Filter);
-                PrestigeTransferEdit(prestige.Elements[2].TransferConfigs, svmconfig.Prestige.ThirdPrestige.Height, svmconfig.Prestige.ThirdPrestige.Skills, svmconfig.Prestige.ThirdPrestige.Mastery, svmconfig.Prestige.ThirdPrestige.Filter);
-                PrestigeTransferEdit(prestige.Elements[3].TransferConfigs, svmconfig.Prestige.FourthPrestige.Height, svmconfig.Prestige.FourthPrestige.Skills, svmconfig.Prestige.FourthPrestige.Mastery, svmconfig.Prestige.FourthPrestige.Filter);
-            //}
             //Removing passive bonuses for Health/Energy/Hydration regeneration.
-            if (svmconfig.Hideout.RemoveConstructionsRequirements || svmconfig.Hideout.RemoveSkillRequirements || svmconfig.Hideout.RemoveTraderLevelRequirements || svmconfig.Hideout.RemoveConstructionsFIRRequirements)
+            if (svmconfig.Hideout.Regeneration.HideoutHydration || svmconfig.Hideout.Regeneration.HideoutEnergy || svmconfig.Hideout.Regeneration.HideoutHealth)
             {
                 foreach (HideoutArea area in hideoutTable.Areas)
                 {
@@ -308,16 +236,6 @@ namespace ServerValueModifier.Sections
                         }
                     }
                 }
-            }
-        }
-        public void PrestigeTransferEdit(TransferConfigs edit, int height, int skills, int mastery, bool filter)
-        {
-            edit.StashConfig.XCellCount = height;
-            edit.SkillConfig.TransferMultiplier = (double)(skills / 100);
-            edit.MasteringConfig.TransferMultiplier = (double)(mastery / 100);
-            if (filter)
-            {
-                edit.StashConfig.Filters.IncludedItems = ["54009119af1c881c07000029"];
             }
         }
         //public void PrestigeSkillEdit(prestige prestige, int skills, int mastery, bool filter)

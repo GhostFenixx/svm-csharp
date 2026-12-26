@@ -167,7 +167,9 @@ namespace Greed
                 {
                     if (CheckName())
                     {
-                        string rawJSON = JsonSerializer.Serialize((MainClass.MainConfig)DataContext, new JsonSerializerOptions() {Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,  WriteIndented = true });
+                        var data = (MainClass.MainConfig)DataContext;
+                        data.PresetVersion = 50;
+                        string rawJSON = JsonSerializer.Serialize(data, new JsonSerializerOptions() {Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,  WriteIndented = true });
                         string filepath = Path.Combine( presetsFolder, string.IsNullOrEmpty(Presets.Text) ? "Noname.json" : Presets.Text + ".json");
                         File.WriteAllText(filepath, rawJSON, Encoding.UTF8);
                         ToList();
@@ -233,7 +235,15 @@ namespace Greed
         private void LoadJson()
         {
             using var stream = File.OpenRead(Path.Combine(presetsFolder, Presets.Text + ".json"));
-            DataContext = JsonSerializer.Deserialize<MainClass.MainConfig>(stream);
+            var data = JsonSerializer.Deserialize<MainClass.MainConfig>(stream);
+            if (data.PresetVersion >= 50)
+            {
+                DataContext = data;
+            }
+            else
+            {
+                throw new InvalidDataException();
+            }
         }
 
         private void LoadFunc()
@@ -243,6 +253,7 @@ namespace Greed
                 LoadJson();//Horrible solution - the issue is: Converters and MVVM maximum/minimums bugging out the parsed values, therefore to properly apply them - i need to reload DataContext twice.
                 LoadJson();//Possible solution was nulling DataContext, however it cause application to hang for 3-5 seconds, unacceptable. Previous solution was loading whole LoadFunc, causing messages to show up twice.
                            //May coding dieties mercy me
+                           //UPD: Soon, very soon, i'm gonna finish with clampers, get rid of xaml limiters and double loading will be gone. TODO
             }
             catch (FileNotFoundException)
             {
@@ -257,6 +268,11 @@ namespace Greed
             catch (AccessViolationException)
             {
                 Popup Message = new((string)Application.Current.FindResource("NoAccess"));
+                Message.ShowDialog();
+            }
+            catch (InvalidDataException)
+            {
+                Popup Message = new((string)Application.Current.FindResource("OutdatedPreset"));
                 Message.ShowDialog();
             }
             catch

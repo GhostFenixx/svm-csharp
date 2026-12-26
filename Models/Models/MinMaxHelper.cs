@@ -23,7 +23,15 @@ namespace Greed.Models
             }
             remove => _propertyChanged -= value;
         }
-
+        //Well, thanks to vibeslop i have to come up with bandaid one after another, since we inherit Clamper - bool bindings i used to stop responding properly, such as certain switches or section enablers.
+        //Although it's most likely WPF/Microslop to blame
+        protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string? name = null)
+        {
+            if (EqualityComparer<T>.Default.Equals(field, value)) return false;
+            field = value;
+            OnPropertyChanged(name);
+            return true;
+        }
         protected void OnPropertyChanged([CallerMemberName] string? name = null)
             => _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 

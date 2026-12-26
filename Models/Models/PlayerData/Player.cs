@@ -3,8 +3,10 @@
     public class Player
     {
         public bool EnableFatigue { get; set; }
-        public Stats PMCStats { get; set; }
+        public Stats PMCStats { get; set; } 
         public CharXP CharXP { get; set; }
+
+        public XPEditions XPEditions { get; set; }
         public RaidMult RaidMult { get; set; }
         public bool EnableStats { get; set; }
         public Skills Skills { get; set; }
@@ -25,6 +27,7 @@
         public double RegenStaminaLegs { get; set; } = 4.5;
         public double RegenStaminaHands { get; set; } = 2.1;
         public int JumpConsumption { get; set; } = 14;
+        public int SprintConsumption { get; set; } = 4;
         public int LayToStand { get; set; } = 20;
         public int CrouchToStand { get; set; } = 11;
         public double Standing { get; set; } = 1;

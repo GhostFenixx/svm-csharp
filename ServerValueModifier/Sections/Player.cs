@@ -69,10 +69,11 @@ namespace ServerValueModifier.Sections
                 globals.Configuration.Stamina.Capacity = Config.Player.MaxStaminaLegs;
                 globals.Configuration.Stamina.BaseRestorationRate = Config.Player.RegenStaminaLegs;
                 globals.Configuration.Stamina.JumpConsumption = Config.Player.JumpConsumption;
+                globals.Configuration.Stamina.SprintDrainRate = Config.Player.SprintConsumption;
 
                 Vector3 vectorstand = new Vector3//TODO: somehow alter all 3 fields properly.
                 {
-                    X = (float)Config.Player.LayingDown,
+                    X = (float)Config.Player.LayToStand,
                     Y = 20,
                     Z = 0,
                 };

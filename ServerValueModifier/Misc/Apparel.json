@@ -1,0 +1,366 @@
+{
+  "apparelupper": [
+    {
+      "upperuid": "66a259bc0080c7eb925db101",
+      "traderkituid": "66a259bc0080c7eb925db102",
+      "body": "66546f823b51a4d21e0d17d7",
+      "hands": "6654957791883f6c9f0f1f50",
+      "name": "Cultist jacket",
+      "description": "SVM's Unheard Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db103",
+      "traderkituid": "66a259bc0080c7eb925db104",
+      "body": "5e4bb3ee86f77406975c934e",
+      "hands": "5e4bb49586f77406a313ec5a",
+      "name": "Russia jacket",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db105",
+      "traderkituid": "66a259bc0080c7eb925db106",
+      "body": "5fd22d311add82653b5a704c",
+      "hands": "5fd7901bdd870108a754c0e6",
+      "name": "UnderTarmor jacket",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db107",
+      "traderkituid": "66a259bc0080c7eb925db108",
+      "body": "618d1af10a5a59657e5f56f3",
+      "hands": "6197aca964ae5436d76c1f98",
+      "name": "Old parka (Yellow)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db109",
+      "traderkituid": "66a259bc0080c7eb925db110",
+      "body": "5cc2e59214c02e000f16684e",
+      "hands": "5cc2e68f14c02e28b47de290",
+      "name": "Ragged vest (Blue)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db111",
+      "traderkituid": "66a259bc0080c7eb925db112",
+      "body": "5e9da1d086f774054a667134",
+      "hands": "5e9da2dd86f774054e7d0f63",
+      "name": "Motorcycle jacket (White)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db113",
+      "traderkituid": "66a259bc0080c7eb925db114",
+      "body": "619238266c614e6d15792bca",
+      "hands": "618cf9540a5a59657e5f5677",
+      "name": "Leather jacket",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db115",
+      "traderkituid": "66a259bc0080c7eb925db116",
+      "body": "5fd1eb3fbe3b7107d66cb645",
+      "hands": "5fd78fe9e3bfcf6cab4c9f54",
+      "name": "Hunting jacket",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db117",
+      "traderkituid": "66a259bc0080c7eb925db118",
+      "body": "5cde9f337d6c8b0474535da8",
+      "hands": "5cde9fff7d6c8b647a3769b1",
+      "name": "Old parka (Beige)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db119",
+      "traderkituid": "66a259bc0080c7eb925db120",
+      "body": "67ac86f8a6749cd1690ae1dd",
+      "hands": "67ac8728e4d14ccd6005de88",
+      "name": "Mutkevich t-shirt (Black)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db121",
+      "traderkituid": "66a259bc0080c7eb925db122",
+      "body": "67ac870e5d717b44c00a0c94",
+      "hands": "67ac873d5d717b44c00a0c96",
+      "name": "Mutkevich t-shirt (White)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db123",
+      "traderkituid": "66a259bc0080c7eb925db124",
+      "body": "67ac7eeba6749cd1690ae1d7",
+      "hands": "67ac81ab5f7251f49d0e9b0d",
+      "name": "SBEU Mosquito t-shirt (Coyote)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db125",
+      "traderkituid": "66a259bc0080c7eb925db126",
+      "body": "67ac7f135f7251f49d0e9b0b",
+      "hands": "67ac81fd5d717b44c00a0c8e",
+      "name": "SBEU Mosquito t-shirt (Olive)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db127",
+      "traderkituid": "66a259bc0080c7eb925db128",
+      "body": "67ac7f295d717b44c00a0c8c",
+      "hands": "67ac8233a6749cd1690ae1db",
+      "name": "Fucker & Motherfucker t-shirt",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db129",
+      "traderkituid": "66a259bc0080c7eb925db130",
+      "body": "67ac7f3ca6749cd1690ae1d9",
+      "hands": "67ac82465f7251f49d0e9b0f",
+      "name": "Saiga t-shirt",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db131",
+      "traderkituid": "66a259bc0080c7eb925db132",
+      "body": "685d07f8c18489365003668c",
+      "hands": "685d08a741b02568210760ca",
+      "name": "Hawaii 03",
+      "description": "SVM's BattlePass 1 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db133",
+      "traderkituid": "66a259bc0080c7eb925db134",
+      "body": "68be877aaf253218c00ebba9",
+      "hands": "68be884813febe37b20e7e09",
+      "name": "Hawaii 02",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db135",
+      "traderkituid": "66a259bc0080c7eb925db136",
+      "body": "6847e338c9626d92b40d2789",
+      "hands": "6847e7ec93e9ca7c5b08fcea",
+      "name": "Hawaii 01",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db137",
+      "traderkituid": "66a259bc0080c7eb925db138",
+      "body": "6a71de33e76602c58b0038c5",
+      "hands": "6a71e5708ee2f36ca80da921",
+      "name": "Champion Scourge upper",
+      "description": "SVM's BattlePass 3 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db139",
+      "traderkituid": "66a259bc0080c7eb925db140",
+      "body": "6a720977e76602c58b0038ec",
+      "hands": "6a7209bfab6fee1bb40eb5c5",
+      "name": "USEC QILO Hawaii 01",
+      "description": "SVM's BattlePass 3 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db141",
+      "traderkituid": "66a259bc0080c7eb925db142",
+      "body": "69cf8e0e7eaa38bd2407047b",
+      "hands": "69cf8f10d5a512d1830f1c98",
+      "name": "Rash guard (Boomba)",
+      "description": "SVM's BattlePass 2 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db143",
+      "traderkituid": "66a259bc0080c7eb925db144",
+      "body": "69cf8e57b2dc32a22007c12b",
+      "hands": "69cf8f8d2aa615fbd401e8bd",
+      "name": "Rash guard (Prepare for War)",
+      "description": "SVM's BattlePass 2 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db145",
+      "traderkituid": "66a259bc0080c7eb925db146",
+      "body": "69cf8e8d2aa615fbd401e8b8",
+      "hands": "69cf8fe5596291dd3805767c",
+      "name": "Rash guard (Blue Raven)",
+      "description": "SVM's BattlePass 2 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db147",
+      "traderkituid": "66a259bc0080c7eb925db148",
+      "body": "69cf8ea6e15d6dfd4c0d1d98",
+      "hands": "69cf9008bf01912d7909c43b",
+      "name": "Rash guard (Gray Raven)",
+      "description": "SVM's BattlePass 2 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db149",
+      "traderkituid": "66a259bc0080c7eb925db150",
+      "body": "6a720793b13bd9284a03e077",
+      "hands": "6a72082049a67ff80b08d085",
+      "name": "QILO Topographic Blue",
+      "description": "SVM's BattlePass 3 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db151",
+      "traderkituid": "66a259bc0080c7eb925db152",
+      "body": "6a7207abacdd524b380351b6",
+      "hands": "6a7207dfb5fc03f68109f9b5",
+      "name": "QILO Topographic Green",
+      "description": "SVM's BattlePass 3 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db153",
+      "traderkituid": "66a259bc0080c7eb925db154",
+      "body": "6a720960acdd524b380351bc",
+      "hands": "6a72099ea326354ca90b1ec9",
+      "name": "BEAR QILO Hawaii Leto",
+      "description": "SVM's BattlePass 3 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db155",
+      "traderkituid": "66a259bc0080c7eb925db156",
+      "body": "6a720977e76602c58b0038ec",
+      "hands": "6a7209bfab6fee1bb40eb5c5",
+      "name": "USEC QILO Blue Choco Chip",
+      "description": "SVM's BattlePass 3 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db157",
+      "traderkituid": "66a259bc0080c7eb925db158",
+      "body": "69ce82c51f77d6bab30376a3",
+      "hands": "69ce83095294cce6e30adde6",
+      "name": "USEC Alone in Woods",
+      "description": "SVM's BattlePass 3 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db159",
+      "traderkituid": "66a259bc0080c7eb925db160",
+      "body": "68bc2cd56e187357d10932ed",
+      "hands": "68bc2ee3f90f9465d4062508",
+      "name": "Skeleton longsleeve (Black)",
+      "description": "SVM's BattlePass 2 Clothing"
+    },
+    {
+      "upperuid": "66a259bc0080c7eb925db161",
+      "traderkituid": "66a259bc0080c7eb925db162",
+      "body": "68bc2ce992326cea6703ee9f",
+      "hands": "68bc2ef6d988da9e98031997",
+      "name": "Skeleton longsleeve (Green)",
+      "description": "SVM's BattlePass 2 Clothing"
+    }
+  ],
+  "apparellower": [
+    {
+      "loweruid": "66a259bc0080c7eb925dc249",
+      "traderkituid": "66a259bc0080c7eb925dc250",
+      "feet": "6193be546e5968395b260157",
+      "name": "Jogging pants (Dark Blue)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc251",
+      "traderkituid": "66a259bc0080c7eb925dc252",
+      "feet": "61922589bb2cea6f7a22d964",
+      "name": "Cargo pants (Flecktarn)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc253",
+      "traderkituid": "66a259bc0080c7eb925dc254",
+      "feet": "637df25a1e688345e1097bd4",
+      "name": "Jeans with knee-pads",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc255",
+      "traderkituid": "66a259bc0080c7eb925dc256",
+      "feet": "5f5e410c6bdad616ad46d60b",
+      "name": "Sweatpants (Gray)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc257",
+      "traderkituid": "66a259bc0080c7eb925dc258",
+      "feet": "5f5e41576760b4138443b344",
+      "name": "Skinny jeans (Black)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc259",
+      "traderkituid": "66a259bc0080c7eb925dc260",
+      "feet": "5f5e41366760b4138443b343",
+      "name": "Hunting pants",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc261",
+      "traderkituid": "66a259bc0080c7eb925dc262",
+      "feet": "5df8a15186f77412640e2e6a",
+      "name": "Cargo pants (Black)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc263",
+      "traderkituid": "66a259bc0080c7eb925dc264",
+      "feet": "5cc2e5d014c02e15d53d9c03",
+      "name": "Faded jeans",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc265",
+      "traderkituid": "66a259bc0080c7eb925dc266",
+      "feet": "5cde9fb87d6c8b0474535da9",
+      "name": "Cargo pants (Olive)",
+      "description": "SVM's Scav Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc267",
+      "traderkituid": "66a259bc0080c7eb925dc268",
+      "feet": "67ab1543755a9402da0011a2",
+      "name": "USEC K4 (Dark Olive)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc269",
+      "traderkituid": "66a259bc0080c7eb925dc270",
+      "feet": "67ab1556508ee9b6440e9c62",
+      "name": "USEC K4 (Green)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc271",
+      "traderkituid": "66a259bc0080c7eb925dc272",
+      "feet": "67ab1570fe82855dcc0f2aec",
+      "name": "USEC K4 (Timber Brown)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc273",
+      "traderkituid": "66a259bc0080c7eb925dc274",
+      "feet": "67ab0b06755a9402da001199",
+      "name": "BEAR Paladin (Coyote)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc275",
+      "traderkituid": "66a259bc0080c7eb925dc276",
+      "feet": "67ab0b16755a9402da00119b",
+      "name": "BEAR Paladin (Ranger Green)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc277",
+      "traderkituid": "66a259bc0080c7eb925dc278",
+      "feet": "67ab0b27755a9402da00119d",
+      "name": "BEAR Paladin (Tactical Olive)",
+      "description": "SVM's BattlePass 0 Clothing"
+    },
+    {
+      "loweruid": "66a259bc0080c7eb925dc278",
+      "traderkituid": "66a259bc0080c7eb925dc279",
+      "feet": "69ce82ea53833bcd2f012b50",
+      "name": "USEC Alone in Woods",
+      "description": "SVM's BattlePass 2 Clothing"
+    }
+  ]
+}
