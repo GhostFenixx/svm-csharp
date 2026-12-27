@@ -536,7 +536,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, MalecSP, Kiriko, Bidd
  <System:String x:Key="ExpireThreshold">Створити нові пропозиції, якщо минулих побільшало:</System:String>
     <System:String x:Key="BundleOfferChance">Шанс того що пропозиція буде з пачкою предметів (у %):</System:String>
     <System:String x:Key="BarterChance">Шанс того що пропозиція буде бартерна (у %):</System:String>
-    <System:String x:Key="TieredFlea">Ввимкнути рівневу барахолку</System:String>
+    <System:String x:Key="TieredFlea">Рівнева барахолка</System:String>
     <!--CSM Section-->
  <System:String x:Key="Cases">Контейнери</System:String>
  <System:String x:Key="RemoveFilters">Видалити фільтри</System:String>

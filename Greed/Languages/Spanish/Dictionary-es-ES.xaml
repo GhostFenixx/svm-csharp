@@ -555,7 +555,7 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <System:String x:Key="ExpireThreshold">Generar nuevas ofertas si las antiguas sobrepasan:</System:String>
  <System:String x:Key="BundleOfferChance">Probabilidad de que la oferta sea un paquete en %:</System:String>
     <System:String x:Key="BarterChance">Probabilidad de que una oferta sea un intercambio ( % ):</System:String>
-    <System:String x:Key="TieredFlea">Desactiva el mercadillo por niveles</System:String>
+    <System:String x:Key="TieredFlea">Mercadillo por niveles</System:String>
     <!--CSM Section-->
  <System:String x:Key="Cases">Contenedores</System:String>
  <System:String x:Key="RemoveFilters">Sin restricciones</System:String>

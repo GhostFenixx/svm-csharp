@@ -599,7 +599,7 @@ Something went wrong, is there incorrect type in the field or it is empty?</Syst
  <System:String x:Key="ExpireThreshold">Generate new offers if the expired offers are more than:</System:String>
     <System:String x:Key="BundleOfferChance">Chance for items to appear as a bundle (in %):</System:String>
     <System:String x:Key="BarterChance">Chance for offer to be a barter one (in %):</System:String>
-    <System:String x:Key="TieredFlea">Disable tiered flea</System:String>
+    <System:String x:Key="TieredFlea">Tiered flea</System:String>
     <!--CSM Section-->
  <System:String x:Key="Cases">Cases</System:String>
  <System:String x:Key="RemoveFilters">Remove Filters</System:String>

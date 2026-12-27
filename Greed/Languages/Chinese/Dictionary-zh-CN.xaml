@@ -601,7 +601,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
     <System:String x:Key="ExpireThreshold">过期报价超过此数量时生成新报价::</System:String>
     <System:String x:Key="BundleOfferChance">物品打包报价出售 概率(百分比):</System:String>
     <System:String x:Key="BarterChance">以物易物 概率(%):</System:String>
-    <System:String x:Key="TieredFlea">移除 跳蚤市场分级</System:String>
+    <System:String x:Key="TieredFlea">跳蚤市场分级</System:String>
     <!--CSM Section-->
  <System:String x:Key="Cases">容器 / 箱子</System:String>
  <System:String x:Key="RemoveFilters">移除限制</System:String>

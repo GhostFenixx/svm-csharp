@@ -413,7 +413,7 @@
                     </DockPanel>
                 </Expander.Header>
                 <StackPanel IsEnabled="{Binding Raids.ForceSeason}" Margin="5">
-                    <TextBlock Text="{DynamicResource Season}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="{DynamicResource Season}" Foreground="RoyalBlue" VerticalAlignment="Center" Margin="0,0,10,0"/>
                     <ComboBox Foreground ="White" Width="200" x:Name="WeatherBox" SelectedIndex="{Binding Raids.Season, Mode=TwoWay}" SelectedValuePath="Content" Cursor="">
                         <ComboBoxItem Content="{DynamicResource Summer}"/>
                         <ComboBoxItem Content="{DynamicResource Autumn}"/>

@@ -554,7 +554,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="ExpireThreshold">만료된 매물이 n개 이상일 경우 새 매물 생성 :</System:String>
  <System:String x:Key="BundleOfferChance">아이템이 묶음으로 등장할 확률 (%):</System:String>
     <System:String x:Key="BarterChance">물물교환 매물이 생성될 확률 (%):</System:String>
-    <System:String x:Key="TieredFlea">티어별 플리마켓 비활성화</System:String>
+    <System:String x:Key="TieredFlea">플리마켓</System:String>
  <!--CSM Section-->
  <System:String x:Key="Cases">보관함 크기 설정</System:String>
  <System:String x:Key="RemoveFilters">필터 제거</System:String>
