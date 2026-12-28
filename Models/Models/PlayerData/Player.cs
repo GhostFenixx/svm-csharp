@@ -29,7 +29,7 @@
         public double RegenStaminaHands { get; set; } = 2.1;
         public int JumpConsumption { get; set; } = 14;
         public int SprintConsumption { get; set; } = 4;
-        public int LayToStand { get; set; } = 20;
+        public int LayToStand { get; set; } = 10;
         public int CrouchToStand { get; set; } = 11;
         public double Standing { get; set; } = 1;
         public double LayingDown { get; set; } = 0.15;

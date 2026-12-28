@@ -32,7 +32,7 @@ KMC - Reuploading the mod onto the SPT website.
 Volcano - Oddba representative of SVM
 Nexus4880 - Creator of 'Hide Special Icon' Plugin for Case Space Manager
 Fire Hawk, Z3R0, RakTheGoose, Morgan, Assassin, Tabi - Testers, feedback
-G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, BiddinWar, BushTail, RepublicanJesus - Donations
+G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, BiddinWar, BushTail, RepublicanJesus, Tinhead_Ausf_B - Donations
 Localisation:
 Korean - 루퍼, 고라니
 Ukrainian - celebrutu
@@ -97,6 +97,7 @@ Most likely Server and Launcher are not located within same folder as the game</
  <System:String xml:space="preserve" x:Key="ApplyFailedUnknown">Action is canceled.
 Something went wrong, is there incorrect type in the field or it is empty?</System:String>
  <!--Popup Windows responses-->
+    <System:String x:Key="ResetSectionConfirm">Are you sure you want to reset the currently selected section to defaults?</System:String>
     <System:String x:Key="InstallPluginComplete">HideSpecialIconGrids.dll was successfully installed in your \BepInEx\plugins folder.</System:String>
  <System:String x:Key="InstallPluginFailed">Installation failed, couldn't find \BepInEx\plugins folder.</System:String>
     <System:String x:Key="InstallationAlreadyDone">HideSpecialIconGrids.dll already exist in your \BepInEx\plugins folder, installation cancelled.</System:String>

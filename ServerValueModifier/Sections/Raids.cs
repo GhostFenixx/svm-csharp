@@ -243,11 +243,11 @@ namespace ServerValueModifier.Sections
         {
             exit.PassageRequirement = RequirementState.None;
             exit.ExfiltrationType = ExfiltrationType.Individual;
-            exit.Id = null;
+            exit.Id = "";
             exit.Count = 0;
             exit.PlayersCount = 0;
             exit.RequirementTip = "Free Exit";
-            exit.RequiredSlot = null;
+            exit.RequiredSlot = EquipmentSlots.FirstPrimaryWeapon;
         }
         public void PaidCoopDetails(Exit exit)
         {

@@ -7,8 +7,8 @@ namespace Greed.Models.ScavData
         public SCAVPockets SCAVPockets { get; set; }
         public bool HostileBosses { get; set; }
         public bool FriendlyBosses { get; set; }
-        public double CarBaseStanding { get; set; } = 0.25;
-        public int ScavTimer { get; set; } = 900;
+        public double CarBaseStanding { get; set; } = 0.2;
+        public int ScavTimer { get; set; } = 1500;
         public bool ScavCustomPockets { get; set; }
         public bool ScavLab { get; set; }
         public bool FriendlyScavs { get; set; }

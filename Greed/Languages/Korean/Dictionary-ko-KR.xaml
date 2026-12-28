@@ -31,7 +31,7 @@ BattleStateGames - 해당 아이콘들을 만든 회사.
 KMC - SPT 웹사이트에 모드 재업로드.
 Nexus4880 - 케이스 크기 설정용 'Hide Special Icon' 플러그인 제작자
 Fire Hawk, Z3R0, RakTheGoose, Morgan, Assassin, Tabi - 테스터, 피드백 제공
-G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus - Donations - 기부자
+G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus, Tinhead_Ausf_B  - Donations - 기부자
 현지화:
 한국어 - 루퍼, 고라니
 우크라이나어 - celebrutu
@@ -68,6 +68,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String xml:space="preserve" x:Key="ApplyFailedUnknown">작업이 취소되었습니다.
 문제가 발생했습니다. 필드에 잘못된 유형이 있거나 비어 있나요?</System:String>
  <!--Popup Windows responses-->
+    <System:String x:Key="ResetSectionConfirm">현재 선택한 섹션을 기본값으로 초기화하시겠습니까?？</System:String>  <!-- Machine translated --> 
     <System:String x:Key="InstallPluginComplete">HideSpecialIconGrids.dll이 \BepInEx\plugins 폴더에 성공적으로 설치되었습니다.</System:String>
  <System:String x:Key="InstallPluginFailed">설치 실패, \BepInEx\plugins 폴더를 찾을 수 없습니다.</System:String>
     <System:String x:Key="InstallationAlreadyDone">HideSpecialIconGrids.dll이 이미 \BepInEx\plugins 폴더에 존재합니다. 설치가 취소되었습니다.</System:String>

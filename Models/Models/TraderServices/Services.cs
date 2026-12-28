@@ -11,15 +11,15 @@ namespace Greed.Models.TraderServices
         public bool EnableHealMarkup { get; set => SetProperty(ref field, value); }
         public bool EnableInsurance { get; set => SetProperty(ref field, value); }
         public bool EnableTimeOverride { get; set => SetProperty(ref field, value); }
-        public int FreeHealLvl { get; set; } = 5;
+        public int FreeHealLvl { get; set; } = 10;
         public int FreeHealRaids { get; set; } = 30;
         public int InsuranceInterval { get; set; } = 600;
         public int InsuranceTimeOverride { get; set; } = 30;
         public int InsuranceAttachmentChance { get; set; } = 10;
-        public double TherapistLvl1 { get; set; } = 1;
-        public double TherapistLvl2 { get; set; } = 1.1;
-        public double TherapistLvl3 { get; set; } = 1.2;
-        public double TherapistLvl4 { get; set; } = 1.35;
+        public double TherapistLvl1 { get; set; } = 3.15;
+        public double TherapistLvl2 { get; set; } = 3.1;
+        public double TherapistLvl3 { get; set; } = 3.05;
+        public double TherapistLvl4 { get; set; } = 3.5;
 
         public bool EnableServices { get; set => SetProperty(ref field, value); }
         public bool EnableRepair { get; set => SetProperty(ref field, value); }

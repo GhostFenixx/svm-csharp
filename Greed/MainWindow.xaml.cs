@@ -16,6 +16,7 @@ using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Greed
 {
@@ -281,7 +282,37 @@ namespace Greed
                 Message.ShowDialog();
             }
         }
-
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.D)
+            {
+                switch (TabC.SelectedIndex)//Slightly awful, i didn't come up with better solution
+                {
+                    case 3: ((MainClass.MainConfig)DataContext).Items = new(); break;
+                    case 4: ((MainClass.MainConfig)DataContext).Hideout = new(); break;
+                    case 5: ((MainClass.MainConfig)DataContext).Prestige = new(); break;
+                    case 6: ((MainClass.MainConfig)DataContext).Traders = new(); break;
+                    case 7: ((MainClass.MainConfig)DataContext).Services = new(); break;
+                    case 8: ((MainClass.MainConfig)DataContext).Loot = new(); break;
+                    case 9: ((MainClass.MainConfig)DataContext).Player = new(); break;
+                    case 10: ((MainClass.MainConfig)DataContext).Raids = new(); break;
+                    case 11: ((MainClass.MainConfig)DataContext).Fleamarket = new(); break;
+                    case 12: ((MainClass.MainConfig)DataContext).Quests = new(); break;
+                    case 13: ((MainClass.MainConfig)DataContext).CSM = new(); break;
+                    case 14: ((MainClass.MainConfig)DataContext).Scav = new(); break;
+                    case 15: ((MainClass.MainConfig)DataContext).Bots = new(); break;
+                    case 16: ((MainClass.MainConfig)DataContext).PMC = new(); break;
+                    case 17: ((MainClass.MainConfig)DataContext).Custom = new(); break;
+                }
+                Popup Message = new((string)Application.Current.FindResource("ResetSectionConfirm"));
+                Message.ShowDialog();
+                if (Message.Confirm)
+                {
+                    string rawJSON = JsonSerializer.Serialize(DataContext, new JsonSerializerOptions() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = true });
+                    DataContext = JsonSerializer.Deserialize<MainClass.MainConfig>(rawJSON); // Why so complicated? trying to force values directly nulls everything else, believe me i tried.
+                }
+            }
+        }
         private void RunEverything(object sender, RoutedEventArgs e)
         {
             try

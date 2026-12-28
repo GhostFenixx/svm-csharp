@@ -22,7 +22,7 @@ namespace ServerValueModifier.Sections
                 fleaconfig.Dynamic.PurchasesAreFoundInRaid = svmconfig.Fleamarket.FleaFIR;
                 globals.Configuration.RagFair.IsOnlyFoundInRaidAllowed = svmconfig.Fleamarket.FleaNoFIRSell;
                 fleaconfig.Dynamic.Barter.ChancePercent = svmconfig.Fleamarket.DynamicOffers.BarterChance;
-                if (svmconfig.Fleamarket.FeesMult == 0) // By default it's on, that's why "!"
+                if (svmconfig.Fleamarket.FeesMult == 0)
                 {
                     fleaconfig.Sell.Fees = false;
                     globals.Configuration.RagFair.CommunityTax = float.Epsilon; // Hehe
@@ -31,9 +31,9 @@ namespace ServerValueModifier.Sections
                 }
                 else
                 {
-                    globals.Configuration.RagFair.CommunityTax = (float)svmconfig.Fleamarket.FeesMult;
-                    globals.Configuration.RagFair.CommunityItemTax = (float)svmconfig.Fleamarket.FeesMult;
-                    globals.Configuration.RagFair.CommunityRequirementTax = svmconfig.Fleamarket.FeesMult;
+                    globals.Configuration.RagFair.CommunityTax *= (float)svmconfig.Fleamarket.FeesMult;
+                    globals.Configuration.RagFair.CommunityItemTax *= (float)svmconfig.Fleamarket.FeesMult;
+                    globals.Configuration.RagFair.CommunityRequirementTax *= svmconfig.Fleamarket.FeesMult;
                 }
 
                 fleaconfig.Sell.Chance.Base = svmconfig.Fleamarket.Sell_chance;

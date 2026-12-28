@@ -4,9 +4,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Greed"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
         mc:Ignorable="d"
         Title="Popup"
-         Width="700" MinHeight="300" MaxHeight="300"
+         Width="700" MinHeight="100" MaxHeight="500"
+        SizeToContent="Height"
         Icon="Resources/SVMLOGO.png" ResizeMode="NoResize" MouseLeftButtonDown="Dragger" WindowStartupLocation="CenterScreen" WindowStyle="None" d:DesignHeight="150" >
  <Window.Resources>
         <FontFamily x:Key="Bender">./Resources/Bender.otf#Bender</FontFamily>
@@ -23,16 +25,16 @@
  <Border BorderBrush="#FFC5C3B2" BorderThickness="1">
   <Grid Margin="5">
    <Grid.RowDefinitions>
-    <RowDefinition Height="*"/>
+    <RowDefinition Height="auto"/>
     <RowDefinition Height="40"/>
    </Grid.RowDefinitions>
-   <ScrollViewer Grid.Row="0" BorderBrush="#FFC5C3B2" BorderThickness="1" VerticalScrollBarVisibility="Visible" Visibility="Visible" Background="#19777777" >
-    <TextBlock x:Name="textBlock" Margin="0,5,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top"/>
+            <ScrollViewer Margin="10" MaxHeight="390" Grid.Row="0"  VerticalScrollBarVisibility="Visible" Visibility="Visible"  Background="#990A0A0A" >
+                <TextBlock x:Name="textBlock"  TextWrapping="Wrap" Text="TextBlock"  />
    </ScrollViewer>
    <DockPanel Grid.Row="1" VerticalAlignment="Center">
     <Button x:Name="button" Width="100" Content="Ok" Margin="120,0,0,0" Click="OnOkay"/>
     <Button x:Name="button1" Width="100" Content="Cancel" Click="CloseWindow"/>
-   </DockPanel>
+    </DockPanel>
   </Grid>
  </Border>
 </Window>

@@ -32,7 +32,7 @@ KMC - Публікація мода на сайті SPT
 Volcano - Представник SVM на Oddba  
 Nexus4880 - Творець плагіна 'Hide Special Icon' для Менеджера Кейсов
 Fire Hawk, Z3R0, RakTheGoose, Morgan, Assassin, Tabi - Тестери
-G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, MalecSP, Kiriko, BiddinWar, BushTail, RepublicanJesus - Фінансова підтримка
+G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, MalecSP, Kiriko, BiddinWar, BushTail, RepublicanJesus, Tinhead_Ausf_B  - Фінансова підтримка
 Локалізація:
 Корейська - 루퍼, 고라니
 Українська - celebrutu
@@ -63,6 +63,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, MalecSP, Kiriko, Bidd
 Швидше за все, Сервер і лаунчер знаходяться не в папці з грою.</System:String>
  <System:String x:Key="RatioError">Помилка. Барахолка> Пропозиції ШІ> Співвідношення від типу валют > Сума 3-х чисел не дорівнює нулю, Рублі, Долари та Євро повинні давати суму рівно в 100.</System:String>
   <!--Popup Windows responses-->
+    <System:String x:Key="ResetSectionConfirm">Ви впевнені, що хочете скинути вибраний розділ до налаштувань за замовчуванням?</System:String>
     <System:String x:Key="InstallPluginComplete">HideSpecialIconGrids.dll вдало встановленно в теку. \BepInEx\plugins.</System:String>
  <System:String x:Key="InstallPluginFailed">Встановлення не завершене, не знайдена тека. \BepInEx\plugins.</System:String>
     <System:String x:Key="InstallationAlreadyDone">HideSpecialIconGrids.dll вже існує в теці. \BepInEx\plugins, встановлення відмінене.</System:String>

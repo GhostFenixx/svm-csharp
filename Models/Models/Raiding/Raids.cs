@@ -33,14 +33,14 @@
         public int TransitWidth { get; set; } = 5;
         public bool ForceBTRStash { get; set; }
         public bool EnableBTR { get; set; }
-        public int BTRCoverPrice { get; set; } = 30000;
+        public int BTRCoverPrice { get; set; } = 50000;
         public int BTRTaxiPrice { get; set; } = 7000;
 
-        public int BTRWoodsTimeMin { get; set; } = 5;
+        public int BTRWoodsTimeMin { get; set; } = 3;
 
-        public int BTRWoodsTimeMax { get; set; } = 10;
-        public int BTRWoodsChance { get; set; } = 50;
-        public int BTRStreetsChance { get; set; } = 50;
+        public int BTRWoodsTimeMax { get; set; } = 7;
+        public int BTRWoodsChance { get; set; } = 100;
+        public int BTRStreetsChance { get; set; } = 100;
         public int BTRStreetsTimeMin { get; set; } = 5;
 
         public int BTRStreetsTimeMax { get; set; } = 10;

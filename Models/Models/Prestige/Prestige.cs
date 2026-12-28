@@ -102,7 +102,7 @@ namespace Greed.Models.HideoutData
             {
                 Enable = false,
                 Level = 47,
-                Height = 6,
+                Height = 7,
                 Skills = 50,
                 Mastery = 50,
                 Filter = false,
@@ -123,7 +123,7 @@ namespace Greed.Models.HideoutData
             {
                 Enable = false,
                 Level = 47,
-                Height = 6,
+                Height = 8,
                 Skills = 50,
                 Mastery = 50,
                 Filter = false,

@@ -6,14 +6,14 @@
         public int KolontayGZ { get; set => SetClamped(ref field, value, 0, 100); } = 0;
         public bool ForcePartisan { get; set; }
         public bool ForceGoons{ get; set; }
-        public bool DisableWeeklyBoss { get; set; }
+        public bool DisableWeeklyBoss { get; set; } = true;
         public int PartisanCustoms { get; set => SetClamped(ref field, value, 0, 100); } = 25;
         public int PartisanShoreline { get; set => SetClamped(ref field, value, 0, 100); } = 25;
         public int PartisanWoods { get; set => SetClamped(ref field, value, 0, 100); } = 25;
         public int PartisanLighthouse { get; set => SetClamped(ref field, value, 0, 100); } = 25;
         public int Kaban { get; set => SetClamped(ref field, value, 0, 100); } = 75;
         public int TagillaNight { get; set => SetClamped(ref field, value, 0, 100); } = 75;
-        public int TagillaInterchange { get; set => SetClamped(ref field, value, 0, 100); } = 75;
+        public int TagillaInterchange { get; set => SetClamped(ref field, value, 0, 100); } = 50;
         public int TrioLighthouse { get; set => SetClamped(ref field, value, 0, 100); } = 35;
         public int TrioShoreline { get; set => SetClamped(ref field, value, 0, 100); } = 35;
         public int TrioWoods { get; set => SetClamped(ref field, value, 0, 100); } = 35;
@@ -32,6 +32,6 @@
         public int Glukhar { get; set => SetClamped(ref field, value, 0, 100); } = 60;
         public int Sanitar { get; set => SetClamped(ref field, value, 0, 100); } = 75;
         public int Reshala { get; set => SetClamped(ref field, value, 0, 100); } = 75;
-        public int Killa { get; set => SetClamped(ref field, value, 0, 100); } = 50;
+        public int Killa { get; set => SetClamped(ref field, value, 0, 100); } = 75;
     }
 }

@@ -9,7 +9,7 @@
         Title="Greed" ui:ThemeManager.RequestedTheme="Dark"
         Height="715" Width="1225" MinHeight="715" MinWidth="1225"
         xmlns:ui="http://schemas.modernwpf.com/2019"
-        Icon="Resources/SVMLOGO.png" Closing="WindowClosing" WindowStyle="None" MouseLeftButtonDown="Dragger" AllowsTransparency="True" ResizeMode="CanResizeWithGrip" Loaded="MainGrid_Loaded">
+        Icon="Resources/SVMLOGO.png" Closing="WindowClosing" WindowStyle="None" MouseLeftButtonDown="Dragger" AllowsTransparency="True" ResizeMode="CanResizeWithGrip" Loaded="MainGrid_Loaded" KeyDown="Window_PreviewKeyDown">
     <Window.Resources>
         <Style x:Key="BackgroundGrid" TargetType="Grid">
             <Setter Property="Opacity" Value="0"/>
@@ -102,7 +102,7 @@
                 </StackPanel>
             </Button>
         </DockPanel>
-        <TabControl TabStripPlacement="Left" Grid.Row="1" BorderThickness="2" BorderBrush="LightGray" Grid.ColumnSpan="4">
+        <TabControl x:Name="TabC" TabStripPlacement="Left" Grid.Row="1" BorderThickness="2" BorderBrush="LightGray" Grid.ColumnSpan="4">
             <TabItem>
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal">
@@ -336,6 +336,6 @@
             </Button>
             <ComboBox Name="Presets" Width="350" Height="30"  PreviewTextInput="TextValidationTextBox" VerticalAlignment="Center" IsEditable="True"/>
         </StackPanel>
-        <TextBlock Grid.Row="2" Grid.Column="3" Margin="0,0,15,15" FontWeight="Bold" FontFamily="{StaticResource Bender}" Foreground="#FFC5C3B2" Style="{StaticResource TabText}" TextWrapping="Wrap" Text="Version № 2.3.0 Hotfix #3" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Row="2" Grid.Column="3" Margin="0,0,15,15" FontWeight="Bold" FontFamily="{StaticResource Bender}" Foreground="#FFC5C3B2" Style="{StaticResource TabText}" TextWrapping="Wrap" Text="Version № 2.3.1" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
     </Grid>
 </Window>

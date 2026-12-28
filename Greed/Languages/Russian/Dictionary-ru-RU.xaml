@@ -31,7 +31,7 @@ BattleStateGames - За создание этих иконок
 KMC - Публикация мода на сайте SPT
 Nexus4880 - Создатель плагина 'Hide Special Icon' для Менеджера Кейсов
 Fire Hawk, Z3R0, RakTheGoose, Morgan, Assassin, Tabi - Тестеры
-G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus - Финансовая поддержка
+G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus, Tinhead_Ausf_B  - Финансовая поддержка
 Локализация:
 Корейский - 루퍼, 고라니
 Украинский - celebrutu
@@ -59,6 +59,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
 Скорее всего Сервер и лаунчер находятся не в папке с игрой.</System:String>
  <System:String x:Key="RatioError">Ошибка. Барахолка>Предложения ИИ> Соотношения от типа валют > Сумма 3-ех чисел не равняется нулю, Рубли, Доллары и евро должны давать сумму ровно в 100.</System:String>
   <!--Popup Windows responses-->
+    <System:String x:Key="ResetSectionConfirm">Вы уверены, что хотите сбросить выбранный раздел до настроек по умолчанию?</System:String>
     <System:String x:Key="InstallPluginComplete">HideSpecialIconGrids.dll успешно установлено в папку \BepInEx\plugins.</System:String>
  <System:String x:Key="InstallPluginFailed">Установка не завершена, не найдена папка \BepInEx\plugins.</System:String>
     <System:String x:Key="InstallationAlreadyDone">HideSpecialIconGrids.dll уже существует в папке \BepInEx\plugins, установка отменена.</System:String>

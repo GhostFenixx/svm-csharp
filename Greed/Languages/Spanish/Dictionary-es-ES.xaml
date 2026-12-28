@@ -32,7 +32,7 @@ KMC - Resubir el archivo en la web oficial de SPT.
 Volcano - Representante de Oddba en SVM
 Nexus4880 - Creador del plugin 'Hide Special Icon' para el apartado "Gestión de espacio de contenedores"
 Fire Hawk, Z3R0, RakTheGoose, Morgan, Assassin, Tabi - Testers, opiniones
-G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus - Donaciones
+G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus, Tinhead_Ausf_B  - Donaciones
 Localización:
 Koreano - 루퍼, 고라니
 Ukrainiano - celebrutu
@@ -66,6 +66,7 @@ Probablemente servidor y launcher no se encuentren en la misma carpeta que el ju
  <System:String xml:space="preserve" x:Key="ApplyFailedUnknown">Acción cancelada.
 Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
  <!--Popup Windows responses-->
+    <System:String x:Key="ResetSectionConfirm">¿Seguro que quieres restablecer la sección seleccionada a los valores predeterminados?</System:String> <!-- Machine translated -->
     <System:String x:Key="InstallPluginComplete">HideSpecialIconGrids.dll se ha instalado con éxito en \BepInEx\plugins .</System:String>
  <System:String x:Key="InstallPluginFailed">Instalación fallida, no se ha podido encontrar la carpeta \BepInEx\plugins.</System:String>
     <System:String x:Key="InstallationAlreadyDone">HideSpecialIconGrids.dll ya existe en \BepInEx\plugins. Instalación cancelada.</System:String>

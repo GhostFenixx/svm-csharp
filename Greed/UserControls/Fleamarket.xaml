@@ -166,12 +166,12 @@
 
                     <DockPanel Margin="5,5,0,5">
                         <TextBlock TextWrapping="Wrap" Text="{DynamicResource OffersRatio}" Width="180" VerticalAlignment="Bottom" Padding="0,0,0,5"/>
-                        <ui:NumberBox x:Name="RoubleRatio" Value="{Binding Fleamarket.DynamicOffers.Roubleoffers}" Margin="5,0,5,0" Width="75" Style="{StaticResource MinMax}" VerticalAlignment="Bottom">
+                        <ui:NumberBox x:Name="RoubleRatio" Value="{Binding Fleamarket.DynamicOffers.Roubleoffers}" Margin="5,0,5,0" Width="75" Style="{StaticResource Mults}" VerticalAlignment="Bottom">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource RoublesOrDefault}" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox x:Name="DollarRatio" Value="{Binding Fleamarket.DynamicOffers.Dollaroffers}"  Margin="5,0,5,0" Width="75" Style="{StaticResource MinMax}">
+                        <ui:NumberBox x:Name="DollarRatio" Value="{Binding Fleamarket.DynamicOffers.Dollaroffers}"  Margin="5,0,5,0" Width="75" Style="{StaticResource Mults}">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource Dollars}" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>

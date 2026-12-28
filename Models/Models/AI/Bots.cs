@@ -24,8 +24,8 @@
             };
             SCAV = new()
             {
-                ArmorMin = 0,
-                ArmorMax = 50,
+                ArmorMin = 50,
+                ArmorMax = 100,
                 WeaponMin = 85,
                 WeaponMax = 100,
             };

@@ -50,7 +50,7 @@ KMC - 将模组重新上传到SPT网站。
 Volcano - SVM的Oddba论坛代表
 Nexus4880 - '隐藏特殊图标'插件的创建者，为Case Space Manager提供支持
 Fire Hawk, Z3R0, RakTheGoose, Morgan, Assassin, Tabi - 测试人员，反馈
-G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus - 捐赠者
+G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, BiddinWar, BushTail, RepublicanJesus, Tinhead_Ausf_B  - 捐赠者
 本地化：
 韩文 - 루퍼, 고라니
 乌克兰文 - celebrutu
@@ -108,6 +108,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
  <System:String xml:space="preserve" x:Key="ApplyFailedUnknown">操作取消
 发生错误，版块中是否存在不正确的类型或为空？</System:String>
  <!--Popup Windows responses-->
+    <System:String x:Key="ResetSectionConfirm">确定要将当前选中的版块恢复为默认设置吗？</System:String> <!-- Machine translated -->
     <System:String x:Key="InstallPluginComplete">"HideSpecialIconGrids.dll"已成功安装到您的"\BepInEx\plugins"文件夹中</System:String>
  <System:String x:Key="InstallPluginFailed">安装失败，找不到"\BepInEx\plugins"文件夹。</System:String>
     <System:String x:Key="InstallationAlreadyDone">"HideSpecialIconGrids.dll"已经存在于您的"\BepInEx\plugins"文件夹中，已取消安装。</System:String>
