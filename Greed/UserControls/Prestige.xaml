@@ -72,7 +72,7 @@
                         <CheckBox Content="{DynamicResource PrestigeStory}" Foreground="RoyalBlue" Width="200" HorizontalAlignment="Left" ToolTip="{DynamicResource PrestigeQuests_TT}" IsChecked="{Binding Prestige.FirstPrestige.StoryQuests}"/>
                     </DockPanel>
                     <DockPanel Margin="0,20,0,0">
-                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}"  HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
                         <ui:NumberBox Value="{Binding Prestige.FirstPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
                         <ui:NumberBox.Header>
                             <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
@@ -173,7 +173,7 @@
                         <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.SecondPrestige.StoryQuests}"/>
                     </DockPanel>
                     <DockPanel Margin="0,20,0,0">
-                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}"  HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
                         <ui:NumberBox Value="{Binding Prestige.SecondPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
@@ -274,7 +274,7 @@
                         <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.ThirdPrestige.StoryQuests}"/>
                     </DockPanel>
                     <DockPanel Margin="0,20,0,0">
-                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}"  HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
                         <ui:NumberBox Value="{Binding Prestige.ThirdPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
@@ -375,7 +375,7 @@
                         <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.FourthPrestige.StoryQuests}"/>
                     </DockPanel>
                     <DockPanel Margin="0,20,0,0">
-                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}"  HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
                         <ui:NumberBox Value="{Binding Prestige.FourthPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
@@ -476,7 +476,7 @@
                         <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.FifthPrestige.StoryQuests}"/>
                     </DockPanel>
                     <DockPanel Margin="0,20,0,0">
-                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}"  HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
                         <ui:NumberBox Value="{Binding Prestige.FifthPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource IntelligenceCenter}"/>
@@ -577,7 +577,7 @@
                         <CheckBox Content="{DynamicResource PrestigeStory}" Width="200" HorizontalAlignment="Left" IsChecked="{Binding Prestige.SixthPrestige.StoryQuests}"/>
                     </DockPanel>
                     <DockPanel Margin="0,20,0,0">
-                        <TextBlock Text= "{DynamicResource PrestigeAreas}" ToolTip="{DynamicResource PrestigeAreas_TT}" HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
+                        <TextBlock Text= "{DynamicResource PrestigeAreas}"  HorizontalAlignment="Left" Width="215" Margin="0,5,0,5" VerticalAlignment="Bottom"/>
                         <ui:NumberBox Value="{Binding Prestige.SixthPrestige.IntelligenceCenter}" Margin="15,0,0,0" Width="150" Minimum="0" Maximum="50" Style="{StaticResource FlatsSmall}" HorizontalAlignment="Left">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource IntelligenceCenter}"/>

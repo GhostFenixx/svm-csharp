@@ -23,7 +23,7 @@
         public int CarInterchange { get; set => SetClamped(ref field, value, 0, 100000); } = 20000;
         public int CarWoods { get; set => SetClamped(ref field, value, 0, 100000); } = 5000;
         public int CarStreets { get; set => SetClamped(ref field, value, 0, 100000); } = 5000;
-        public int CarCustoms { get; set => SetClamped(ref field, value, 0, 100000); } = 5000;
+        public int CarCustoms { get; set => SetClamped(ref field, value, 0, 100000); } = 20000;
         public int CoopPaidCustoms { get; set => SetClamped(ref field, value, 0, 100000); } = 20000;
         public bool ExtendedExtracts { get; set; }
         public bool ChanceExtracts { get; set; }

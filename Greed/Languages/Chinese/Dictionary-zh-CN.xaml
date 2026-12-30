@@ -634,7 +634,7 @@ Everyone else who provided any kind of support to the project, whether bug repor
     <System:String x:Key="PosterTube">海报筒:</System:String> <!-- Machine translated -->
     <System:String x:Key="ToolBox">工具箱:</System:String> <!-- Machine translated -->
     <System:String x:Key="PiggyBank">SheefGG 存钱罐:</System:String> <!-- Machine translated -->
-    <System:String x:Key="NutsAndBolts">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
+    <System:String x:Key="NutsAndBolts">螺母罐</System:String> <!-- Needs manual translation -->
  <!--Secure case Section-->
  <System:String x:Key="SecureContainers">安全箱</System:String>
  <System:String x:Key="Alpha">Alpha:</System:String>

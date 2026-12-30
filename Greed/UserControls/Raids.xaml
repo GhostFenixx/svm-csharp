@@ -408,7 +408,7 @@
             <Expander>
                 <Expander.Header>
                     <DockPanel>
-                        <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource ForceSeason}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                        <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource ForceSeason}" Foreground="RoyalBlue" VerticalAlignment="Center" FontSize="20"/>
                         <CheckBox x:Name="WeatherCheck" Style="{StaticResource SectionSwitch}" IsChecked="{Binding Raids.ForceSeason}"/>
                     </DockPanel>
                 </Expander.Header>

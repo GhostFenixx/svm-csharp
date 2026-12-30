@@ -29,7 +29,7 @@ namespace ServerValueModifier.Sections
             if (svmconfig.Raids.RaidEvents.KillaFactory)//Easier to create a standalone wave than finding existing one and editing follower, also handy if we want it to be a chance
             {
                 locs.Factory4Day.Base.BossLocationSpawn.Add(CreateBasicBossWave("bossKilla", svmconfig.Raids.RaidEvents.KillaFactoryChance, locs.Factory4Day.Base.OpenZones, "followerBully", "0"));
-                locs.Factory4Night.Base.BossLocationSpawn.Add(CreateBasicBossWave("bossKilla", svmconfig.Raids.RaidEvents.KillaFactoryChance, locs.Factory4Day.Base.OpenZones, "followerBully", "0"));
+                locs.Factory4Night.Base.BossLocationSpawn.Add(CreateBasicBossWave("bossKilla", svmconfig.Raids.RaidEvents.KillaFactoryChance, locs.Factory4Night.Base.OpenZones, "followerBully", "0"));
             }
 
             if (svmconfig.Raids.RaidEvents.TagillaInterchange)//Funny i said that above and haven't altered this one, however there is a reason - this way they spawn close to each other and actually stick together
@@ -72,6 +72,7 @@ namespace ServerValueModifier.Sections
                 goons.BossZone = "ZoneSanatorium1,ZoneSanatorium2";
                 kaban.BossZone = "ZoneSanatorium1,ZoneSanatorium2";
                 kolontay.BossZone = "ZoneSanatorium1,ZoneSanatorium2";
+                glukhar.BossZone = "ZoneSanatorium1,ZoneSanatorium2";
                 if (svmconfig.Raids.RaidEvents.HealthResortIncludeGuards)
                 {
                     locs.Shoreline.Base.BossLocationSpawn.Add(CreateBasicBossWave("bossKilla", 100, "ZoneSanatorium1,ZoneSanatorium2", "followerBully", "0"));

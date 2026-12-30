@@ -315,12 +315,12 @@
                     </ui:NumberBox>
                     <DockPanel Margin="5,5,0,5">
                         <TextBlock Text="{DynamicResource FirstCell}" Width="130" VerticalAlignment="Center" Padding="0,20,0,0"/>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.FirstWidth}" Maximum="20" Width="80">
+                        <ui:NumberBox Value="{Binding CSM.Pockets.FirstWidth}" Width="80">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource Width}" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.FirstHeight}" Maximum="6"  Width="80">
+                        <ui:NumberBox Value="{Binding CSM.Pockets.FirstHeight}"  Width="80">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource Height}" HorizontalAlignment="Center"/>
                             </ui:NumberBox.Header>
@@ -328,18 +328,18 @@
                     </DockPanel>
                     <DockPanel Margin="5,5,0,5" Height="35">
                         <TextBlock Text="{DynamicResource SecondCell}" Width="130" VerticalAlignment="Center"/>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.SecondWidth}"  Maximum="20" Width="80"/>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.SecondHeight}"  Maximum="6" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.Pockets.SecondWidth}"  Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.Pockets.SecondHeight}"   Width="80"/>
                     </DockPanel>
                     <DockPanel Margin="5,5,0,5" Height="35">
                         <TextBlock Text="{DynamicResource ThirdCell}" Width="130" VerticalAlignment="Center"/>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.ThirdWidth}" Maximum="20" Width="80"/>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.ThirdHeight}" Maximum="6" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.Pockets.ThirdWidth}"  Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.Pockets.ThirdHeight}"  Width="80"/>
                     </DockPanel>
                     <DockPanel Margin="5,5,0,5" Height="35">
                         <TextBlock Text="{DynamicResource FourthCell}" Width="130" VerticalAlignment="Center"/>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.FourthWidth}" Maximum="20" Width="80"/>
-                        <ui:NumberBox Value="{Binding CSM.Pockets.FourthHeight}" Maximum="6" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.Pockets.FourthWidth}" Width="80"/>
+                        <ui:NumberBox Value="{Binding CSM.Pockets.FourthHeight}"  Width="80"/>
                     </DockPanel>
                     <TextBlock Text="{DynamicResource CasesInSpec}" HorizontalAlignment="Center" />
                     <CheckBox Content="{DynamicResource SimpleWallet}" IsChecked="{Binding CSM.Pockets.SpecSimpleWallet}"/>

@@ -587,7 +587,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
     <System:String x:Key="PosterTube">포스터 통 :</System:String> <!-- Machine translated -->
     <System:String x:Key="ToolBox">공구 상자 :</System:String> <!-- Machine translated -->
     <System:String x:Key="PiggyBank">SheefGG 돼지 저금통 :</System:String> <!-- Machine translated -->
-    <System:String x:Key="NutsAndBolts">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
+    <System:String x:Key="NutsAndBolts">Nut Can</System:String> <!-- Needs manual translation -->
 
  <!--Secure case Section-->
  <System:String x:Key="SecureContainers">보안 컨테이너 크기 설정</System:String>
@@ -927,14 +927,13 @@ GPU당 약 1배 효율 증가를 달성하려면 24.26으로 설정하세요.</S
   라이트하우스: Mountain Pass
   리저브: Cliff Descent
    </System:String>
- <System:String xml:space="preserve" x:Key="GearExtract_TT">아이스 픽(RR)과 파라코드가 필요한 등반 출구 요구사항을 제거합니다.
+    <System:String xml:space="preserve" x:Key="GearExtract_TT">아이스 픽(RR)과 파라코드가 필요한 등반 출구 요구사항을 제거합니다.
 해당 출구들:
   라이트하우스: Mountain Pass
   리저브: Cliff Descent
  </System:String>
-    <System:String xml:space="preserve" x:Key="FenceRep_TT">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
 
-<System:String xml:space="preserve" x:Key="AITypeOverride_TT">레이드 시작 시 스폰되는 모든 스캐브를 사용자가 선택한 AI 유형으로 변경합니다.</System:String>
+    <System:String xml:space="preserve" x:Key="AITypeOverride_TT">레이드 시작 시 스폰되는 모든 스캐브를 사용자가 선택한 AI 유형으로 변경합니다.</System:String>
 <System:String xml:space="preserve" x:Key="HealthResortIncludeGuards_TT">매우 권장하지 않습니다. 이는 기능이라기보다는 스트레스 테스트에 가깝습니다.
 단일 지역에 30명 이상의 AI가 생성되니 주의하세요. 이 점을 명심하시기 바랍니다!</System:String>
  <System:String xml:space="preserve" x:Key="Halloween_TT">은신처에 이벤트 전용 조명을 활성화하고, 

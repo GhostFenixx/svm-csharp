@@ -148,7 +148,7 @@ namespace ServerValueModifier.Sections
                     basetemplate.Properties.ExaminedByDefault = true;
                 }
                 //If ExamineKeys was off - examine everything except key types, mechanical and keycards.
-                else if (basetemplate.Properties.ContainsJsonProperty("ExaminedByDefault") && SimpleFilter(KeyTypes, basetemplate.Parent) && svmconfig.Items.ExamineKeys) //basetemplate.Parent.Equals(KeyTypes)
+                else if (basetemplate.Properties.ContainsJsonProperty("ExaminedByDefault") && !SimpleFilter(KeyTypes, basetemplate.Parent) && svmconfig.Items.AllExaminedItems) //basetemplate.Parent.Equals(KeyTypes)
                 {
                     basetemplate.Properties.ExaminedByDefault = true;
                 }

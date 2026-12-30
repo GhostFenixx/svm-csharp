@@ -37,7 +37,7 @@ namespace ServerValueModifier.Sections
             //using switch to sort through boss names to adjust their spawn chances accordingly
             foreach (var loc in locs.GetDictionary().Values)
             {
-                if (loc.Base.Name != "terminal") // 2.3.1 - we ignore Terminal entries to avoid any issues there.
+                if (loc.Base.Name != "Terminal") // 2.3.1 - we ignore Terminal entries to avoid any issues there.
                 {
                     foreach (var chances in loc.Base.BossLocationSpawn)
                     {
@@ -239,12 +239,10 @@ namespace ServerValueModifier.Sections
         }
         public void AdjustDurab(BotConfig bots, string bottype, Greed.Models.AI.BotDurability type)
         {
-            logger.Success(bottype + " " + bots.Durability.BotDurabilities[bottype].Weapon.HighestMax + " " + bots.Durability.BotDurabilities[bottype].Weapon.LowestMax + " " + bots.Durability.BotDurabilities[bottype].Armor.MinDelta + " " + bots.Durability.BotDurabilities[bottype].Armor.MaxDelta);
             bots.Durability.BotDurabilities[bottype].Weapon.HighestMax = Math.Clamp(type.WeaponMax, 0, 100); //Shitty bandaid - TODO proper clamp throughout whole app on fields that may affect each other(but not limited to), like minimum and maximums
            bots.Durability.BotDurabilities[bottype].Weapon.LowestMax = Math.Clamp(type.WeaponMin, 0, 100);
            bots.Durability.BotDurabilities[bottype].Armor.MinDelta = Math.Clamp(100 - type.ArmorMax, 0, 100);
            bots.Durability.BotDurabilities[bottype].Armor.MaxDelta = Math.Clamp(100 - type.ArmorMin, 0, 100);
-            logger.Warning(bottype + " " + bots.Durability.BotDurabilities[bottype].Weapon.HighestMax + " " + bots.Durability.BotDurabilities[bottype].Weapon.LowestMax+ " " + bots.Durability.BotDurabilities[bottype].Armor.MinDelta + " " + bots.Durability.BotDurabilities[bottype].Armor.MaxDelta);
         }
 
     }

@@ -1,30 +1,30 @@
 ﻿namespace Greed.Models.PlayerData
 {
-    public class Player
+    public class Player : Clamper
     {
-        public bool EnableFatigue { get; set; }
+        public bool EnableFatigue { get; set => SetProperty(ref field, value); }
         public Stats PMCStats { get; set; } 
         public CharXP CharXP { get; set; }
 
         public XPEditions XPEditions { get; set; }
         public XPEditions TeamXPEditions { get; set; }
         public RaidMult RaidMult { get; set; }
-        public bool EnableStats { get; set; }
+        public bool EnableStats { get; set => SetProperty(ref field, value); }
         public Skills Skills { get; set; }
         public bool FallDamage { get; set; }
         public double BlackStomach { get; set; } = 5;
-        public double HydrationLoss { get; set; } = 1;
-        public double EnergyLoss { get; set; } = 1;
-        public bool EnableHealth { get; set; }
+        public double HydrationLoss { get; set => SetClamped(ref field, value, 0.01, 20); } = 1;
+        public double EnergyLoss { get; set => SetClamped(ref field, value, 0.01, 20); } = 1;
+        public bool EnableHealth { get; set => SetProperty(ref field, value); }
         public double SkillProgMult { get; set; } = 0.65;
         public Health Health { get; set; }
         public double WeaponSkillMult { get; set; } = 1.65;
-        public bool EnablePlayer { get; set; }
+        public bool EnablePlayer { get; set => SetProperty(ref field, value); }
         public DiedHealth DiedHealth { get; set; }
         public int MaxStaminaLegs { get; set; } = 115;
         public int MaxStaminaHands { get; set; } = 80;
-        public bool EnableStaminaHands { get; set; }
-        public bool EnableStaminaLegs { get; set; }
+        public bool EnableStaminaHands { get; set => SetProperty(ref field, value); }
+        public bool EnableStaminaLegs { get; set => SetProperty(ref field, value); }
         public double RegenStaminaLegs { get; set; } = 4.5;
         public double RegenStaminaHands { get; set; } = 2.1;
         public int JumpConsumption { get; set; } = 14;

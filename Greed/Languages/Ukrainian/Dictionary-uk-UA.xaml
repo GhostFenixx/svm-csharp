@@ -568,7 +568,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, MalecSP, Kiriko, Bidd
     <System:String x:Key="PosterTube">Тубус для постерів:</System:String> <!-- Machine translated -->
     <System:String x:Key="ToolBox">Ящик для інструментів:</System:String> <!-- Machine translated -->
     <System:String x:Key="PiggyBank">Скарбничка SheefGG:</System:String> <!-- Machine translated -->
-    <System:String x:Key="NutsAndBolts">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
+    <System:String x:Key="NutsAndBolts">Банка під болти</System:String> <!-- Needs manual translation -->
  <System:String x:Key="KeysCase">Кейс для ключів:</System:String>
     <!--Secure case Section-->
  <System:String x:Key="SecureContainers">Захищені контейнери</System:String>
@@ -915,12 +915,11 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, MalecSP, Kiriko, Bidd
  Список виходів:
  Маяк: Стежка через перевал
  Резерв: Спуск зі скелі</System:String>
- <System:String xml:space="preserve" x:Key="GearExtract_TT">Прибирає вимоги з виходів у горах щоб у персонажа був льодоруб і паракорд
+    <System:String xml:space="preserve" x:Key="GearExtract_TT">Прибирає вимоги з виходів у горах щоб у персонажа був льодоруб і паракорд
  Список виходів:
  Маяк: Стежка через перевал
  Резерв: Спуск зі скелі</System:String>
-    <System:String xml:space="preserve" x:Key="FenceRep_TT">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
- <System:String xml:space="preserve" x:Key="PMCHealth_TT">Дозволяє змінити максимальне здоров'я вашого ПВК.
+    <System:String xml:space="preserve" x:Key="PMCHealth_TT">Дозволяє змінити максимальне здоров'я вашого ПВК.
 УВАГА: зміни йдуть у профіль і набувають чинності після запуску гри,
 при відключенні функції значення буде таким самим, як і в останньому його збережені,
 для скидання доведеться увімкнути цю секцію, виставити за замовчуванням і запустити гру.

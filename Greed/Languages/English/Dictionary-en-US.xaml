@@ -66,6 +66,22 @@ Everyone else who provided any kind of support to the project, whether bug repor
  Ammo Stacks now looks into calibers as well
  Adjusted certain limits to avoid server hangs, still WIP for more fields.
      
+ 2.3.1 for SPT 5.0.0+
+     
+ Added:
+ Greed UI QoL - By using Ctrl-Shift-D you can set a selected section to default values.
+     
+ Reworked:
+ Adjusting as much values as i could to resemble vanilla SPT (vsc0705 report) 
+     
+ Fixed:
+ FreeExit values being null causing mod incompat (Issue report)
+ Advanced Features could be not active due to preset checker
+ Updating Tiered flea for rest of languages
+ Added checks to not load patches in case preset is outdated
+ Terminal is no longer affected by boss chance modifiers
+ Far more fixes than i can count
+     
 
  </System:String>
  <!--MessageBoxes and/or Exception handlers-->
@@ -852,10 +868,10 @@ Something went wrong, is there incorrect type in the field or it is empty?</Syst
  <System:String x:Key="EquipRigsWithArmors_TT">Allows equipping armored rigs such as AVS or Tac-Tec with armors such as the Trooper or Slick</System:String>
  <System:String  xml:space="preserve" x:Key="RemoveBackpacksRestrictions_TT">Allows you to put any item into any backpack.
  CAUTION: If you plan on putting in items that can't be discarded in raid, it is highly recommended to enable the "Remove 'Can't be dropped in Raid' tag" option - 
- otherwise, those items will be deleted on death, even if insured or on softcore.</System:String>
+ otherwise, those items will be deleted on death, even if insured, no matter end game status.</System:String>
  <System:String xml:space="preserve" x:Key="RemoveSecureContainerFilters_TT">Allows putting any items into any secure container
   CAUTION: If you plan on putting in items that can't be discarded in raid, it is highly recommended to enable the "Remove 'Can't be dropped in Raid' tag" option - 
- otherwise, those items will be deleted on death, even if insured or on softcore.
+ otherwise, those items will be deleted on death, even if insured, no matter end game status.
  </System:String>
  <System:String x:Key="RemoveRaidRestr_TT">Enables bringing any item into a raid.</System:String>
  <System:String x:Key="NoGearPenalty_TT">Removes gear penalties like slower movement, reduced weapon ergonomics, and turning speed.</System:String>
@@ -989,7 +1005,9 @@ Such exits are:
     <System:String xml:space="preserve" x:Key="FenceRep_TT">This fields alter the relation between you and NPCs using same way as Fence repution does
 It will not disable traitorous scavs and won't alter bosses mind to not attack you after warn etc.
 Those fields exist to set specific behavior towards you while ignoring your scav reputation level.</System:String>
-    <System:String xml:space="preserve" x:Key="AITypeOverride_TT">Will override all initial SCAV spawns into selected type of AI</System:String>
+    <System:String xml:space="preserve" x:Key="AITypeOverride_TT">Will override all initial SCAV spawns into selected type of AI
+WARNING: Very susceptible to issues and mod incompats in 5.0.X, use at your own peril.
+Zombies require Halloween event to be on</System:String>
  <System:String xml:space="preserve" x:Key="HealthResortIncludeGuards_TT">Not recommended! This is more of a stress test than a feature.
 You will have more than 30 AI in a single area. Enable at your own peril.</System:String>
  <System:String xml:space="preserve" x:Key="Halloween_TT">Halloween event - enables event exclusive lights in the hideout, 

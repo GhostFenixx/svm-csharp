@@ -791,7 +791,7 @@ G10rgos, DaveyB0y, Fortis, olli991, Kain187, GamesB4Gains, Kiriko, MalecSP, Bidd
  <System:String x:Key="EquipRigsWithArmors_TT">Позволяет носить броне-разгрузки такие как AVS или Tac-Tec с броней типа Trooper или Slick</System:String>
  <System:String xml:space="preserve" x:Key="RemoveBackpacksRestrictions_TT">Позволяет класть любые предметы в рюкзак
  ВНИМАНИЕ: Если вы планируете брать вещи которые не выкидываются из рейда то крайне рекомендуется включить "Убирает запрет на выброс предметов в рейде"
- Иначе вы планируете потерять эти вещи при смерти, не сработает не режим софткор не страховка
+ Иначе вы планируете потерять эти вещи при смерти, страховка тоже не сработает, независимо от статуса конца рейда
  </System:String>
  <System:String xml:space="preserve" x:Key="RemoveSecureContainerFilters_TT">Позволяет класть любые предметы в защищенные контейнеры</System:String>
  <System:String x:Key="RemoveRaidRestr_TT">Позволяет взять любое количество любых предметов в рейд</System:String>

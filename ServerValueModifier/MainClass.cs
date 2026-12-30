@@ -30,9 +30,13 @@ namespace ServerValueModifier
 
             try
             {
-                foreach (var patch in patches)
+                MainClass.MainConfig svmcfg = new SVMConfig(modhelper).CallConfig();
+                if (svmcfg.PresetVersion > 50) // I need to turn it into a unified check
                 {
-                    patch.Enable();
+                    foreach (var patch in patches)
+                    {
+                        patch.Enable();
+                    }
                 }
             }
             catch (Exception ex)
@@ -92,6 +96,11 @@ namespace ServerValueModifier
                 if (svmcfg.Loot.EnableLoot) lootLoad.LootSection();
                 if (svmcfg.Fleamarket.EnableFleamarket) fleamarketLoad.FleamarketSection();
                 if (svmcfg.Player.EnablePlayer) playerLoad.PlayerSection();
+                if (svmcfg.Bots.EnableBots)
+                {
+                    botConfig.WeeklyBoss.Enabled = !svmcfg.Bots.AIChance.DisableWeeklyBoss;
+                    botload.BotsSection();
+                }
                 if (svmcfg.Raids.EnableRaids) // Since i moved everything into single pre-load, i need to show the rest of things into section later, TODO.
                 {
                     raidsload.RaidsSection();
@@ -137,11 +146,6 @@ namespace ServerValueModifier
 
                 }
                 if (svmcfg.Quests.EnableQuests) questsLoad.QuestSection();
-                if (svmcfg.Bots.EnableBots)
-                {
-                    botConfig.WeeklyBoss.Enabled = !svmcfg.Bots.AIChance.DisableWeeklyBoss;
-                    botload.BotsSection();
-                }
                 if (svmcfg.CSM.EnableCSM) csmLoad.CSMSection();
                 if (svmcfg.Scav.EnableScav) scavload.ScavSection();
                 if (svmcfg.PMC.EnablePMC) pmcload.PMCSection();
@@ -266,7 +270,7 @@ namespace ServerValueModifier
 
                 //Load Preset
                 MainClass.MainConfig svmcfg = new SVMConfig(modhelper).CallConfig();
-                if (svmcfg.PresetVersion > 50)
+                if (svmcfg.PresetVersion < 50)
                 {
                     throw new InvalidDataException();
                 }

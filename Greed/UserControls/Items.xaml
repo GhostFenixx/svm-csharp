@@ -96,17 +96,17 @@
                                 <TextBlock Text="{DynamicResource RoublesOrDefault}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Items.DollarStack}" Minimum="500" Style="{StaticResource FlatsBig}" SmallChange="500">
+                        <ui:NumberBox Value="{Binding Items.DollarStack}" Style="{StaticResource FlatsBig}" SmallChange="500">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource Dollars}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Items.EuroStack}" Minimum="500" Style="{StaticResource FlatsBig}" SmallChange="500">
+                        <ui:NumberBox Value="{Binding Items.EuroStack}" Style="{StaticResource FlatsBig}" SmallChange="500">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource Euros}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Items.GPStack}" Minimum="5" Style="{StaticResource FlatsSmall}" SmallChange="5">
+                        <ui:NumberBox Value="{Binding Items.GPStack}" Style="{StaticResource FlatsSmall}" SmallChange="5">
                             <ui:NumberBox.Header>
                                 <TextBlock Text="{DynamicResource GPCoin}"/>
                             </ui:NumberBox.Header>

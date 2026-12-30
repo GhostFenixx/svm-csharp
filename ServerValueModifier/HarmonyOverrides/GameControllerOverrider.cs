@@ -28,7 +28,7 @@ public class HealthAsyncPatch : AbstractPatch
         try//try-catch in case no config
         {
             MainClass.MainConfig cf = new SVMConfig(_modHelper).CallConfig();
-            if (cf.Hideout.Regeneration.OfflineRegen)
+            if (cf.Hideout.Regeneration.OfflineRegen && cf.Hideout.EnableHideout)
             {
                 return false;
             }

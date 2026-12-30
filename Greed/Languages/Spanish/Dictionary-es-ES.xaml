@@ -588,9 +588,9 @@ Algo ha ido mal. Hay algo mal escrito o está el campo vacío?</System:String>
     <System:String x:Key="PosterTube">Tubo para pósteres:</System:String> <!-- Machine translated -->
     <System:String x:Key="ToolBox">Caja de herramientas:</System:String> <!-- Machine translated -->
     <System:String x:Key="PiggyBank">Hucha SheefGG:</System:String> <!-- Machine translated -->
-    <System:String x:Key="NutsAndBolts">NEEDTRANSLATION</System:String> <!-- Needs manual translation -->
+    <System:String x:Key="NutsAndBolts">Lata de tuercas</System:String>
 
- <!--Secure case Section-->
+    <!--Secure case Section-->
  <System:String x:Key="SecureContainers">Contenedores Seguros</System:String>
  <System:String x:Key="Alpha">Alpha:</System:String>
  <System:String x:Key="Beta">Beta:</System:String>

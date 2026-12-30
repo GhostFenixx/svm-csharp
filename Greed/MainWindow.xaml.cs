@@ -169,7 +169,7 @@ namespace Greed
                     if (CheckName())
                     {
                         var data = (MainClass.MainConfig)DataContext;
-                        data.PresetVersion = 50;
+                        data.PresetVersion = 51;
                         string rawJSON = JsonSerializer.Serialize(data, new JsonSerializerOptions() {Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,  WriteIndented = true });
                         string filepath = Path.Combine( presetsFolder, string.IsNullOrEmpty(Presets.Text) ? "Noname.json" : Presets.Text + ".json");
                         File.WriteAllText(filepath, rawJSON, Encoding.UTF8);

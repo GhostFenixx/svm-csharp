@@ -33,7 +33,7 @@
             {
                 ArmorMin = 85,
                 ArmorMax = 100,
-                WeaponMin = 50,
+                WeaponMin = 85,
                 WeaponMax = 100,
             };
             Follower = new()

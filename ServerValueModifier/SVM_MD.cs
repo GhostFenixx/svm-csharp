@@ -8,12 +8,12 @@ namespace ServerValueModifier
         public string? Name { get; init; } = "SVM";
         public string? Author { get; init; } = "GhostFenixx";
         public List<string>? Contributors { get; init; } = [];
-        public SemanticVersioning.Version Version { get; init; } = new("2.3.0");
+        public SemanticVersioning.Version Version { get; init; } = new("2.3.1");
         public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
         public List<string>? Incompatibilities { get; init; } = [];
         public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } = [];
         public string? Url { get; init; } = "https://github.com/GhostFenixx";
-        public string? License { get; init; } = "PUSL © 2026, GhostFenixx";
+        public string? License { get; init; } = "PUSL © 2027, GhostFenixx";
         public bool HasPrepatcher { get; init; } = false;
     }
 }

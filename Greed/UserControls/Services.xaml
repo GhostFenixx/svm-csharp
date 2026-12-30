@@ -107,14 +107,14 @@
                                 <TextBlock Text="{DynamicResource InsuranceAttachmentChance}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
-                        <ui:NumberBox Value="{Binding Services.InsuranceInterval}" Minimum="180" Maximum="720" Style="{DynamicResource FlatsSmall}">
+                        <ui:NumberBox Value="{Binding Services.InsuranceInterval}" Maximum="720" Style="{DynamicResource FlatsSmall}">
                             <ui:NumberBox.Header>
                                 <TextBlock Foreground="#FFFFA73B" ToolTip="{DynamicResource InsuranceInterval_TT}" Text="{DynamicResource InsuranceInterval}"/>
                             </ui:NumberBox.Header>
                         </ui:NumberBox>
                         <StackPanel>
                             <CheckBox Content="{DynamicResource InsuranceTimeOverride}" ToolTip="{DynamicResource InsuranceTimeOverride_TT}"  IsChecked="{Binding Services.EnableTimeOverride}" Cursor="Hand"/>
-                            <ui:NumberBox Margin="0,0,0,5" Value="{Binding Services.InsuranceTimeOverride}" Minimum="180" Maximum="3600" Style="{StaticResource FlatsSmall}" VerticalAlignment="Center"/>
+                            <ui:NumberBox Margin="0,0,0,5" Value="{Binding Services.InsuranceTimeOverride}" Maximum="3600" Style="{StaticResource FlatsSmall}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </StackPanel>
                 </Expander>

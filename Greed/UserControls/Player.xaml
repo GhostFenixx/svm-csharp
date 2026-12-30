@@ -22,7 +22,7 @@
                 <Expander.Header>
                     <TextBlock Style="{StaticResource TabText}" Text="{DynamicResource Multipliers}" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
                 </Expander.Header>
-                <StackPanel Margin="10">
+                <StackPanel Margin="10" >
                     <ui:NumberBox Value="{Binding Player.SkillProgMult}" Style="{StaticResource Mults}">
                         <ui:NumberBox.Header>
                             <TextBlock Text="{DynamicResource SkillProgMult}"/>
@@ -57,13 +57,13 @@
                         <CheckBox  Style="{StaticResource SectionSwitch}" IsChecked="{Binding Player.EnableFatigue}"/>
                     </DockPanel>
                 </Expander.Header>
-                <StackPanel Margin="10">
+                <StackPanel Margin="10" IsEnabled="{Binding Player.EnableFatigue}">
                     <ui:NumberBox Value="{Binding Player.Skills.SkillMinEffect}" Style="{StaticResource Mults}">
                         <ui:NumberBox.Header>
                             <TextBlock Text="{DynamicResource SkillMinEffect}"/>
                         </ui:NumberBox.Header>
                     </ui:NumberBox>
-                    <ui:NumberBox Value="{Binding Player.Skills.SkillFatiguePerPoint}" Style="{StaticResource FlatsSmall}">
+                    <ui:NumberBox Value="{Binding Player.Skills.SkillFatiguePerPoint}" Style="{StaticResource Mults}">
                         <ui:NumberBox.Header>
                             <TextBlock Text="{DynamicResource SkillFatiguePerPoint}"/>
                         </ui:NumberBox.Header>
@@ -363,7 +363,7 @@
                         <CheckBox x:Name="HealthCheck" Style="{StaticResource SectionSwitch}" IsChecked="{Binding Player.EnableHealth}"/>
                     </DockPanel>
                 </Expander.Header>
-                <Grid Cursor="">
+                <Grid Cursor=""  IsEnabled="{Binding Player.EnableHealth}">
                     <Image x:Name="PMCHealth" Visibility="Visible" Opacity="1" Width="480" Height="480" Source="{DynamicResource HealthImage}" Stretch="Fill"/>
                     <DockPanel Style="{StaticResource Healthback}" Margin="180,240,184,208">
                         <ui:NumberBox Style="{StaticResource Health}" Value="{Binding Player.Health.Stomach}"/>
